@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Michael Tarekegn &#183; Blog</title>
+    <link>https://michaeltarekegn.com/blog/</link>
+    <description>Notes on ML research, things I’m building, and hackathons.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://michaeltarekegn.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Hello, world</title>
+      <link>https://michaeltarekegn.com/blog/hello-world.html</link>
+      <guid isPermaLink="true">https://michaeltarekegn.com/blog/hello-world.html</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Why this blog exists and what will end up here.</description>
+      <category>meta</category>
+      <content:encoded><![CDATA[<p>This is the first post on a new corner of the site. The rest of the site lists finished things: papers, projects, awards. This part is for the notes that come before and in between.</p>
+<h2 id="what-goes-here">What goes here<a class="heading-anchor" href="#what-goes-here" aria-label="Link to this section">#</a></h2>
+<p>Roughly three kinds of posts:</p>
+<ul>
+<li><strong>Research notes.</strong> Ideas, papers and open questions from ML research.</li>
+<li><strong>Build logs.</strong> Things being built, what broke, and what changed.</li>
+<li><strong>Hackathons.</strong> Short write-ups after a weekend of building.</li>
+</ul>
+<h2 id="why-write-it-down">Why write it down<a class="heading-anchor" href="#why-write-it-down" aria-label="Link to this section">#</a></h2>
+<p>Writing an idea out is a good test of whether it holds together. If a post is useful to someone else too, even better.</p>
+<blockquote>
+<p>Posts here are working notes, not polished papers. Expect rough edges.</p>
+</blockquote>
+<p>More soon. If you want to follow along, there's an <a href="https://michaeltarekegn.com/blog/feed.xml">RSS feed</a>.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
