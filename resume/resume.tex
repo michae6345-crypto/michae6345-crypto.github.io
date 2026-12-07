@@ -1,0 +1,126 @@
+% Michael Tarekegn - resume
+% Build:  ./resume/build.sh   (tectonic + metadata scrub -> ../resume.pdf)
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.5in,top=0.42in,bottom=0.42in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+% No title/author/creator in the PDF info dictionary.
+\usepackage[hidelinks,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={}]{hyperref}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{mute}{HTML}{555555}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{0.98}
+\AtBeginDocument{\fontsize{9.5}{11.4}\selectfont}
+
+\titleformat{\section}{\bfseries\normalsize\uppercase}{}{0pt}{}[\vspace{1.5pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist[itemize]{leftmargin=12pt,itemsep=0pt,topsep=1pt,parsep=0pt,label={\textbullet}}
+
+% \entry{Left bold}{right}{left italic}{right italic}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{\color{mute}#4} \\
+  \end{tabularx}\vspace{-3pt}}
+% \proj{Name | stack}{award}
+\newcommand{\proj}[2]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    #1 & \textit{#2} \\
+  \end{tabularx}\vspace{-3pt}}
+\newcommand{\me}{\textbf{M.~Tarekegn}}
+
+\begin{document}
+
+\begin{center}
+  {\Huge\bfseries Michael Tarekegn}\\[4pt]
+  \footnotesize
+  \href{https://michaeltarekegn.com}{michaeltarekegn.com} \,|\,
+  \href{mailto:michae6345@gmail.com}{michae6345@gmail.com} \,|\,
+  \href{https://github.com/michae6345-crypto}{github.com/michae6345-crypto} \,|\,
+  \href{https://www.linkedin.com/in/michael-tarekegn-8a4195365/}{linkedin.com/in/michael-tarekegn-8a4195365} \,|\,
+  \href{https://x.com/mmtarekegn}{x.com/mmtarekegn}
+\end{center}
+\vspace{-6pt}
+
+\section{Education}
+\entry{Los Angeles Center for Enriched Studies}{Los Angeles, CA}{GPA 5.18 W \,|\, SAT 1530}{Expected June 2027}
+\begin{itemize}
+  \item Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Stats, Symbolic Logic
+\end{itemize}
+
+\section{Experience}
+\entry{Y Combinator}{Dec 2026 -- Present}{Fellow, building miyagi}{\href{https://miyagi.study}{miyagi.study}}
+\begin{itemize}
+  \item Building miyagi, a desktop tutor that breaks a YouTube tutorial into steps and waits until it sees each one work on your screen
+  \item Wrote the engine (Python, FastAPI, WebSockets): reads the screen via Apple Vision OCR at 0.3\,s/frame, generates a lesson live in 24--65\,s
+  \item First version won SanD Hacks 2026; all 43 generated step titles across five test tutorials matched their transcripts
+\end{itemize}
+
+\entry{Cal State LA}{May 2026 -- Present}{ML Researcher, NASA- and NSF-funded lab (Dr.\ Mohammad Pourhomayoun)}{Los Angeles, CA}
+\begin{itemize}
+  \item Built a Python pipeline joining air-quality and asthma ER records across 52 California counties (2016--2023)
+  \item Benchmarked random forest against LSTM forecasters for daily ER visits; paper accepted to CSCI 2026 (Springer Nature)
+\end{itemize}
+
+\entry{UCLA Department of Mathematics}{Sep 2025 -- Aug 2026}{Math and ML Researcher}{Los Angeles, CA}
+\begin{itemize}
+  \item Classified the critical points and saddles of linear self-attention under cross-entropy loss via Hessian eigenvalue analysis
+  \item Derived analytic query, key and value gradients; verified a closed-form critical point in NumPy over 1,000 random trials per configuration. Presented to UCLA math faculty
+\end{itemize}
+
+\entry{Algoverse AI Research}{Aug 2025 -- Sep 2026}{ML Researcher}{Remote}
+\begin{itemize}
+  \item Crossed FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four stiff and hyperbolic PDEs: 40 H100 runs in a PyTorch harness I built
+  \item FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop
+\end{itemize}
+
+\section{Publications}
+\begin{itemize}[label={},leftmargin=0pt]
+  \item \me\ et al. ``Optimizer or Precision? Understanding Optimizer--Precision Interactions in PINNs.'' \textit{NeurIPS 2026 OPT Workshop}, poster.
+  \item K.~Williams, A.~Tunyan, \me, M.~Pourhomayoun. ``Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models.'' \textit{CSCI 2026, Springer Nature}.
+  \item \me, A.~Erlikhman, P.~Juang. ``Interpretable Multilingual Attribution of Frontier LLMs.'' \textit{IEEE BigData 2026 High School Symposium}. \textbf{Best Paper Finalist}, top 12 of 130.
+  \item A.~Erlikhman, \me, P.~Juang. ``Who Wrote This? LLM Judges Encode Authorship Without a Detectable Sense of Self.'' \textit{IEEE BigData 2026 WLLFM Workshop}.
+\end{itemize}
+
+\section{Projects}
+\proj{\textbf{Hivemind} \,|\, TypeScript, Next.js, Postgres, GitHub Actions}{Winner, Lemma Track, SEP Hacks @ USC}
+\begin{itemize}
+  \item Shared memory for a team's AI coding agents: correct one and they all learn it. Built the learning engine and integrations
+  \item Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory
+\end{itemize}
+\proj{\textbf{Monte} \,|\, TypeScript, Next.js, Plaid, Supabase}{1st Place, Finance Track, ACM@USC TrojanHacks}
+\begin{itemize}
+  \item Built the backend and a seeded Monte Carlo engine that picks the best card per transaction, net of fees and interest
+\end{itemize}
+
+\section{Leadership}
+\entry{AI \& Machine Learning Initiative}{2024 -- Present}{Co-Founder and CTO}{Los Angeles, CA}
+\begin{itemize}
+  \item Co-designed a free AI curriculum taught in LACES AP CS and now piloting in LAUSD
+  \item Co-led sponsor outreach for a free AI summit for 500+ LA students: Google DeepMind, Microsoft, Jane Street, Snap
+  \item Speaker on aiEDU's student AI panel at NCSS 2026
+\end{itemize}
+
+\section{Awards \& Programs}
+\begin{itemize}
+  \item \textbf{Y Combinator Fellow} (2026); Y Combinator Startup School, \$30K+ in compute credits
+  \item \textbf{Winner, SanD Hacks 2026} (miyagi) \,\textperiodcentered\, \textbf{Top 8}, Citadel Securities Terminal High School Competition
+  \item Programs: WISE @ MIT, Up Close @ Caltech, Engineering Preview @ Columbia, FAST @ Harvey Mudd, PEEP @ UPenn
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} Python, C++, C, TypeScript, JavaScript, LaTeX \quad
+\textbf{ML:} PyTorch, scikit-learn, NumPy, pandas \\
+\textbf{Web:} FastAPI, React, Next.js, Postgres, Supabase, Plaid \quad
+\textbf{Tools:} Git, GitHub Actions, Vercel, Jupyter
+
+\end{document}
