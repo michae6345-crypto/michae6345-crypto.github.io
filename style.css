@@ -396,34 +396,34 @@ a.chip img { width: 1.05em; height: 1.05em; margin: 0; border-radius: 3px; objec
 }
 .badge:hover { border-color: color-mix(in srgb, var(--yc) 65%, var(--line)); background: color-mix(in srgb, var(--yc) 13%, var(--bg)); }
 
-/* ───────── cursor pass: warm near-black, regular-weight display type, pills ───────── */
+/* ───────── cursor pass: neutral black (no tint), regular-weight display type, pills ───────── */
 :root {
-  --bg: #f7f7f4;
-  --fg: #3b3a33;
-  --strong: #14120b;
-  --secondary: #3b3a33;
-  --muted: #7a786f;
-  --faint: rgba(20, 18, 11, .25);
-  --line: rgba(20, 18, 11, .09);
-  --button: #ecebe5;
-  --hover: rgba(20, 18, 11, .04);
-  --cta-bg: #14120b;
-  --cta-fg: #f7f7f4;
+  --bg: #fafafa;
+  --fg: #3f3f3f;
+  --strong: #0a0a0a;
+  --secondary: #3f3f3f;
+  --muted: #767676;
+  --faint: rgba(0, 0, 0, .25);
+  --line: rgba(0, 0, 0, .09);
+  --button: #f0f0f0;
+  --hover: rgba(0, 0, 0, .04);
+  --cta-bg: #0a0a0a;
+  --cta-fg: #fafafa;
   --grain-opacity: .035;
   --t-base: .95rem;
 }
 html.dark {
-  --bg: #14120b;
-  --fg: #c9c7c0;
-  --strong: #edecec;
-  --secondary: #c9c7c0;
-  --muted: #8b8980;
-  --faint: rgba(237, 236, 236, .25);
-  --line: rgba(237, 236, 236, .085);
-  --button: #1d1b14;
-  --hover: rgba(237, 236, 236, .045);
-  --cta-bg: #edecec;
-  --cta-fg: #14120b;
+  --bg: #0a0a0a;
+  --fg: #c4c4c4;
+  --strong: #f5f5f5;
+  --secondary: #c4c4c4;
+  --muted: #8a8a8a;
+  --faint: rgba(255, 255, 255, .25);
+  --line: rgba(255, 255, 255, .085);
+  --button: #151515;
+  --hover: rgba(255, 255, 255, .045);
+  --cta-bg: #f5f5f5;
+  --cta-fg: #0a0a0a;
   --grain-opacity: .045;
 }
 .wrap { width: min(calc(100% - 2.5rem), 44rem); }
