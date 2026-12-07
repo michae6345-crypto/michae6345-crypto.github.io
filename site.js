@@ -37,26 +37,6 @@
     link.hidden = false;
   });
 
-  // live Los Angeles clock in the hero
-  var clock = document.querySelector('[data-clock]');
-  if (clock && window.Intl && Intl.DateTimeFormat) {
-    var fmt;
-    try {
-      fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' });
-    } catch (e) { fmt = null; }
-    if (fmt) {
-      var tick = function () {
-        var now = new Date();
-        clock.textContent = fmt.format(now);
-        clock.setAttribute('datetime', now.toISOString());
-      };
-      tick();
-      setInterval(tick, 15000);
-      var wrap = clock.closest('[hidden]');
-      if (wrap) wrap.hidden = false;
-    }
-  }
-
   // "Now" list: show the newest N, fold the rest behind a toggle
   document.querySelectorAll('ol.updates[data-visible]').forEach(function (list) {
     var limit = parseInt(list.getAttribute('data-visible'), 10) || 5;
