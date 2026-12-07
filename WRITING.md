@@ -162,7 +162,7 @@ to force a line break.
 > It can hold *formatting* or `code`.
 ```
 
-In essays a blockquote is styled as a pull quote.
+A blockquote is set off with a plain bar on the left, in both sections.
 
 ### Code blocks
 

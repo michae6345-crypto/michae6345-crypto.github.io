@@ -709,7 +709,7 @@ def load_entries(coll, include_drafts):
 
 # --------------------------------------------------------------------------- generative cover
 
-def generative_cover(slug, label=True):
+def generative_cover(slug):
     """Deterministic topographic cover for a slug. Colors come from CSS (blog.css), so it themes.
     No inline styles (CSP): ring delays come from :nth-child in blog.css, the ring origin from the
     SVG transform-origin presentation attribute."""
@@ -770,8 +770,7 @@ def generative_cover(slug, label=True):
 <path class="gen-cross" d="M0 {cy:.1f}H{W}M{cx:.1f} 0V{H}"/>
 <circle class="gen-mark" cx="{cx:.1f}" cy="{cy:.1f}" r="3"/>{"".join(marks)}
 </svg>'''
-    tag = f'<span class="cover-tag" aria-hidden="true">{seed[:4]} &middot; {esc(slug)}</span>' if label else ""
-    return svg + tag
+    return svg
 
 
 def cover_html(post, cls):
@@ -885,13 +884,12 @@ def render_blog_index(posts):
             feat = ' data-featured=""' if n == 0 else ""
             rows.append(f'''      <li class="post-row reveal {d(n + 3)}" data-tags="{keys}"{feat}>
         <a class="post-link" href="{p["slug"]}.html">
-          <time class="post-date" datetime="{p["date"].isoformat()}">{p["date"].isoformat()}</time>
           <span class="post-main">
             <span class="post-title">{esc(p["title"])}{draft_badge(p)}</span>
             <span class="post-desc">{esc(p["description"])}</span>
-            <span class="post-tags">{tag_pills(p["tags"])}</span>
+            <span class="post-row-meta"><time class="post-date" datetime="{p["date"].isoformat()}">{fmt_date(p["date"])}</time><span class="dot" aria-hidden="true">&middot;</span><span class="post-time">{p["minutes"]} min read</span><span class="post-tags">{tag_pills(p["tags"])}</span></span>
           </span>
-          <span class="post-side"><span class="post-time">{p["minutes"]} min</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span>
+          <span class="card-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </li>''')
 
@@ -1048,10 +1046,9 @@ def render_essay(e, newer, older):
       <a class="essay-all" href="index.html"><span aria-hidden="true">&larr; </span>All essays</a>{pager}
     </nav>
   </main>'''
-    font = ('\n  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>')
     return page(ESSAYS, title=f"{e['title']} · {AUTHOR}", description=e["description"] or e["title"],
                 url=f"{SITE}/essays/{e['slug']}.html", body=body, body_class="essays essay-page",
-                og_type="article", extra_head=font)
+                og_type="article")
 
 
 # --------------------------------------------------------------------------- feeds
