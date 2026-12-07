@@ -6,7 +6,11 @@ projects-standalone.html
 tweaks-panel.jsx
 .thumbnail
 
+# Unpublished writing. Built only with `python3 build_blog.py --drafts` (see WRITING.md).
+drafts/
+
 # OS noise
 Thumbs.db
 desktop.ini
 .DS_Store
+.claude/

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Michael Tarekegn &#183; Essays</title>
+    <link>https://michaeltarekegn.com/essays/</link>
+    <description>Longer pieces, written slowly and revised often.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://michaeltarekegn.com/essays/feed.xml" rel="self" type="application/rss+xml"/>
+  </channel>
+</rss>

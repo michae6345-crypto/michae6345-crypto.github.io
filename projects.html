@@ -3,40 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- shared-head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="build" content="20261205-0100">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f7f3f0'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261205-2">
+  <script src="theme-init.js?v=20261205-2"></script>
+  <script src="site.js?v=20261205-2" defer></script>
+  <!-- shared-head:end -->
   <meta name="description" content="Papers, research roles, and projects by Michael Tarekegn.">
   <meta name="author" content="Michael Tarekegn">
-  <meta name="build" content="20261205-0000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="My Projects &middot; Michael Tarekegn">
   <meta property="og:description" content="Papers, research roles, and projects by Michael Tarekegn.">
   <meta property="og:url" content="https://michaeltarekegn.com/projects.html">
   <link rel="canonical" href="https://michaeltarekegn.com/projects.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f7f3f0'/%3E%3C/svg%3E">
   <title>My Projects &middot; Michael Tarekegn</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261205-1">
-  <script>
-    (function () {
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) {}
-      var prefers = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      if ((stored || prefers) === 'dark') document.documentElement.classList.add('dark');
-    })();
-  </script>
 </head>
 <body>
   <header class="site-header wrap">
     <a class="site-wordmark" href="index.html">Michael Tarekegn</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html#about">About Me</a>
-      <a href="projects.html" aria-current="page">My Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="essays/">Essays</a>
       <a href="blog/">Blog</a>
-      <a href="index.html#awards">Awards</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
-    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color scheme"><span aria-hidden="true">&#9680;</span></button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color scheme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg></button>
   </header>
 
   <main class="page wrap">
@@ -47,7 +43,7 @@
     <section class="group" aria-labelledby="pubs">
       <h2 id="pubs">Research</h2>
       <ul class="paper-list">
-          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="paper-1.html">Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs</a></strong><em>NeurIPS 2026 OPT Workshop &middot; Poster</em><span class="coauthors">M. Tarekegn et al. &middot; Algoverse</span></div><span class="paper-links"><a href="https://openreview.net/forum?id=uyYM0lHArz" target="_blank" rel="noopener">OpenReview</a></span></div></li>
+          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="paper-1.html">Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs</a></strong><em>NeurIPS 2026 OPT Workshop &middot; Poster</em><span class="coauthors">M. Tarekegn et al. &middot; Algoverse</span></div><span class="paper-links"><a href="https://openreview.net/forum?id=uyYM0lHArz" target="_blank" rel="noopener noreferrer">OpenReview</a></span></div></li>
           <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="project-2.html">Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models</a></strong><em>CSCI 2026 &middot; Springer Nature</em><span class="coauthors">K. Williams, A. Tunyan, M. Tarekegn, M. Pourhomayoun &middot; Cal State LA</span></div><span class="paper-links"><a href="project-2.html">Details</a><span>Proceedings 2027</span></span></div></li>
           <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="paper-2.html">Interpretable Multilingual Attribution of Frontier LLMs</a></strong><em>IEEE BigData 2026 High School Symposium &middot; Best Paper Finalist</em><span class="coauthors">M. Tarekegn, A. Erlikhman, P. Juang</span></div><span class="paper-links"><a href="paper-2.html">Details</a><span>Paper out Dec 2026</span></span></div></li>
           <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong>Who Wrote This? LLM Judges Encode Authorship Without a Detectable Sense of Self</strong><em>IEEE BigData 2026 &middot; WLLFM Workshop</em><span class="coauthors">A. Erlikhman, M. Tarekegn, P. Juang</span></div><span class="paper-links"><span>Paper out Dec 2026</span></span></div></li>
@@ -57,10 +53,10 @@
     <section class="group" aria-labelledby="exp">
       <h2 id="exp">Experience</h2>
       <div class="card-list">
-        <a class="card-link" href="project-4.html"><span><span class="card-title">Cofounder &amp; CTO @ AI &amp; Machine Learning Initiative</span><span class="card-description">Building the frontier of AI education for teens.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-1.html"><span><span class="card-title">ML Researcher @ UCLA</span><span class="card-description">Characterizing the critical points of linear self-attention.</span></span><span class="card-side"><span class="card-date">2025</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-2.html"><span><span class="card-title">ML Researcher @ Cal State LA</span><span class="card-description">NASA-funded spatiotemporal ML for air quality prediction.</span></span><span class="card-side"><span class="card-date">2025</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-3.html"><span><span class="card-title">ML Researcher @ Algoverse AI</span><span class="card-description">Benchmarking physics-informed neural networks across precision and optimizer settings.</span></span><span class="card-side"><span class="card-date">2025</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
+        <a class="card-link" href="project-4.html"><span><span class="card-title">Cofounder &amp; CTO @ AI &amp; Machine Learning Initiative</span><span class="card-description">AI education for teens.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
+        <a class="card-link" href="project-1.html"><span><span class="card-title">ML Researcher @ UCLA</span><span class="card-description">Characterized the critical points of linear self-attention.</span></span><span class="card-side"><span class="card-date">2025&ndash;26</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
+        <a class="card-link" href="project-2.html"><span><span class="card-title">ML Researcher @ Cal State LA</span><span class="card-description">NASA-funded spatiotemporal ML for air quality prediction.</span></span><span class="card-side"><span class="card-date">2025&ndash;26</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
+        <a class="card-link" href="project-3.html"><span><span class="card-title">ML Researcher @ Algoverse AI</span><span class="card-description">Benchmarked physics-informed neural networks across precision and optimizer settings.</span></span><span class="card-side"><span class="card-date">2025&ndash;26</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
       </div>
     </section>
 
@@ -76,7 +72,12 @@
     </section>
   </main>
 
-  <footer class="site-footer wrap"><span>&copy; 2026 Michael Tarekegn</span></footer>
-  <script src="site.js?v=20261205-1" defer></script>
+  <footer class="site-footer wrap">
+    <span>&copy; 2026 Michael Tarekegn</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="blog/feed.xml">RSS</a>
+      <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
 </body>
 </html>

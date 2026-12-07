@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update by hand when top-level pages are added or removed. Blog and essay posts are not listed; their index pages link to them. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://michaeltarekegn.com/</loc></url>
+  <url><loc>https://michaeltarekegn.com/projects.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/essays/</loc></url>
+  <url><loc>https://michaeltarekegn.com/blog/</loc></url>
+  <url><loc>https://michaeltarekegn.com/paper-1.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/paper-2.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-1.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-2.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-3.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-4.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-5.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-6.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-7.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-8.html</loc></url>
+  <url><loc>https://michaeltarekegn.com/project-9.html</loc></url>
+</urlset>
