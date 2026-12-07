@@ -400,3 +400,7 @@ a.chip img { display: block; flex: 0 0 auto; width: 14px; height: 14px; margin: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+.detail ul { margin: 0 0 var(--s-4); padding-left: 1.1rem; }
+.detail li { margin: .3rem 0; color: var(--fg); line-height: 1.6; }
+.detail li::marker { color: var(--muted); }
+.detail-note { color: var(--muted); font-size: .92em; }

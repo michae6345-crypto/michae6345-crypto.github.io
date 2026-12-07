@@ -9,15 +9,15 @@
   <meta name="build" content="20261206-5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5f5f5'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/google-sans-flex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261206-5">
+  <link rel="stylesheet" href="style.css?v=20261206-6">
   <script src="theme-init.js?v=20261206-5"></script>
   <script src="site.js?v=20261206-5" defer></script>
   <!-- shared-head:end -->
-  <meta name="description" content="Shared memory for a team&rsquo;s AI coding agents. Correct one agent, every agent learns.">
+  <meta name="description" content="Shared memory for AI coding agents. One fix, every agent learns.">
   <meta name="author" content="Michael Tarekegn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hivemind &middot; Michael Tarekegn">
-  <meta property="og:description" content="Shared memory for a team&rsquo;s AI coding agents. Correct one agent, every agent learns.">
+  <meta property="og:description" content="Shared memory for AI coding agents. One fix, every agent learns.">
   <meta property="og:url" content="https://michaeltarekegn.com/project-8.html">
   <link rel="canonical" href="https://michaeltarekegn.com/project-8.html">
   <title>Hivemind &middot; Michael Tarekegn</title>
@@ -40,9 +40,14 @@
     <p class="eyebrow">Project &middot; 2026 &middot; SEP Hacks</p>
     <h1 class="page-title">Hivemind</h1>
     <div class="detail">
-      <p>Shared memory for a team's AI coding agents. When an engineer corrects their agent, Hivemind turns the correction into a short lesson. A lead approves it, and every teammate's agent (Claude Code, Cursor, Codex, Copilot, Gemini CLI) loads it at the start of its next session. Security can lock rules so a lesson that contradicts them never reaches an agent.</p>
-      <p>I built the learning engine and the agent integrations: Claude Haiku decides whether a correction is a reusable rule, merges it with existing lessons and checks it against locked rules. Lessons are ranked by a confidence score that goes up when they hold and down when they get corrected.</p>
-      <p>In an eval of 12 coding tasks with 3 runs each, graded by code, headless Claude Code broke the team's unwritten rules in 22 of 36 runs with no memory and 0 of 36 with Hivemind's lessons.</p>
+      <p>Shared memory for a team&rsquo;s AI coding agents. Fix one agent and the whole team&rsquo;s agents learn it.</p>
+      <ul>
+        <li>Turns an engineer&rsquo;s correction into a short lesson; a lead approves it.</li>
+        <li>Every agent (Claude Code, Cursor, Codex, Copilot, Gemini CLI) loads approved lessons on its next session.</li>
+        <li>Security can lock rules so contradicting lessons never ship.</li>
+        <li>I built the learning engine and agent integrations: Claude Haiku filters, merges and checks lessons, ranked by a confidence score.</li>
+      </ul>
+      <p class="detail-note">Eval: agents broke the team&rsquo;s unwritten rules in 22 of 36 runs without Hivemind, 0 of 36 with it. Built at SEP Hacks 2026.</p>
       <div class="detail-links">
         <a class="detail-link" href="https://hivemind-q17i.onrender.com" target="_blank" rel="noopener noreferrer">Live site &#8599;&#xFE0E;</a>
         <a class="detail-link" href="https://github.com/michae6345-crypto/hivemind" target="_blank" rel="noopener noreferrer">GitHub &#8599;&#xFE0E;</a>

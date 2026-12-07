@@ -9,15 +9,15 @@
   <meta name="build" content="20261206-5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5f5f5'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/google-sans-flex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261206-5">
+  <link rel="stylesheet" href="style.css?v=20261206-6">
   <script src="theme-init.js?v=20261206-5"></script>
   <script src="site.js?v=20261206-5" defer></script>
   <!-- shared-head:end -->
-  <meta name="description" content="What your credit cards really cost you, and the right card for every purchase.">
+  <meta name="description" content="True cost of each credit card, and the best card per purchase.">
   <meta name="author" content="Michael Tarekegn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Monte &middot; Michael Tarekegn">
-  <meta property="og:description" content="What your credit cards really cost you, and the right card for every purchase.">
+  <meta property="og:description" content="True cost of each credit card, and the best card per purchase.">
   <meta property="og:url" content="https://michaeltarekegn.com/project-9.html">
   <link rel="canonical" href="https://michaeltarekegn.com/project-9.html">
   <title>Monte &middot; Michael Tarekegn</title>
@@ -40,9 +40,14 @@
     <p class="eyebrow">Project &middot; 2026 &middot; TrojanHacks</p>
     <h1 class="page-title">Monte</h1>
     <div class="detail">
-      <p>Rewards apps show you points. Monte shows what your credit cards really cost you: a year of rewards and perks used, minus annual fees and interest, per card. It replays the same purchases on the best card already in your wallet, ranks your cards at the register, and says which cards are worth keeping.</p>
-      <p>I built the backend: the Plaid integration, a Monte Carlo simulation that resamples your own months into 1,000 simulated years, a linear-programming optimizer that checks greedy card routing against the true optimum under spending caps, and the test suite. The AI never does the math; every dollar traces to a published card rule.</p>
-      <p>Built at ACM@USC TrojanHacks 2026, Finance track.</p>
+      <p>Shows what each credit card actually earns you after fees and interest, and picks the best card for every purchase.</p>
+      <ul>
+        <li>I built the backend: Plaid integration, test suite, and the math.</li>
+        <li>Monte Carlo simulation resamples your own months into 1,000 simulated years.</li>
+        <li>A linear program checks greedy card routing against the true optimum under spending caps.</li>
+        <li>Every dollar traces to a published card rule; the AI never does the math.</li>
+      </ul>
+      <p class="detail-note">Built at ACM@USC TrojanHacks 2026, Finance track.</p>
       <div class="detail-links">
         <a class="detail-link" href="https://ace-eta-beryl.vercel.app" target="_blank" rel="noopener noreferrer">Live site &#8599;&#xFE0E;</a>
         <a class="detail-link" href="https://youtu.be/Tn4YrpoLjh8" target="_blank" rel="noopener noreferrer">Demo video &#8599;&#xFE0E;</a>
