@@ -27,16 +27,6 @@
   }, { passive: true });
   onScroll();
 
-  // email: assembled at runtime from reversed parts so the address never sits in the HTML
-  document.querySelectorAll('a.js-email').forEach(function (link) {
-    var rev = function (s) { return (s || '').split('').reverse().join(''); };
-    var user = rev(link.getAttribute('data-u'));
-    var domain = rev(link.getAttribute('data-d'));
-    if (!user || !domain) return;
-    link.href = 'mailto:' + user + '@' + domain;
-    link.hidden = false;
-  });
-
   // "Now" list: show the newest N, fold the rest behind a toggle
   document.querySelectorAll('ol.updates[data-visible]').forEach(function (list) {
     var limit = parseInt(list.getAttribute('data-visible'), 10) || 5;

@@ -10,7 +10,7 @@ from `main` at https://michaeltarekegn.com.
 | `paper-*.html`, `project-*.html` | Detail pages |
 | `resume.pdf` | Resume, linked from the nav and the home page |
 | `style.css` | All styles, light and dark themes, `@font-face` for the self-hosted fonts |
-| `site.js` | Theme toggle, animated folds, "Now" list folding, LA clock, email link assembly, header hairline on scroll |
+| `site.js` | Theme toggle, animated folds, "Now" list folding, header hairline on scroll |
 | `theme-init.js` | Tiny synchronous script in `<head>` that applies the saved/preferred theme before first paint |
 | `fonts/` | Self-hosted woff2 (latin subset): Google Sans Flex at 400/500/600 (the one sans, used everywhere) and JetBrains Mono (variable; only link chips and code) |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |
@@ -54,8 +54,6 @@ The other top-level pages carry the same blocks; update them together.
   real headers (e.g. a CDN in front of Pages).
 - `Referrer-Policy: strict-origin-when-cross-origin` via `<meta name="referrer">`;
   every `target="_blank"` link has `rel="noopener noreferrer"`.
-- The email address is not in the HTML source; `site.js` assembles the `mailto:`
-  link from reversed parts in `data-u` / `data-d`.
 
 ## Local preview
 
