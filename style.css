@@ -351,3 +351,116 @@ summary:hover::before, summary:hover span { color: var(--strong); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* inline link chips (Antigravity-style: mono label in a soft rounded box) */
+a.chip,
+.updates a.chip,
+.timeline-entry a.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  margin: 0;
+  padding: .06em .5em;
+  border: 1px solid color-mix(in srgb, var(--strong) 9%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  color: var(--strong);
+  font: 500 .84em/1.55 var(--mono);
+  letter-spacing: -.01em;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  vertical-align: baseline;
+  transition: background-color .18s ease, border-color .18s ease, text-decoration-color .18s ease;
+}
+a.chip:hover,
+a.chip:focus-visible {
+  border-color: color-mix(in srgb, var(--strong) 22%, transparent);
+  background: color-mix(in srgb, var(--fg) 11%, var(--bg));
+  text-decoration-color: currentColor;
+}
+a.chip img { width: 1.05em; height: 1.05em; margin: 0; border-radius: 3px; object-fit: contain; }
+.role a.chip { font-size: .9em; }
+
+/* hero YC badge: rounded rectangle, mono */
+.badge {
+  border-radius: 8px;
+  padding: .3rem .7rem .3rem .6rem;
+  border-color: color-mix(in srgb, var(--yc) 35%, var(--line));
+  background: color-mix(in srgb, var(--yc) 8%, var(--bg));
+  color: var(--strong);
+  font: 600 .72rem/1.4 var(--mono);
+  letter-spacing: .02em;
+}
+.badge:hover { border-color: color-mix(in srgb, var(--yc) 65%, var(--line)); background: color-mix(in srgb, var(--yc) 13%, var(--bg)); }
+
+/* ───────── cursor pass: warm near-black, regular-weight display type, pills ───────── */
+:root {
+  --bg: #f7f7f4;
+  --fg: #3b3a33;
+  --strong: #14120b;
+  --secondary: #3b3a33;
+  --muted: #7a786f;
+  --faint: rgba(20, 18, 11, .25);
+  --line: rgba(20, 18, 11, .09);
+  --button: #ecebe5;
+  --hover: rgba(20, 18, 11, .04);
+  --cta-bg: #14120b;
+  --cta-fg: #f7f7f4;
+  --grain-opacity: .035;
+  --t-base: .95rem;
+}
+html.dark {
+  --bg: #14120b;
+  --fg: #c9c7c0;
+  --strong: #edecec;
+  --secondary: #c9c7c0;
+  --muted: #8b8980;
+  --faint: rgba(237, 236, 236, .25);
+  --line: rgba(237, 236, 236, .085);
+  --button: #1d1b14;
+  --hover: rgba(237, 236, 236, .045);
+  --cta-bg: #edecec;
+  --cta-fg: #14120b;
+  --grain-opacity: .045;
+}
+.wrap { width: min(calc(100% - 2.5rem), 44rem); }
+
+/* announcement bar */
+.announce { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .55rem 1rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--strong) 3%, var(--bg)); color: var(--fg); font: 400 .8rem/1.4 var(--sans); text-decoration: none; animation: fade-in .5s ease both; }
+.announce img { width: 14px; height: 14px; }
+.announce strong { color: var(--strong); font-weight: 500; }
+.announce-arrow { color: var(--muted); transition: transform .2s var(--ease), color .2s ease; }
+.announce:hover { color: var(--strong); }
+.announce:hover .announce-arrow { color: var(--strong); transform: translateX(3px); }
+
+/* header: wordmark left, nav right, pill CTA */
+.main-nav { margin: 0 0 0 auto; gap: .1rem; }
+.main-nav a { font-weight: 400; font-size: .86rem; }
+.main-nav a.nav-cta { margin-left: .5rem; padding: .32rem .85rem; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); font-weight: 500; }
+.main-nav a.nav-cta:hover { background: color-mix(in srgb, var(--cta-bg) 85%, var(--bg)); color: var(--cta-fg); }
+.main-nav a.nav-cta::after { content: none; }
+.theme-toggle { margin-left: .25rem; }
+
+/* hero: big, regular weight, tight tracking, left aligned */
+.profile { padding-top: clamp(2.5rem, 9vw, 5.5rem); }
+.hero-top { justify-content: flex-start; margin-bottom: var(--s-4); }
+h1 { font-weight: 400; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.02; letter-spacing: -.04em; }
+.role { margin-top: var(--s-4); color: var(--fg); font-size: 1.12rem; }
+.quick-links a { border-radius: 999px; padding: .32rem .8rem; font-weight: 400; }
+
+/* section titles: sentence case display type instead of mono caps */
+.content-section { padding-top: clamp(3rem, 8vw, 4.5rem); }
+.section-title { display: block; margin: 0 0 var(--s-5); color: var(--strong); font: 400 1.45rem/1.25 var(--sans); letter-spacing: -.025em; text-transform: none; }
+.section-title::after { content: none; }
+.about p, .updates p { color: var(--fg); }
+.page-title { font-weight: 400; letter-spacing: -.035em; }
+
+@media (max-width: 600px) {
+  .announce { font-size: .74rem; }
+  .main-nav { margin: 0 auto 0 0; }
+  .main-nav a.nav-cta { margin-left: .2rem; padding: .3rem .7rem; }
+  .section-title { font-size: 1.3rem; }
+}

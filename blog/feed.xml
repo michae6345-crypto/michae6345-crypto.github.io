@@ -3,7 +3,7 @@
   <channel>
     <title>Michael Tarekegn &#183; Blog</title>
     <link>https://michaeltarekegn.com/blog/</link>
-    <description>Notes on ML research, things I’m building, and hackathons.</description>
+    <description>Notes on building miyagi, AI, and hackathons.</description>
     <language>en</language>
     <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://michaeltarekegn.com/blog/feed.xml" rel="self" type="application/rss+xml"/>

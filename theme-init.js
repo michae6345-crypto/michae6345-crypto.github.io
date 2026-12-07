@@ -3,6 +3,6 @@
 (function () {
   var stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
-  var prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var prefers = 'dark'; // dark by default, like Cursor; the toggle still saves a choice
   if ((stored || prefers) === 'dark') document.documentElement.classList.add('dark');
 })();

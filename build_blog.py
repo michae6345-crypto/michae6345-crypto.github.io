@@ -40,7 +40,7 @@ BLOG = {
     "src": ROOT / "blog" / "posts",
     "drafts": DRAFTS / "blog",
     "title": "Blog",
-    "intro": "Notes on ML research, things I&rsquo;m building, and hackathons.",  # HTML allowed
+    "intro": "Notes on building miyagi, AI, and hackathons.",  # HTML allowed
     "css": "blog.css",
     "js": "blog/blog.js",
     "notes_heading": "Footnotes",
