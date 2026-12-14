@@ -174,7 +174,7 @@ def set_current(header, section):
         warn("no <nav class=\"main-nav\"> in the index.html header; aria-current not set.")
         return header
     body = nav.group(2)
-    found = {"blog": False, "essays": False}
+    found = {"essays": False}
 
     def mark(m):
         target = nav_target(m.group(2))
@@ -186,7 +186,7 @@ def set_current(header, section):
     body = re.sub(r'(<a\b[^>]*?\bhref="([^"]*)"[^>]*?)(?=\s*>)', mark, body)
     m_indent = re.search(r"\n([ \t]*)<a\b", body)
     indent = m_indent.group(1) if m_indent else " "
-    for sec, label in (("blog", "Blog"), ("essays", "Essays")):
+    for sec, label in (("essays", "Essays"),):
         if not found[sec]:
             current = ' aria-current="page"' if sec == section else ""
             trail = body[len(body.rstrip()):]
@@ -805,7 +805,6 @@ def page(coll, *, title, description, url, body, body_class, og_type="website", 
   <meta property="og:description" content="{attr(description)}">
   <meta property="og:url" content="{attr(url)}">{image}
   <link rel="canonical" href="{attr(url)}">
-  <link rel="alternate" type="application/rss+xml" title="{AUTHOR} &middot; {coll["title"]}" href="{SITE}/{coll["key"]}/feed.xml">
   <title>{esc(title)}</title>{extra_head}
   <link rel="stylesheet" href="../{versioned(coll["css"], css_v)}">
   <script src="{versioned(js_href, js_v)}" defer></script>
@@ -1003,13 +1002,12 @@ def render_essays_index(essays):
         listing = f'''    <div class="essays-empty reveal {d(3)}">
       <p class="essays-empty-mark" aria-hidden="true">&para;</p>
       <p class="essays-empty-title">First essay in progress<span class="caret" aria-hidden="true"></span></p>
-      <p class="essays-empty-note">Subscribe via <a href="feed.xml">RSS</a> and it&rsquo;ll find you when it&rsquo;s done.</p>
     </div>
 '''
     label = f'{count} essay{"s" if count != 1 else ""}' if count else "Nothing published yet"
     body = f'''  <main class="page essays-index wrap">
     <header class="essays-head">
-      <p class="essays-kicker reveal {d(0)}"><span>{label}</span><span class="sep" aria-hidden="true">&middot;</span><a href="feed.xml">RSS</a></p>
+      <p class="essays-kicker reveal {d(0)}"><span>{label}</span></p>
       <h1 class="essays-title reveal {d(1)}">{coll["title"]}</h1>
       <p class="essays-intro reveal {d(2)}">{coll["intro"]}</p>
     </header>
@@ -1127,7 +1125,6 @@ def build(coll, include_drafts):
     else:
         outputs = {out_dir / "index.html": render_essays_index(entries)}
         render_one = render_essay
-    outputs[out_dir / "feed.xml"] = render_feed(coll, entries)
     for i, entry in enumerate(entries):
         newer = entries[i - 1] if i > 0 else None
         older = entries[i + 1] if i + 1 < len(entries) else None
@@ -1164,7 +1161,7 @@ def main():
     include_drafts = "--drafts" in sys.argv[1:]
     SHELL = load_shell()
     print(f"shell: header/footer/head copied from index.html ({SHELL['mode']})")
-    for coll in (BLOG, ESSAYS):
+    for coll in (ESSAYS,):
         build(coll, include_drafts)
     for msg in dict.fromkeys(WARNINGS):
         print(f"warning: {msg}")

@@ -383,3 +383,8 @@ a.chip img { display: block; flex: 0 0 auto; width: 14px; height: 14px; margin: 
 .detail li { margin: .3rem 0; color: var(--fg); line-height: 1.6; }
 .detail li::marker { color: var(--muted); }
 .detail-note { color: var(--muted); font-size: .92em; }
+
+/* slime click effect (site.js) */
+.slime-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.slime { position: fixed; z-index: 9999; width: 280px; height: 280px; margin: -140px 0 0 -140px; pointer-events: none; filter: url(#slime-goo); }
+.slime i { position: absolute; left: 50%; top: 50%; border-radius: 50%; will-change: transform; }

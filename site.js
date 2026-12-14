@@ -104,3 +104,84 @@
     });
   });
 })();
+
+// slime: clicking a button squishes it and flings gooey blobs that split apart
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'slime-defs');
+  svg.setAttribute('aria-hidden', 'true');
+  var filter = document.createElementNS(NS, 'filter');
+  filter.setAttribute('id', 'slime-goo');
+  filter.setAttribute('x', '-50%'); filter.setAttribute('y', '-50%');
+  filter.setAttribute('width', '200%'); filter.setAttribute('height', '200%');
+  var blur = document.createElementNS(NS, 'feGaussianBlur');
+  blur.setAttribute('in', 'SourceGraphic'); blur.setAttribute('stdDeviation', '4'); blur.setAttribute('result', 'b');
+  var matrix = document.createElementNS(NS, 'feColorMatrix');
+  matrix.setAttribute('in', 'b'); matrix.setAttribute('mode', 'matrix');
+  matrix.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8');
+  filter.appendChild(blur); filter.appendChild(matrix);
+  var defs = document.createElementNS(NS, 'defs');
+  defs.appendChild(filter); svg.appendChild(defs);
+  document.body.appendChild(svg);
+
+  var SEL = 'a.chip, .nav-cta, .quick-links a, .card-link, .view-all, .updates-toggle, button, summary';
+  function inkOf(el) {
+    var bg = getComputedStyle(el).backgroundColor;
+    var m = bg.match(/[\d.]+/g);
+    var opaque = m && (m.length < 4 || +m[3] > 0.6);
+    var light = m && (+m[0] + +m[1] + +m[2]) > 600;
+    return opaque && !light ? bg : getComputedStyle(document.documentElement).getPropertyValue('--strong') || '#111';
+  }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest && e.target.closest(SEL);
+    if (!el) return;
+    el.animate([
+      { transform: 'scale(1, 1)' },
+      { transform: 'scale(1.12, .84)', offset: .25 },
+      { transform: 'scale(.92, 1.1)', offset: .5 },
+      { transform: 'scale(1.04, .97)', offset: .75 },
+      { transform: 'scale(1, 1)' }
+    ], { duration: 520, easing: 'ease-out' });
+
+    var ink = inkOf(el);
+    var layer = document.createElement('div');
+    layer.className = 'slime';
+    layer.style.left = e.clientX + 'px';
+    layer.style.top = e.clientY + 'px';
+    document.body.appendChild(layer);
+
+    function blob(size, frames, opts) {
+      var b = document.createElement('i');
+      b.style.width = b.style.height = size + 'px';
+      b.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px';
+      b.style.background = ink;
+      layer.appendChild(b);
+      return b.animate(frames, opts);
+    }
+    // the mother blob swells, then gets pulled apart
+    blob(42, [
+      { transform: 'scale(.3)' }, { transform: 'scale(1.15)', offset: .3 }, { transform: 'scale(0)' }
+    ], { duration: 620, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+    // drops stretch off it and split again on the way out
+    var n = 5 + Math.floor(Math.random() * 3), last;
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + rand(-.4, .4);
+      var d = rand(55, 100), dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+      var dur = rand(700, 950);
+      [[1, rand(17, 25)], [rand(.55, .75), rand(11, 16)]].forEach(function (part) {
+        var k = part[0];
+        last = blob(part[1], [
+          { transform: 'translate(0,0) scale(.6)' },
+          { transform: 'translate(' + dx * .35 * k + 'px,' + dy * .35 * k + 'px) scale(1.1)', offset: .3 },
+          { transform: 'translate(' + dx * .8 * k + 'px,' + (dy * .8 * k + 12) + 'px) scale(.85)', offset: .7 },
+          { transform: 'translate(' + dx * k + 'px,' + (dy * k + 26) + 'px) scale(0)' }
+        ], { duration: dur * (k < 1 ? .85 : 1), easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+      });
+    }
+    setTimeout(function () { layer.remove(); }, 1100);
+  }, { passive: true });
+})();
