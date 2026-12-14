@@ -2,20 +2,6 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // theme toggle
-  var toggle = document.getElementById('theme-toggle');
-  function labelToggle() {
-    if (toggle) toggle.setAttribute('aria-label', 'Switch to ' + (root.classList.contains('dark') ? 'light' : 'dark') + ' mode');
-  }
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      root.classList.toggle('dark');
-      try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
-      labelToggle();
-    });
-    labelToggle();
-  }
-
   // header hairline once the page scrolls under it
   var ticking = false;
   function onScroll() {

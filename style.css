@@ -1,6 +1,6 @@
 /* michael tarekegn · site styles
    One sans (Google Sans Flex) for everything, JetBrains Mono only for link chips and code.
-   Pure neutral greys, dark by default. */
+   Pure neutral greys, light mode only. */
 
 /* fonts: self-hosted latin subsets, no third-party requests */
 @font-face {
@@ -80,23 +80,6 @@
   --t-sm: .875rem;
   --t-base: 1rem;
   --t-md: 1.0625rem;
-}
-html.dark {
-  --bg: #0a0a0a;
-  --fg: #ededed;
-  --strong: #ffffff;
-  --muted: #a1a1a1;
-  --faint: rgba(255, 255, 255, .3);
-  --line: rgba(255, 255, 255, .08);
-  --surface: #161616;
-  --surface-2: #1f1f1f;
-  --hover: rgba(255, 255, 255, .055);
-  --cta-bg: #ffffff;
-  --cta-fg: #0a0a0a;
-  --chip-bg: #1c1c1c;
-  --chip-bg-hover: #262626;
-  --chip-line: rgba(255, 255, 255, .08);
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -206,10 +189,6 @@ html.is-scrolled .site-header::after { opacity: 1; }
 .main-nav a[aria-current] { background: var(--hover); color: var(--strong); }
 .main-nav a.nav-cta { margin-left: var(--s-2); padding: .4rem .95rem; background: var(--cta-bg); color: var(--cta-fg); font-weight: 500; }
 .main-nav a.nav-cta:hover { background: color-mix(in srgb, var(--cta-bg) 85%, var(--bg)); color: var(--cta-fg); }
-.theme-toggle { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer; transition: color .18s ease, background-color .18s ease; }
-.theme-toggle svg { width: 1rem; height: 1rem; transition: transform .5s var(--ease); }
-.theme-toggle:hover { background: var(--hover); color: var(--strong); }
-html.dark .theme-toggle svg { transform: rotate(180deg); }
 
 /* ───── hero ───── */
 .profile { padding: clamp(2.5rem, 8vw, 4.5rem) 0 var(--s-8); }

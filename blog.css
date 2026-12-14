@@ -102,8 +102,6 @@ a.tag:hover, a.tag:focus-visible { background: var(--surface-3); color: var(--st
 .gen-cross { fill: none; stroke: var(--strong); stroke-opacity: .14; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
 .gen-mark { fill: var(--bg); stroke: var(--strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .blog .gen-stop-accent[stop-opacity=".34"] { stop-opacity: .12; }
-html.dark .gen-dot { fill-opacity: .3; }
-html.dark .gen-ring:not(.gen-ring--accent) { stroke-opacity: .16; }
 /* ring origin comes from the SVG transform-origin attribute; stagger from :nth-child (no inline styles) */
 .cover--gen .gen-ring { animation: blog-ring 1.1s var(--ease) both; animation-delay: 150ms; transform-box: view-box; }
 .gen-ring:nth-child(1) { animation-delay: 150ms; }
