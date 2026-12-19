@@ -1,126 +1,172 @@
-% Michael Tarekegn - resume
+% Michael Tarekegn - resume, in the style of Jake's Resume (Jake Gutierrez, MIT license)
 % Build:  ./resume/build.sh   (tectonic + metadata scrub -> ../resume.pdf)
-\documentclass[10pt,letterpaper]{article}
+\documentclass[letterpaper,10pt]{article}
 
-\usepackage[margin=0.5in,top=0.42in,bottom=0.42in]{geometry}
-\usepackage{fontspec}
-\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
 \usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage{tabularx}
-\usepackage{xcolor}
-% No title/author/creator in the PDF info dictionary.
 \usepackage[hidelinks,pdfcreator={},pdfproducer={},pdfauthor={},pdftitle={}]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
 
-\definecolor{ink}{HTML}{111111}
-\definecolor{mute}{HTML}{555555}
-\color{ink}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\linespread{0.98}
-\AtBeginDocument{\fontsize{9.5}{11.4}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 
-\titleformat{\section}{\bfseries\normalsize\uppercase}{}{0pt}{}[\vspace{1.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
 
-\setlist[itemize]{leftmargin=12pt,itemsep=0pt,topsep=1pt,parsep=0pt,label={\textbullet}}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
 
-% \entry{Left bold}{right}{left italic}{right italic}
-\newcommand{\entry}[4]{%
-  \begin{tabularx}{\linewidth}{@{}X r@{}}
-    \textbf{#1} & #2 \\
-    \textit{#3} & \textit{\color{mute}#4} \\
-  \end{tabularx}\vspace{-3pt}}
-% \proj{Name | stack}{award}
-\newcommand{\proj}[2]{%
-  \begin{tabularx}{\linewidth}{@{}X r@{}}
-    #1 & \textit{#2} \\
-  \end{tabularx}\vspace{-3pt}}
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 \newcommand{\me}{\textbf{M.~Tarekegn}}
 
 \begin{document}
 
 \begin{center}
-  {\Huge\bfseries Michael Tarekegn}\\[4pt]
-  \footnotesize
-  \href{https://michaeltarekegn.com}{michaeltarekegn.com} \,|\,
-  \href{mailto:michae6345@gmail.com}{michae6345@gmail.com} \,|\,
-  \href{https://github.com/michae6345-crypto}{github.com/michae6345-crypto} \,|\,
-  \href{https://www.linkedin.com/in/michael-tarekegn-8a4195365/}{linkedin.com/in/michael-tarekegn-8a4195365} \,|\,
-  \href{https://x.com/mmtarekegn}{x.com/mmtarekegn}
+    \textbf{\Huge \scshape Michael Tarekegn} \\ \vspace{1pt}
+    \footnotesize \href{https://michaeltarekegn.com}{\underline{michaeltarekegn.com}} $|$
+    \href{mailto:michae6345@gmail.com}{\underline{michae6345@gmail.com}} $|$
+    \href{https://github.com/michae6345-crypto}{\underline{github.com/michae6345-crypto}} $|$
+    \href{https://www.linkedin.com/in/michael-tarekegn-8a4195365/}{\underline{linkedin.com/in/michael-tarekegn}} $|$
+    \href{https://x.com/mmtarekegn}{\underline{x.com/mmtarekegn}}
 \end{center}
-\vspace{-6pt}
 
 \section{Education}
-\entry{Massachusetts Institute of Technology}{Cambridge, MA}{Admitted, Class of 2031 (Early Action)}{Starting Fall 2027}
-\vspace{5pt}
-\entry{Los Angeles Center for Enriched Studies}{Los Angeles, CA}{GPA 5.18 W \,|\, SAT 1530}{Expected June 2027}
-\begin{itemize}
-  \item Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Stats, Symbolic Logic
-\end{itemize}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Massachusetts Institute of Technology}{Cambridge, MA}
+      {Admitted, Class of 2031 (Early Action)}{Starting Fall 2027}
+    \resumeSubheading
+      {Los Angeles Center for Enriched Studies}{Los Angeles, CA}
+      {GPA 5.18 W $|$ SAT 1530}{Expected June 2027}
+      \resumeItemListStart
+        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Stats, Symbolic Logic}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
 \section{Experience}
-\proj{\textbf{Y Combinator Fellow}}{\upshape 2026 -- Present}
-\begin{itemize}
-  \item Building miyagi (\href{https://miyagi.study}{miyagi.study}), an environment-native AI tutor; won SanD Hacks 2026
-\end{itemize}
-
-\entry{Cal State LA}{2026}{ML Researcher, NASA-funded air quality project (Dr.\ Mohammad Pourhomayoun)}{Los Angeles, CA}
-\begin{itemize}
-  \item Built a Python pipeline joining air-quality and asthma ER records across 52 California counties (2016--2023)
-  \item Benchmarked random forest against LSTM forecasters for daily ER visits; paper accepted to CSCI 2026 (Springer Nature)
-\end{itemize}
-
-\entry{UCLA Department of Mathematics}{Sep 2025 -- Aug 2026}{Math and ML Researcher}{Los Angeles, CA}
-\begin{itemize}
-  \item Classified the critical points and saddles of linear self-attention under cross-entropy loss via Hessian eigenvalue analysis
-  \item Derived analytic query, key and value gradients; verified a closed-form critical point in NumPy over 1,000 random trials per configuration. Presented to UCLA math faculty
-\end{itemize}
-
-\entry{Algoverse AI Research}{Aug 2025 -- Sep 2026}{ML Researcher}{Remote}
-\begin{itemize}
-  \item Crossed FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four stiff and hyperbolic PDEs: 40 H100 runs in a PyTorch harness I built
-  \item FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop
-\end{itemize}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{\normalsize Y Combinator Fellow}}{2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Building miyagi (\href{https://miyagi.study}{miyagi.study}), an environment-native AI tutor; won SanD Hacks 2026}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Cal State LA}{2026}
+      {ML Researcher, NASA-funded air quality project (Dr.\ Mohammad Pourhomayoun)}{Los Angeles, CA}
+      \resumeItemListStart
+        \resumeItem{Built a Python pipeline joining air-quality and asthma ER records across 52 California counties (2016--2023)}
+        \resumeItem{Benchmarked random forest against LSTM forecasters for daily ER visits; paper accepted to CSCI 2026 (Springer Nature)}
+      \resumeItemListEnd
+    \resumeSubheading
+      {UCLA Department of Mathematics}{Sep 2025 -- Aug 2026}
+      {Math and ML Researcher}{Los Angeles, CA}
+      \resumeItemListStart
+        \resumeItem{Classified the critical points and saddles of linear self-attention under cross-entropy loss via Hessian eigenvalue analysis}
+        \resumeItem{Derived analytic query, key and value gradients; verified a closed-form critical point in NumPy over 1,000 random trials per configuration. Presented to UCLA math faculty}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Algoverse AI Research}{Aug 2025 -- Sep 2026}
+      {ML Researcher}{Remote}
+      \resumeItemListStart
+        \resumeItem{Crossed FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four stiff and hyperbolic PDEs: 40 H100 runs in a PyTorch harness I built}
+        \resumeItem{FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
 \section{Publications}
-\begin{itemize}[label={},leftmargin=0pt]
-  \item \me\ et al. ``Optimizer or Precision? Understanding Optimizer--Precision Interactions in PINNs.'' \textit{NeurIPS 2026 OPT Workshop}, poster.
-  \item K.~Williams, A.~Tunyan, \me, M.~Pourhomayoun. ``Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models.'' \textit{CSCI 2026, Springer Nature}.
-  \item \me, A.~Erlikhman, P.~Juang. ``Interpretable Multilingual Attribution of Frontier LLMs.'' \textit{IEEE BigData 2026 High School Symposium}. \textbf{Best Paper Finalist}, top 12 of 130.
-  \item A.~Erlikhman, \me, P.~Juang. ``Who Wrote This? LLM Judges Encode Authorship Without a Detectable Sense of Self.'' \textit{IEEE BigData 2026 WLLFM Workshop}.
-\end{itemize}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=2pt]
+    \small{
+    \item \me\ et al. ``Optimizer or Precision? Understanding Optimizer--Precision Interactions in PINNs.'' \textit{NeurIPS 2026 OPT Workshop}, poster.
+    \item K.~Williams, A.~Tunyan, \me, M.~Pourhomayoun. ``Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models.'' \textit{CSCI 2026, Springer Nature}.
+    \item \me, A.~Erlikhman, P.~Juang. ``Interpretable Multilingual Attribution of Frontier LLMs.'' \textit{IEEE BigData 2026 High School Symposium}. \textbf{Best Paper Finalist}, top 12 of 130.
+    \item A.~Erlikhman, \me, P.~Juang. ``Who Wrote This? LLM Judges Encode Authorship Without a Detectable Sense of Self.'' \textit{IEEE BigData 2026 WLLFM Workshop}.
+    }
+  \end{itemize}
 
 \section{Projects}
-\proj{\textbf{Hivemind} \,|\, TypeScript, Next.js, Postgres, GitHub Actions}{Winner, Lemma Track, SEP Hacks @ USC}
-\begin{itemize}
-  \item Shared memory for a team's AI coding agents: correct one and they all learn it. Built the learning engine and integrations
-  \item Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory
-\end{itemize}
-\proj{\textbf{Monte} \,|\, TypeScript, Next.js, Plaid, Supabase}{1st Place, Finance Track, ACM@USC TrojanHacks}
-\begin{itemize}
-  \item Built the backend and a seeded Monte Carlo engine that picks the best card per transaction, net of fees and interest
-\end{itemize}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Hivemind} $|$ \emph{TypeScript, Next.js, Postgres, GitHub Actions}}{Winner, Lemma Track, SEP Hacks @ USC}
+      \resumeItemListStart
+        \resumeItem{Shared memory for a team's AI coding agents: correct one and they all learn it. Built the learning engine and integrations}
+        \resumeItem{Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Monte} $|$ \emph{TypeScript, Next.js, Plaid, Supabase}}{1st Place, Finance Track, ACM@USC TrojanHacks}
+      \resumeItemListStart
+        \resumeItem{Built the backend and a seeded Monte Carlo engine that picks the best card per transaction, net of fees and interest}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
 \section{Leadership}
-\entry{AI \& Machine Learning Initiative}{2024 -- 2026}{Co-Founder and CTO}{Los Angeles, CA}
-\begin{itemize}
-  \item Co-designed a free AI curriculum taught in LACES AP CS and piloted in LAUSD
-  \item Co-led sponsor outreach for a free AI summit for 500+ LA students: Google DeepMind, Microsoft, Jane Street, Snap
-  \item Spoke on aiEDU's student AI panel at NCSS 2026
-\end{itemize}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {AI \& Machine Learning Initiative}{2024 -- 2026}
+      {Co-Founder and CTO}{Los Angeles, CA}
+      \resumeItemListStart
+        \resumeItem{Co-designed a free AI curriculum taught in LACES AP CS and piloted in LAUSD}
+        \resumeItem{Co-led sponsor outreach for a free AI summit for 500+ LA students: Google DeepMind, Microsoft, Jane Street, Snap}
+        \resumeItem{Spoke on aiEDU's student AI panel at NCSS 2026}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
 \section{Awards \& Programs}
-\begin{itemize}
-  \item \textbf{Y Combinator Fellow} (2026); Y Combinator Startup School, \$30K+ in compute credits
-  \item \textbf{Winner, SanD Hacks 2026} (miyagi) \,\textperiodcentered\, \textbf{Top 8}, Citadel Securities Terminal High School Competition
-  \item Programs: WISE @ MIT, Up Close @ Caltech, Engineering Preview @ Columbia, FAST @ Harvey Mudd, PEEP @ UPenn
-\end{itemize}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=2pt]
+    \small{
+    \item \textbf{Y Combinator Fellow} (2026); Y Combinator Startup School, \$30K+ in compute credits
+    \item \textbf{Winner, SanD Hacks 2026} (miyagi) \,$\cdot$\, \textbf{Top 8}, Citadel Securities Terminal High School Competition
+    \item \textbf{Programs:} WISE @ MIT, Up Close @ Caltech, Engineering Preview @ Columbia, FAST @ Harvey Mudd, PEEP @ UPenn
+    }
+  \end{itemize}
 
-\section{Skills}
-\textbf{Languages:} Python, C++, C, TypeScript, JavaScript, LaTeX \quad
-\textbf{ML:} PyTorch, scikit-learn, NumPy, pandas \\
-\textbf{Web:} FastAPI, React, Next.js, Postgres, Supabase, Plaid \quad
-\textbf{Tools:} Git, GitHub Actions, Vercel, Jupyter
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=2pt]
+    \small{\item{
+     \textbf{Languages}{: Python, C++, C, TypeScript, JavaScript, LaTeX} \quad
+     \textbf{ML}{: PyTorch, scikit-learn, NumPy, pandas} \\
+     \textbf{Web}{: FastAPI, React, Next.js, Postgres, Supabase, Plaid} \quad
+     \textbf{Tools}{: Git, GitHub Actions, Vercel, Jupyter}
+    }}
+ \end{itemize}
 
 \end{document}
