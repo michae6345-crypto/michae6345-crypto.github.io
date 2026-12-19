@@ -384,21 +384,71 @@ a.chip img { display: block; flex: 0 0 auto; width: 14px; height: 14px; margin: 
 .detail li::marker { color: var(--muted); }
 .detail-note { color: var(--muted); font-size: .92em; }
 
-/* slime click effect (site.js) */
+/* resume picker goo (site.js) */
 .slime-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.slime { position: fixed; z-index: 9999; width: 280px; height: 280px; margin: -140px 0 0 -140px; pointer-events: none; filter: url(#slime-goo); }
+.slime { position: fixed; z-index: 9999; width: 420px; height: 420px; margin: -210px 0 0 -210px; pointer-events: none; filter: url(#slime-goo); }
 .slime i { position: absolute; left: 50%; top: 50%; border-radius: 50%; will-change: transform; }
-.slime.slime-wide { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
 
-/* resume picker: the two pills the goop splits into (site.js) */
+/* the two round buttons the goo settles into */
 .resume-pick {
   position: fixed; z-index: 10000; transform: translate(-50%, -50%);
-  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
-  min-width: 84px; padding: 9px 16px 8px; border-radius: 999px;
-  background: var(--strong); color: var(--bg); text-decoration: none;
-  font-size: 15px; line-height: 1.1; box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 72px; height: 72px; border-radius: 50%;
+  text-decoration: none; font-size: 15px; line-height: 1.1;
+  transition: transform .25s var(--ease), box-shadow .25s ease;
 }
+.resume-pick.is-dark { background: var(--cta-bg); color: var(--cta-fg); }
+.resume-pick.is-light { background: #e6e6e6; color: var(--strong); box-shadow: inset 0 0 0 1px var(--line); }
 .resume-pick strong { font-weight: 600; }
 .resume-pick span { font-size: 11px; opacity: .7; }
-.resume-pick:hover, .resume-pick:focus-visible { transform: translate(-50%, -50%) scale(1.06); }
+.resume-pick:hover, .resume-pick:focus-visible { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 8px 22px rgba(0, 0, 0, .16); }
+.resume-pick:hover { color: inherit; }
+.resume-pick.is-dark:hover { color: var(--cta-fg); }
 .resume-pick:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
+
+/* home: the header name waits until the big name scrolls away */
+.home .site-wordmark { opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .3s ease, transform .3s var(--ease); }
+.past-hero .home .site-wordmark { opacity: 1; transform: none; pointer-events: auto; }
+
+/* sections ease in as they reach the viewport */
+.home main > .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); animation: none; }
+.home main > .reveal.in-view { opacity: 1; transform: none; }
+
+/* hero scene: walk into the laptop, the screen opens into a map */
+.scene { position: relative; margin: var(--s-6) calc(-1 * var(--bleed)) 0; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(circle, rgba(0, 0, 0, .09) 1px, transparent 1.2px) 0 0 / 18px 18px, var(--surface); overflow: hidden; }
+.scene-svg { display: block; width: 100%; height: auto; }
+.scene-svg * { transform-box: view-box; }
+.scene-screen { fill: var(--strong); }
+.scene-glow { fill: #fff; opacity: .15; }
+.scene-base { fill: color-mix(in srgb, var(--strong) 80%, var(--bg)); }
+.scene-laptop { transform-origin: 320px 102px; }
+.scene-walker { transform: translate(-40px, 176px); }
+.scene-walker circle { fill: var(--strong); }
+.scene-walker path { fill: none; stroke: var(--strong); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.scene-map { opacity: 0; transform-origin: 320px 150px; }
+.scene.is-map .scene-map { opacity: 1; }
+.scene.is-map .scene-laptop, .scene.is-map .scene-walker { opacity: 0; }
+.scene-route { fill: none; stroke: var(--strong); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 2 0; }
+.station { cursor: pointer; text-decoration: none; }
+.station circle { fill: var(--bg); stroke: var(--faint); stroke-width: 2.4; transform-box: fill-box; transform-origin: center; transition: fill .3s ease, stroke .3s ease, transform .35s var(--ease); }
+.station text { fill: var(--muted); font: 600 15px var(--sans); text-anchor: middle; letter-spacing: -.01em; transition: fill .3s ease, opacity .3s ease; opacity: .35; }
+.station text.sub { font-weight: 400; font-size: 11.5px; }
+.station.is-lit circle { fill: var(--strong); stroke: var(--strong); }
+.station.is-lit text { fill: var(--strong); opacity: 1; }
+.station.is-lit text.sub { fill: var(--muted); }
+.station-end.is-lit circle { fill: #a31f34; stroke: #a31f34; }
+.station:hover circle, .station:focus-visible circle { transform: scale(1.35); }
+.station:focus-visible { outline: none; }
+.station:focus-visible circle { stroke: var(--strong); stroke-width: 3; }
+.scene-traveler { fill: var(--bg); stroke: var(--strong); stroke-width: 3; }
+.scene.is-map .scene-traveler { opacity: 0; transition: opacity .4s ease .2s; }
+.scene-replay { position: absolute; right: 12px; top: 12px; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); font: 500 var(--t-xs)/1.4 var(--sans); cursor: pointer; }
+.scene-replay:hover { color: var(--strong); }
+@media (max-width: 600px) {
+  .station text { font-size: 24px; }
+  .station text.sub { display: none; }
+  .scene-replay { top: auto; bottom: 8px; padding: .2rem .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-laptop, .scene-walker { display: none; }
+}
