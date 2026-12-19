@@ -388,3 +388,17 @@ a.chip img { display: block; flex: 0 0 auto; width: 14px; height: 14px; margin: 
 .slime-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .slime { position: fixed; z-index: 9999; width: 280px; height: 280px; margin: -140px 0 0 -140px; pointer-events: none; filter: url(#slime-goo); }
 .slime i { position: absolute; left: 50%; top: 50%; border-radius: 50%; will-change: transform; }
+.slime.slime-wide { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+
+/* resume picker: the two pills the goop splits into (site.js) */
+.resume-pick {
+  position: fixed; z-index: 10000; transform: translate(-50%, -50%);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 84px; padding: 9px 16px 8px; border-radius: 999px;
+  background: var(--strong); color: var(--bg); text-decoration: none;
+  font-size: 15px; line-height: 1.1; box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.resume-pick strong { font-weight: 600; }
+.resume-pick span { font-size: 11px; opacity: .7; }
+.resume-pick:hover, .resume-pick:focus-visible { transform: translate(-50%, -50%) scale(1.06); }
+.resume-pick:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }

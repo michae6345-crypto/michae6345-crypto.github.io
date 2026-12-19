@@ -58,6 +58,7 @@
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=2pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newif\iflong \ifdefined\longversion\longtrue\fi
 \newcommand{\me}{\textbf{M.~Tarekegn}}
 
 \begin{document}
@@ -67,20 +68,19 @@
     \footnotesize \href{https://michaeltarekegn.com}{\underline{michaeltarekegn.com}} $|$
     \href{mailto:michae6345@gmail.com}{\underline{michae6345@gmail.com}} $|$
     \href{https://github.com/michae6345-crypto}{\underline{github.com/michae6345-crypto}} $|$
-    \href{https://www.linkedin.com/in/michael-tarekegn-8a4195365/}{\underline{linkedin.com/in/michael-tarekegn}} $|$
     \href{https://x.com/mmtarekegn}{\underline{x.com/mmtarekegn}}
 \end{center}
 
 \section{Education}
   \resumeSubHeadingListStart
-    \resumeSubheading
-      {Massachusetts Institute of Technology}{Cambridge, MA}
-      {Admitted, Class of 2031 (Early Action)}{Starting Fall 2027}
+    \resumeProjectHeading
+      {\textbf{\normalsize Massachusetts Institute of Technology}}{\textit{Expected June 2031}}
+    \vspace{-3pt}
     \resumeSubheading
       {Los Angeles Center for Enriched Studies}{Los Angeles, CA}
       {GPA 5.18 W $|$ SAT 1530}{Expected June 2027}
       \resumeItemListStart
-        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Stats, Symbolic Logic}
+        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Statistics}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -103,13 +103,14 @@
       {Math and ML Researcher}{Los Angeles, CA}
       \resumeItemListStart
         \resumeItem{Classified the critical points and saddles of linear self-attention under cross-entropy loss via Hessian eigenvalue analysis}
-        \resumeItem{Derived analytic query, key and value gradients; verified a closed-form critical point in NumPy over 1,000 random trials per configuration. Presented to UCLA math faculty}
+        \resumeItem{Derived analytic Q/K/V gradients; verified a closed-form critical point in NumPy over 1,000 random trials per setting}
+        \resumeItem{Presented the results to UCLA mathematics faculty}
       \resumeItemListEnd
     \resumeSubheading
       {Algoverse AI Research}{Aug 2025 -- Sep 2026}
       {ML Researcher}{Remote}
       \resumeItemListStart
-        \resumeItem{Crossed FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four stiff and hyperbolic PDEs: 40 H100 runs in a PyTorch harness I built}
+        \resumeItem{Built a PyTorch harness crossing FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four PDEs: 40 H100 runs}
         \resumeItem{FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
@@ -126,6 +127,14 @@
 
 \section{Projects}
   \resumeSubHeadingListStart
+\iflong
+    \resumeProjectHeading
+      {\textbf{miyagi} $|$ \emph{Python, FastAPI, WebSockets, Claude, Gemini}}{Winner, SanD Hacks 2026}
+      \resumeItemListStart
+        \resumeItem{Built the engine for a desktop tutor that splits YouTube tutorials into steps and waits until it sees each step work, reading the screen via Apple Vision OCR at 0.3 s per frame}
+        \resumeItem{Generated lessons live in 24 to 65 s; all 43 step titles across five test tutorials matched their transcripts}
+      \resumeItemListEnd
+\fi
     \resumeProjectHeading
       {\textbf{Hivemind} $|$ \emph{TypeScript, Next.js, Postgres, GitHub Actions}}{Winner, Lemma Track, SEP Hacks @ USC}
       \resumeItemListStart
@@ -156,6 +165,13 @@
     \small{
     \item \textbf{Y Combinator Fellow} (2026); Y Combinator Startup School, \$30K+ in compute credits
     \item \textbf{Winner, SanD Hacks 2026} (miyagi) \,$\cdot$\, \textbf{Top 8}, Citadel Securities Terminal High School Competition
+\iflong
+    \item \textbf{Best Paper Finalist}, IEEE BigData 2026 High School Symposium, top 12 of 130 papers
+    \item \textbf{Top 8}, National Science Bowl regionals (11th grade) \,$\cdot$\, \textbf{3rd Place}, Young Coders' Sphere Code for Transportation Challenge
+    \item \textbf{Runner-up}, Warren Christopher Scholarship, O'Melveny \& Myers (regional, 10th grade)
+    \item \textbf{MESA}: 1st Overall, Math Escape; 1st, Civil Structures (2025)
+    \item \textbf{AP Scholar with Distinction} \,$\cdot$\, College Board National First-Generation Recognition Award (2025)
+\fi
     \item \textbf{Programs:} WISE @ MIT, Up Close @ Caltech, Engineering Preview @ Columbia, FAST @ Harvey Mudd, PEEP @ UPenn
     }
   \end{itemize}

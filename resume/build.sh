@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build resume.tex -> ../resume.pdf with all document metadata removed.
+# Build resume.tex -> ../resume.pdf (short, 1 page) and resume-long.tex -> ../resume-long.pdf,
+# with all document metadata removed.
 # Needs: tectonic, and a Python with pypdf (set PYTHON=... if not the default python3).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -8,9 +9,10 @@ PYTHON="${PYTHON:-python3}"
 export SOURCE_DATE_EPOCH=0
 
 mkdir -p "$out"
-tectonic -X compile --outdir "$out" "$here/resume.tex"
+for name in resume resume-long; do
+tectonic -X compile --outdir "$out" "$here/$name.tex"
 
-"$PYTHON" -I - "$out/resume.pdf" "$here/../resume.pdf" <<'EOF'
+"$PYTHON" -I - "$out/$name.pdf" "$here/../$name.pdf" <<'EOF'
 import sys
 from pypdf import PdfReader, PdfWriter
 r = PdfReader(sys.argv[1])
@@ -22,4 +24,5 @@ w._root_object.pop("/Metadata", None)  # no XMP stream
 with open(sys.argv[2], "wb") as f:
     w.write(f)
 EOF
-echo "wrote $here/../resume.pdf"
+echo "wrote $here/../$name.pdf"
+done

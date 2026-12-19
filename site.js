@@ -138,7 +138,7 @@
 
   document.addEventListener('pointerdown', function (e) {
     var el = e.target.closest && e.target.closest(SEL);
-    if (!el) return;
+    if (!el || el.matches('a[data-resume]')) return; // the resume picker runs its own goop
     el.animate([
       { transform: 'scale(1, 1)' },
       { transform: 'scale(1.12, .84)', offset: .25 },
@@ -184,4 +184,144 @@
     }
     setTimeout(function () { layer.remove(); }, 1100);
   }, { passive: true });
+})();
+
+// resume links: the goop splits diagonally into two blobs that land as "Long" and "Short"
+(function () {
+  var links = document.querySelectorAll('a[href$="resume.pdf"]');
+  if (!links.length) return;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+  var base = links[0].getAttribute('href').replace(/resume\.pdf$/, '');
+  var CHOICES = [
+    { label: 'Short', sub: '1 page', href: base + 'resume.pdf' },
+    { label: 'Long', sub: '2 pages', href: base + 'resume-long.pdf' }
+  ];
+  var open = null;
+
+  function close() {
+    if (!open) return;
+    var o = open; open = null;
+    document.removeEventListener('pointerdown', onOutside, true);
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('scroll', close);
+    o.pills.forEach(function (p) {
+      if (reduceMotion) { p.remove(); return; }
+      var a = p.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(1)' },
+                         { opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }],
+                        { duration: 160, easing: 'ease-in', fill: 'forwards' });
+      a.onfinish = function () { p.remove(); };
+    });
+    if (o.layer) o.layer.remove();
+  }
+  function onOutside(e) { if (!e.target.closest('.resume-pick')) close(); }
+  function onKey(e) { if (e.key === 'Escape') { close(); if (open === null && lastLink) lastLink.focus(); } }
+  var lastLink = null;
+
+  function show(link, x, y) {
+    close();
+    lastLink = link;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var down = y < vh / 2;
+    var spread = 78, rise = 64;
+    var targets = [-1, 1].map(function (side) {
+      var tx = Math.min(Math.max(x + side * spread, 56), vw - 56);
+      var ty = y + (down ? rise : -rise);
+      return [tx, ty];
+    });
+    // keep the two pills apart when clamping pushed them together
+    if (targets[1][0] - targets[0][0] < 104) {
+      var mid = (targets[0][0] + targets[1][0]) / 2;
+      mid = Math.min(Math.max(mid, 108), vw - 108);
+      targets[0][0] = mid - 52; targets[1][0] = mid + 52;
+    }
+    var o = { pills: [], layer: null };
+    open = o;
+
+    var ink = getComputedStyle(document.documentElement).getPropertyValue('--strong').trim() || '#000';
+    if (!reduceMotion) {
+      link.animate([
+        { transform: 'scale(1, 1)' }, { transform: 'scale(1.14, .82)', offset: .25 },
+        { transform: 'scale(.9, 1.12)', offset: .5 }, { transform: 'scale(1.04, .97)', offset: .75 },
+        { transform: 'scale(1, 1)' }
+      ], { duration: 520, easing: 'ease-out' });
+      var layer = document.createElement('div');
+      layer.className = 'slime slime-wide';
+      document.body.appendChild(layer);
+      layer.style.left = x + 'px'; layer.style.top = y + 'px';
+      o.layer = layer;
+      var blob = function (size, frames, opts) {
+        var b = document.createElement('i');
+        b.style.width = b.style.height = size + 'px';
+        b.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px';
+        b.style.background = ink;
+        layer.appendChild(b);
+        return b.animate(frames, opts);
+      };
+      // mother blob swells, stretches along the split, then is pulled in two
+      blob(46, [
+        { transform: 'scale(.3)' }, { transform: 'scale(1.2)', offset: .28 },
+        { transform: 'scale(1.5, .7)', offset: .5 }, { transform: 'scale(0)' }
+      ], { duration: 560, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+      targets.forEach(function (t) {
+        var dx = t[0] - x, dy = t[1] - y;
+        blob(38, [
+          { transform: 'translate(0,0) scale(.4)' },
+          { transform: 'translate(' + dx * .25 + 'px,' + dy * .25 + 'px) scale(1.05, .9)', offset: .35 },
+          { transform: 'translate(' + dx * 1.08 + 'px,' + dy * 1.08 + 'px) scale(1.25, .8)', offset: .75 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.5, .95)' }
+        ], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+        // a trailing droplet that snaps back, so the split reads as goo tearing
+        blob(16, [
+          { transform: 'translate(0,0) scale(.8)' },
+          { transform: 'translate(' + dx * .5 + 'px,' + dy * .5 + 'px) scale(1)', offset: .45 },
+          { transform: 'translate(' + dx * .3 + 'px,' + dy * .3 + 'px) scale(0)' }
+        ], { duration: 560, easing: 'ease-out', fill: 'forwards' });
+      });
+    }
+
+    CHOICES.forEach(function (c, i) {
+      var a = document.createElement('a');
+      a.className = 'resume-pick';
+      a.href = c.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', c.label + ' resume, ' + c.sub + ' (PDF)');
+      a.innerHTML = '<strong></strong><span></span>';
+      a.firstChild.textContent = c.label;
+      a.lastChild.textContent = c.sub;
+      a.style.left = targets[i][0] + 'px';
+      a.style.top = targets[i][1] + 'px';
+      a.addEventListener('click', function () { setTimeout(close, 0); });
+      document.body.appendChild(a);
+      o.pills.push(a);
+      if (!reduceMotion) {
+        a.animate([
+          { opacity: 0, transform: 'translate(-50%,-50%) scale(.5, .7)' },
+          { opacity: 1, transform: 'translate(-50%,-50%) scale(1.12, .92)', offset: .55 },
+          { opacity: 1, transform: 'translate(-50%,-50%) scale(.96, 1.05)', offset: .8 },
+          { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }
+        ], { duration: 420, delay: 380, easing: 'ease-out', fill: 'backwards' });
+      }
+    });
+    if (o.layer) setTimeout(function () { if (o.layer) { o.layer.remove(); o.layer = null; } }, 1000);
+    o.pills[0].focus({ preventScroll: true });
+    setTimeout(function () {
+      if (open !== o) return;
+      document.addEventListener('pointerdown', onOutside, true);
+      document.addEventListener('keydown', onKey);
+      window.addEventListener('scroll', close, { passive: true });
+    }, 0);
+  }
+
+  links.forEach(function (link) {
+    link.setAttribute('data-resume', '');
+    link.setAttribute('aria-haspopup', 'true');
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // let new-tab clicks through
+      e.preventDefault();
+      var r = link.getBoundingClientRect();
+      var x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+      show(link, x, y);
+    });
+  });
 })();
