@@ -1,165 +1,124 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="film-html">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- shared-head:start -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="build" content="20261219-2">
+  <meta name="build" content="20261219-film-1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5f5f5'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/google-sans-flex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261219-2">
-  <script src="theme-init.js?v=20261219-2"></script>
-  <script src="site.js?v=20261219-2" defer></script>
-  <!-- shared-head:end -->
-  <meta name="description" content="Michael Tarekegn. YC Fellow building miyagi, the environment-native AI tutor.">
+  <link rel="preload" href="fonts/google-sans-flex-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261219-film-1">
+  <link rel="stylesheet" href="film/boot.css?v=20261219-film-1">
+  <link rel="stylesheet" href="film/film.css?v=20261219-film-1">
+  <script src="film/engine.js?v=20261219-film-1" defer></script>
+  <script src="film/boot.js?v=20261219-film-1" defer></script>
+  <script src="film/story.js?v=20261219-film-1" defer></script>
+  <script src="site.js?v=20261219-film-1" defer></script>
+  <meta name="description" content="Michael Tarekegn. ML researcher, YC Fellow building miyagi, MIT Class of 2031.">
   <meta name="author" content="Michael Tarekegn">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Michael Tarekegn">
-  <meta property="og:description" content="Michael Tarekegn. YC Fellow building miyagi, the environment-native AI tutor.">
+  <meta property="og:description" content="ML researcher, YC Fellow building miyagi, MIT Class of 2031.">
   <meta property="og:url" content="https://michaeltarekegn.com/">
   <link rel="canonical" href="https://michaeltarekegn.com/">
   <title>Michael Tarekegn</title>
 </head>
-<body class="home">
-  <header class="site-header wrap">
-    <a class="site-wordmark" href="index.html">Michael Tarekegn</a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html#about">About</a>
+<body class="film">
+  <canvas class="film-stage" aria-hidden="true"></canvas>
+
+  <header class="film-bar">
+    <a class="film-mark" href="#top" aria-label="Back to the start">MT</a>
+    <nav class="film-nav" aria-label="Main navigation">
       <a href="projects.html">Projects</a>
       <a href="essays/">Essays</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a href="classic.html">Classic</a>
+      <a class="film-cta" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
   </header>
 
-  <main class="profile wrap">
-    <section class="hero" aria-labelledby="profile-title">
-      <h1 id="profile-title">Michael Tarekegn</h1>
-      <p class="role">Building <a class="chip" href="https://miyagi.study" target="_blank" rel="noopener noreferrer"><img src="icons/miyagi.svg" alt="" width="16" height="16">miyagi</a>.</p>
-      <nav class="quick-links" aria-label="External links">
-        <a href="https://x.com/mmtarekegn" target="_blank" rel="noopener noreferrer" aria-label="X profile"><svg class="quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-7.4L5.6 22H2.4l7.8-8.9L.8 2h6.4l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>X</a>
-        <a href="https://www.linkedin.com/in/michael-tarekegn-8a4195365/" target="_blank" rel="noopener noreferrer"><svg class="quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.25 3.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM3.75 8.25h3v12h-3v-12Zm4.88 0h2.87v1.64h.04c.4-.76 1.38-1.96 2.84-1.96 3.04 0 3.6 2 3.6 4.6v5.72h-3v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68v5.16h-3v-12Z"/></svg>LinkedIn</a>
-        <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer"><svg class="quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.51c.48.09.65-.2.65-.46v-1.67c-2.65.58-3.2-1.13-3.2-1.13-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.62-1.29-2.12-.24-4.35-1.06-4.35-4.72 0-1.04.37-1.89.98-2.56-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.98A9.1 9.1 0 0 1 12 7.61a9.1 9.1 0 0 1 2.39.32c1.82-1.24 2.62-.98 2.62-.98.51 1.31.19 2.28.09 2.52.61.67.98 1.52.98 2.56 0 3.67-2.23 4.47-4.36 4.71.34.29.65.84.65 1.69v2.5c0 .26.17.55.66.46A9.5 9.5 0 0 0 12 2.5Z"/></svg>GitHub</a>
-        <a href="resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8.31L19 7.44V21.25H6V2.75Zm1.5 1.5v15.5h10V8.5h-4.25V4.25H7.5Zm7.25.56V7h2.19L14.75 4.81ZM9 11.25h7v1.5H9v-1.5Zm0 3h7v1.5H9v-1.5Z"/></svg>Resume</a>
-      </nav>
-      <figure class="scene" id="scene" aria-label="Map of what I've worked on">
-        <svg class="scene-svg" viewBox="0 0 640 300" role="img" aria-labelledby="scene-title">
-          <title id="scene-title">A figure walks into a laptop, which opens into a map: LACES, research, hackathons, Y Combinator and MIT.</title>
-          <g class="scene-laptop">
-            <rect class="scene-screen" x="232" y="44" width="176" height="116" rx="8"/>
-            <rect class="scene-glow" x="244" y="56" width="152" height="92" rx="4"/>
-            <path class="scene-base" d="M206 166 H434 L456 182 H184 Z"/>
-          </g>
-          <g class="scene-walker">
-            <circle cx="0" cy="-36" r="8"/>
-            <path d="M0 -27 V-6 M0 -20 L-9 -10 M0 -20 L9 -12 M0 -6 L-7 8 M0 -6 L7 8"/>
-          </g>
-          <g class="scene-map">
-            <path class="scene-route" d="M70 220 C130 220 140 112 200 112 S 280 204 330 204 S 400 92 450 92 S 530 176 572 176"/>
-            <a class="station" href="#about" data-at="0"><circle cx="70" cy="220" r="9"/><text x="70" y="252">LACES</text><text class="sub" x="70" y="268">Los Angeles</text></a>
-            <a class="station" href="#research" data-at="1"><circle cx="200" cy="112" r="9"/><text x="200" y="84">Research</text><text class="sub" x="200" y="68">UCLA &#183; Cal State LA &#183; Algoverse</text></a>
-            <a class="station" href="#projects" data-at="2"><circle cx="330" cy="204" r="9"/><text x="330" y="236">Hackathons</text><text class="sub" x="330" y="252">3 hackathon wins</text></a>
-            <a class="station" href="https://miyagi.study" target="_blank" rel="noopener noreferrer" data-at="3"><circle cx="450" cy="92" r="9"/><text x="450" y="64">YC Fellow</text><text class="sub" x="450" y="48">building miyagi</text></a>
-            <a class="station station-end" href="#about" data-at="4"><circle cx="572" cy="176" r="12"/><text x="572" y="210">MIT</text><text class="sub" x="572" y="226">Class of 2031</text></a>
-            <circle class="scene-traveler" cx="0" cy="0" r="6"/>
-          </g>
-        </svg>
-        <button class="scene-replay" type="button" hidden>Replay</button>
-      </figure>
-    </section>
+  <nav class="film-rail" aria-label="Chapters"></nav>
 
-    <section class="content-section about-section" id="about" aria-labelledby="about-heading">
-      <h2 class="section-title" id="about-heading">About</h2>
-      <div class="about">
-        <p>Currently I'm a <a class="chip" href="https://www.ycombinator.com" target="_blank" rel="noopener noreferrer"><img src="icons/ycombinator.png" alt="" width="16" height="16">Y Combinator</a> fellow building <a class="chip" href="https://miyagi.study" target="_blank" rel="noopener noreferrer"><img src="icons/miyagi.svg" alt="" width="16" height="16">miyagi</a>, an environment-native AI tutor. I start at MIT in fall 2027 with the Class of 2031.</p>
-        <p>Before that I did ML research at <a class="chip" href="project-1.html"><img src="icons/ucla.png" alt="" width="16" height="16">UCLA</a>, <a class="chip" href="project-2.html"><img src="icons/calstatela.png" alt="" width="16" height="16">Cal State LA</a> and <a class="chip" href="project-3.html"><img src="icons/algoverse.png" alt="" width="16" height="16">Algoverse</a>: self-attention theory, NASA-funded air quality forecasting, and PINNs. That turned into four papers in 2026, including a NeurIPS workshop poster and an IEEE BigData best paper finalist.</p>
-        <p>I also cofounded the <a class="chip" href="project-4.html">AI &amp; ML Initiative</a> to teach AI to teens, and I build at hackathons: <a class="chip" href="project-9.html">monte</a>, <a class="chip" href="project-8.html">hivemind</a>, and miyagi, which won SanD Hacks.</p>
+  <main class="film-story" id="top">
+    <section class="chapter" data-scene="name" id="start" aria-labelledby="c0">
+      <div class="card card-hero">
+        <p class="kicker">ML researcher &middot; founder &middot; MIT &rsquo;31</p>
+        <h1 id="c0">Michael Tarekegn</h1>
+        <p class="scroll-hint" aria-hidden="true">scroll</p>
       </div>
     </section>
 
-    <details class="fold" id="awards">
-      <summary>Honors &amp; Awards <span>click to expand</span></summary>
-      <div class="honors-panel">
-        <section class="honors-group" aria-labelledby="honours-heading">
-          <h3 id="honours-heading">Awards</h3>
-          <ul class="honors-list">
-            <li><strong>Y Combinator Fellow &middot; 2026</strong></li>
-            <li><strong>Best Paper Finalist &middot; IEEE BigData 2026 High School Symposium</strong><ul><li>One of 12 finalists out of 130 accepted papers</li></ul></li>
-            <li><strong>Winner &middot; SanD Hacks 2026</strong><ul><li>Won with Miyagi, built with my team over the weekend</li></ul></li>
-            <li><strong>Y Combinator Startup School 2026</strong><ul><li>Awarded $30K+ in compute credits</li></ul></li>
-            <li><strong>Top 8 &middot; Citadel Securities High School Terminal</strong><ul><li>Built a game-playing algorithm for Citadel's strategy competition</li></ul></li>
-          </ul>
-        </section>
-        <section class="honors-group" aria-labelledby="programs-heading">
-          <h3 id="programs-heading">Selective Programs</h3>
-          <ul class="honors-list">
-            <li><strong>WISE @ MIT</strong></li>
-            <li><strong>Up Close @ Caltech</strong></li>
-            <li><strong>Engineering Preview @ Columbia</strong></li>
-            <li><strong>FAST @ Harvey Mudd</strong></li>
-            <li><strong>PEEP @ UPenn</strong></li>
-          </ul>
-        </section>
-      </div>
-    </details>
-
-    <section class="content-section" id="research" aria-labelledby="research-heading">
-      <h2 class="section-title" id="research-heading">Selected research</h2>
-      <ul class="paper-list">
-          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="paper-1.html">Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs</a></strong><em>NeurIPS 2026 OPT Workshop &middot; Poster</em><span class="coauthors">M. Tarekegn et al. &middot; Algoverse</span></div><span class="paper-links"><a href="https://openreview.net/forum?id=uyYM0lHArz" target="_blank" rel="noopener noreferrer">OpenReview</a></span></div></li>
-          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="project-2.html">Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models</a></strong><em>CSCI 2026 &middot; Springer Nature</em><span class="coauthors">K. Williams, A. Tunyan, M. Tarekegn, M. Pourhomayoun &middot; Cal State LA</span></div><span class="paper-links"><a href="project-2.html">Details</a><span>Proceedings 2027</span></span></div></li>
-          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong><a href="paper-2.html">Interpretable Multilingual Attribution of Frontier LLMs</a></strong><em>IEEE BigData 2026 High School Symposium &middot; Best Paper Finalist</em><span class="coauthors">M. Tarekegn, A. Erlikhman, P. Juang</span></div><span class="paper-links"><a href="paper-2.html">Details</a><span>Paper out Dec 2026</span></span></div></li>
-          <li><div class="paper-row"><div class="paper-info"><span class="paper-date">2026</span><strong>Who Wrote This? LLM Judges Encode Authorship Without a Detectable Sense of Self</strong><em>IEEE BigData 2026 &middot; WLLFM Workshop</em><span class="coauthors">A. Erlikhman, M. Tarekegn, P. Juang</span></div><span class="paper-links"><span>Paper out Dec 2026</span></span></div></li>
-      </ul>
-      <a class="view-all" href="projects.html">View all</a>
-    </section>
-
-    <section class="content-section" id="projects" aria-labelledby="projects-heading">
-      <h2 class="section-title" id="projects-heading">Projects</h2>
-      <div class="card-list">
-        <a class="card-link" href="https://miyagi.study" target="_blank" rel="noopener noreferrer"><span><span class="card-title">miyagi</span><span class="card-description">Environment-native AI tutor. SanD Hacks 2026 winner.</span></span><span class="card-side"><span class="card-date">Now</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-9.html"><span><span class="card-title">Monte</span><span class="card-description">True cost of each credit card, and the best card per purchase.</span></span><span class="card-side"><span class="card-date">2024</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-8.html"><span><span class="card-title">Hivemind</span><span class="card-description">Shared memory for AI coding agents. One fix, every agent learns.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-7.html"><span><span class="card-title">Ledger</span><span class="card-description">License, permit and SNAP compliance for small stores.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-5.html"><span><span class="card-title">CompLLM</span><span class="card-description">Names the LLM behind a text from style alone.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-        <a class="card-link" href="project-6.html"><span><span class="card-title">Black-Scholes &amp; Greeks</span><span class="card-description">Black-Scholes and the Greeks, derived from the PDE.</span></span><span class="card-side"><span class="card-date">2026</span><span class="card-arrow" aria-hidden="true">&#8599;&#xFE0E;</span></span></a>
-      </div>
-      <a class="view-all" href="projects.html">View all</a>
-    </section>
-
-    <section class="content-section" id="writing" aria-labelledby="writing-heading">
-      <h2 class="section-title" id="writing-heading">Writing</h2>
-      <div class="card-list">
-        <a class="card-link" href="essays/"><span><span class="card-title">Essays</span><span class="card-description">Longer pieces.</span></span><span class="card-side"><span class="card-arrow" aria-hidden="true">&rarr;</span></span></a>
+    <section class="chapter" data-scene="la" id="la" aria-labelledby="c1">
+      <div class="card">
+        <p class="kicker">01 &middot; Los Angeles</p>
+        <h2 id="c1">It starts in LA.</h2>
+        <p>Senior at the Los Angeles Center for Enriched Studies. I cofounded the <a href="project-4.html">AI &amp; Machine Learning Initiative</a>: a free AI curriculum taught in LACES AP CS and piloted in LAUSD, and a free AI summit for 500+ LA students.</p>
       </div>
     </section>
 
-    <section class="content-section" id="now" aria-labelledby="now-heading">
-      <h2 class="section-title" id="now-heading">Recently</h2>
-      <!--
-        Updates, newest first. To add one, copy a <li> and paste it at the TOP of the list:
-          <li><time datetime="YYYY-MM">Mon YYYY</time><p>What happened, with a <a href="...">link</a>.</p></li>
-        Only the first 5 show; site.js folds the rest behind a "Show older" button automatically,
-        so you never need to move or delete old entries.
-      -->
-      <ol class="updates" data-visible="5">
-        <li><time datetime="2026-12">Dec 2026</time><p>Admitted to MIT through Early Action, Class of 2031.</p></li>
-        <li><time datetime="2026-12">Dec 2026</time><p>Became a <a class="chip" href="https://www.ycombinator.com" target="_blank" rel="noopener noreferrer"><img src="icons/ycombinator.png" alt="" width="16" height="16">Y Combinator</a> fellow, building <a class="chip" href="https://miyagi.study" target="_blank" rel="noopener noreferrer"><img src="icons/miyagi.svg" alt="" width="16" height="16">miyagi</a>.</p></li>
-        <li><time datetime="2026-12">Dec 2026</time><p>Launched <a class="chip" href="essays/">/essays</a>.</p></li>
-        <li><time datetime="2026">2026</time><p>Won SanD Hacks 2026 with <a class="chip" href="https://miyagi.study" target="_blank" rel="noopener noreferrer"><img src="icons/miyagi.svg" alt="" width="16" height="16">miyagi</a>, built with my team over a weekend.</p></li>
-        <li><time datetime="2026">2026</time><p><a href="paper-1.html">Optimizer or Precision?</a> accepted as a poster at the NeurIPS 2026 OPT workshop.</p></li>
-        <li><time datetime="2026">2026</time><p>Paper on forecasting asthma ER visits accepted to <a href="project-2.html">CSCI 2026</a> (Springer Nature).</p></li>
-        <li><time datetime="2026">2026</time><p><a href="paper-2.html">Multilingual LLM attribution</a> named a best paper finalist at the IEEE BigData 2026 High School Symposium, plus a paper accepted to the WLLFM workshop.</p></li>
-      </ol>
+    <section class="chapter" data-scene="research" id="research" aria-labelledby="c2">
+      <div class="card">
+        <p class="kicker">02 &middot; Research</p>
+        <h2 id="c2">Then the math got interesting.</h2>
+        <ul>
+          <li><a href="project-1.html">UCLA Mathematics</a>: the critical points of linear self-attention, via Hessian analysis.</li>
+          <li><a href="project-2.html">Cal State LA</a>: NASA-funded air quality and asthma ER forecasting. Accepted to CSCI 2026 (Springer Nature).</li>
+          <li><a href="paper-2.html">Multilingual LLM attribution</a>: Best Paper Finalist, IEEE BigData 2026 High School Symposium.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" data-scene="pde" id="pinns" aria-labelledby="c3">
+      <div class="card">
+        <p class="kicker">03 &middot; Physics-informed nets</p>
+        <h2 id="c3">Precision or optimizer?</h2>
+        <p>40 H100 runs across four PDEs. FP64 cut L-BFGS error by up to 17.7&times; while barely moving Adam. <a href="paper-1.html">Poster at the NeurIPS 2026 OPT workshop.</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" data-scene="hack" id="hackathons" aria-labelledby="c4">
+      <div class="card">
+        <p class="kicker">04 &middot; Hackathons</p>
+        <h2 id="c4">Weekends, shipped.</h2>
+        <ul>
+          <li><strong>SanD Hacks 2026</strong>, winner, with miyagi.</li>
+          <li><strong>TrojanHacks</strong>, 1st place finance track, with <a href="project-9.html">Monte</a>.</li>
+          <li><strong>SEP Hacks @ USC</strong>, Lemma track winner, with <a href="project-8.html">Hivemind</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" data-scene="yc" id="yc" aria-labelledby="c5">
+      <div class="card">
+        <p class="kicker">05 &middot; Now</p>
+        <h2 id="c5">Y Combinator Fellow.</h2>
+        <p>Building <a href="https://miyagi.study" target="_blank" rel="noopener noreferrer">miyagi</a>, the environment-native AI tutor: it turns a tutorial into a hands-on lesson inside your own editor.</p>
+      </div>
+    </section>
+
+    <section class="chapter" data-scene="mit" id="mit" aria-labelledby="c6">
+      <div class="card">
+        <p class="kicker">06 &middot; Next</p>
+        <h2 id="c6">MIT, Class of 2031.</h2>
+        <p>Cambridge, fall 2027.</p>
+      </div>
+    </section>
+
+    <section class="chapter chapter-end" data-scene="end" id="contact" aria-labelledby="c7">
+      <div class="card">
+        <p class="kicker">07 &middot; Say hi</p>
+        <h2 id="c7">That&rsquo;s the story so far.</h2>
+        <nav class="film-links" aria-label="Links">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="mailto:michae6345@gmail.com">Email</a>
+          <a href="https://x.com/mmtarekegn" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/michael-tarekegn-8a4195365/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="projects.html">All projects</a>
+        </nav>
+        <p class="film-foot"><button type="button" class="film-replay">Replay the intro</button> &middot; <a href="classic.html">Classic site</a></p>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer wrap">
-    <span>&copy; 2026 Michael Tarekegn</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </footer>
 </body>
 </html>
