@@ -5,8 +5,8 @@ from `main` at https://michaeltarekegn.com.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Cinematic home: CRT boot terminal (`film/boot.js`), WebGL particle stage (`film/engine.js`), scroll chapters (`film/story.js`, `film/film.css`) |
-| `classic.html` | Previous home: hero, Now (updates), about, collapsible timeline and awards, selected research, projects, writing. Also the canonical copy of the shared head, header and footer (see below) |
+| `film/` | Work-in-progress cinematic version at /film/: CRT boot terminal (`boot.js`), WebGL particle stage (`engine.js`), scroll chapters (`story.js`, `film.css`) |
+| `index.html` | Home: hero, Now (updates), about, collapsible timeline and awards, selected research, projects, writing. Also the canonical copy of the shared head, header and footer (see below) |
 | `projects.html` | Full list of research, experience and projects |
 | `paper-*.html`, `project-*.html` | Detail pages |
 | `resume.pdf` | Resume, linked from the nav and the home page |
