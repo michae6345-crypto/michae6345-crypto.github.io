@@ -1,6 +1,6 @@
 % Michael Tarekegn - resume, in the style of Jake's Resume (Jake Gutierrez, MIT license)
 % Build:  ./resume/build.sh   (tectonic + metadata scrub -> ../resume.pdf)
-\documentclass[letterpaper,10pt]{article}
+\ifdefined\longversion\documentclass[letterpaper,11pt]{article}\else\documentclass[letterpaper,10pt]{article}\fi
 
 \usepackage{latexsym}
 \ifdefined\XeTeXversion\usepackage{fontspec}\fi % Latin Modern OTF: same look, much smaller PDF
@@ -71,6 +71,12 @@
     \href{https://x.com/mmtarekegn}{\underline{x.com/mmtarekegn}}
 \end{center}
 
+\iflong
+\section{Summary}
+  \begin{itemize}[leftmargin=0.15in, label={}, topsep=2pt]
+    \small{\item Y Combinator Fellow building miyagi, an environment-native AI tutor. Four 2026 papers across ML theory, scientific ML and LLM attribution, including a NeurIPS workshop poster and an IEEE BigData Best Paper Finalist. Three hackathon wins in 2026.}
+  \end{itemize}
+\fi
 \section{Education}
   \resumeSubHeadingListStart
     \resumeProjectHeading
@@ -80,7 +86,7 @@
       {Los Angeles Center for Enriched Studies}{Los Angeles, CA}
       {GPA 5.18 W $|$ SAT 1530}{Expected June 2027}
       \resumeItemListStart
-        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Statistics}
+        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Statistics\iflong, Symbolic Logic\fi}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -97,6 +103,9 @@
       \resumeItemListStart
         \resumeItem{Built a Python pipeline joining air-quality and asthma ER records across 52 California counties (2016--2023)}
         \resumeItem{Benchmarked random forest against LSTM forecasters for daily ER visits; paper accepted to CSCI 2026 (Springer Nature)}
+\iflong
+        \resumeItem{Trained spatiotemporal models that forecast both air quality and asthma ER visits from environmental data and recent visit history}
+\fi
       \resumeItemListEnd
     \resumeSubheading
       {UCLA Department of Mathematics}{Sep 2025 -- Aug 2026}
@@ -112,6 +121,10 @@
       \resumeItemListStart
         \resumeItem{Built a PyTorch harness crossing FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four PDEs: 40 H100 runs}
         \resumeItem{FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop}
+\iflong
+        \resumeItem{Separated optimizer from precision across 8 configurations on Allen-Cahn, wave, reaction and Burgers equations}
+        \resumeItem{Every low-error run finished in L-BFGS; FP32 Adam then FP64 L-BFGS beat full FP64 L-BFGS on 3 of 4 benchmarks}
+\fi
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -140,12 +153,33 @@
       \resumeItemListStart
         \resumeItem{Shared memory for a team's AI coding agents: correct one and they all learn it. Built the learning engine and integrations}
         \resumeItem{Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory}
+\iflong
+        \resumeItem{Result: agents broke the team's unwritten rules in 22 of 36 runs without Hivemind and 0 of 36 with it}
+        \resumeItem{Claude Haiku filters, merges and checks lessons by confidence; approved lessons load into Claude Code, Cursor, Codex, Copilot and Gemini CLI}
+\fi
       \resumeItemListEnd
     \resumeProjectHeading
       {\textbf{Monte} $|$ \emph{TypeScript, Next.js, Plaid, Supabase}}{1st Place, Finance Track, ACM@USC TrojanHacks}
       \resumeItemListStart
         \resumeItem{Built the backend and a seeded Monte Carlo engine that picks the best card per transaction, net of fees and interest}
+\iflong
+        \resumeItem{Resampled a user's own months into 1,000 simulated years; a linear program checks greedy routing against the true optimum under spending caps}
+        \resumeItem{Built the Plaid integration and test suite; every dollar traces to a published card rule, and the AI never does the math}
+\fi
       \resumeItemListEnd
+\iflong
+    \resumeProjectHeading
+      {\textbf{CompLLM} $|$ \emph{Python, scikit-learn}}{2026}
+      \resumeItemListStart
+        \resumeItem{Identifies which frontier LLM wrote a text from style alone, with no watermarks or metadata}
+        \resumeItem{Collected content-matched text from 5 frontier models in 7 languages; interpretable style features carry across languages, while LLM judges stayed near chance}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Black-Scholes \& Greeks} $|$ \emph{Python, NumPy}}{2026}
+      \resumeItemListStart
+        \resumeItem{Derived European option pricing from the Black-Scholes PDE instead of using a library; computed delta, gamma, theta and vega}
+      \resumeItemListEnd
+\fi
   \resumeSubHeadingListEnd
 
 \section{Leadership}
@@ -157,6 +191,9 @@
         \resumeItem{Co-designed a free AI curriculum taught in LACES AP CS and piloted in LAUSD}
         \resumeItem{Co-led sponsor outreach for a free AI summit for 500+ LA students: Google DeepMind, Microsoft, Jane Street, Snap}
         \resumeItem{Spoke on aiEDU's student AI panel at NCSS 2026}
+\iflong
+        \resumeItem{Set the initiative's technical direction and led the projects members built}
+\fi
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
