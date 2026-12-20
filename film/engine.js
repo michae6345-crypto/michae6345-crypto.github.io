@@ -409,7 +409,7 @@
     'float hash(float n){ return fract(sin(n) * 43758.5453); }',
     'void main(){',
     // per-particle delayed, eased progress -> swarm
-    '  float spread = 0.6;',
+    '  float spread = 0.9;',
     '  float lt = clamp(uMix * (1.0 + spread) - aSeed.w * spread, 0.0, 1.0);',
     '  float e = easeIO(lt);',
     '  vec3 p = mix(aPosA, aPosB, e);',
@@ -419,7 +419,7 @@
     '  vec3 q = p * 2.3 + aSeed.xyz * 6.0;',
     '  vec3 curl = vec3(sin(q.y + tt) + cos(q.z * 1.3 - tt), sin(q.z + tt * 1.1) + cos(q.x * 1.2 + tt), sin(q.x - tt) + cos(q.y * 1.4 + tt * 0.9));',
     '  vec3 outward = normalize(p + (aSeed.xyz - 0.5) * 0.4 + vec3(1e-3));',
-    '  p += (curl * 0.2 + outward * 0.38) * sc * (0.4 + aSeed.x);',
+    '  p += (curl * 0.1 + outward * 0.08) * sc * (0.4 + aSeed.x);',
     // idle drift
     '  p += 0.007 * uMotion * vec3(sin(uTime * 0.9 + aSeed.x * 40.0), cos(uTime * 0.7 + aSeed.y * 40.0), sin(uTime * 0.8 + aSeed.z * 40.0));',
     '  vec4 mv = uView * vec4(p, 1.0);',
@@ -446,7 +446,7 @@
     // size: world-size points with perspective attenuation; glyphs are larger
     '  float ps = uSize * (0.55 + 0.9 * aSeed.z) * uScale / z;',
     '  float gs = (0.95 + 0.3 * aSeed.x) * (halfH * 2.0 / 46.0) * uScale / z;',
-    '  gl_PointSize = clamp(mix(ps, mix(ps * 0.6, gs, isGlyph), rw) * (1.0 + uPulse * 0.9), 1.0, 96.0 * uDpr);',
+    '  gl_PointSize = clamp(mix(ps, mix(ps * 0.6, gs, isGlyph), rw) * (1.0 + uPulse * 0.25), 1.0, 96.0 * uDpr);',
     // color: scene morph, green rain tint
     '  vec3 sceneCol = mix(aColA, aColB, e);',
     '  vec3 rainCol = mix(vec3(0.1, 1.0, 0.4) * (0.025 + glow * 1.15), vec3(0.8, 1.0, 0.88) * 1.5, isHead * isGlyph);',
@@ -455,7 +455,7 @@
     '  float tw = 1.0 - 0.3 * uMotion * (0.5 + 0.5 * sin(uTime * (1.2 + aSeed.x * 3.0) + aSeed.y * 60.0));',
     '  float fog = smoothstep(uDist - 0.6, uDist + 2.6, z);',
     '  float a = 0.55 * tw * (1.0 - 0.85 * fog) * smoothstep(0.15, 0.5, z);',
-    '  vAlpha = a * (1.0 + sc * 0.6) * (1.0 + uPulse * 1.2);',
+    '  vAlpha = a * (1.0 + uPulse * 0.4);',
     '  vGlyph = rw * isGlyph;',
     '  vCell = mod(floor(aSeed.z * 97.0 + uTime * (0.4 + aSeed.x * 2.5) * uMotion), 16.0);',
     '}'
@@ -468,7 +468,7 @@
     'void main(){',
     '  vec2 d = gl_PointCoord * 2.0 - 1.0; float r2 = dot(d, d);',
     '  float core = exp(-r2 * 16.0), halo = exp(-r2 * 4.0) * max(1.0 - r2, 0.0);',
-    '  vec3 dotC = vCol * (halo * 0.55 + core * 0.9) + vec3(core * 0.35);',
+    '  vec3 dotC = vCol * (halo * 0.3 + core * 0.95) + vec3(core * 0.2);',
     '  vec2 cell = vec2(mod(vCell, 4.0), floor(vCell / 4.0));',
     '  float g = texture2D(uAtlas, (cell + gl_PointCoord) / 4.0).a;',
     '  vec3 c = mix(dotC, vCol * g * 1.25, vGlyph);',
@@ -485,11 +485,9 @@
     'void main(){',
     '  vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);',
     '  float r = length(p);',
-    '  vec3 c = vec3(0.008, 0.008, 0.016);',
-    '  c += uTint * 0.075 * exp(-r * r * 3.0);',
-    '  c += uTint * 0.03 * exp(-pow(length(p - vec2(0.35 * uAspect, 0.3)), 2.0) * 6.0);',
-    '  c += vec3(0.9, 0.95, 1.0) * uPulse * 0.08 * exp(-r * r * 2.0);',
-    '  c *= 1.0 - smoothstep(0.35, 1.25, r) * 0.85;',
+    '  vec3 c = vec3(0.014, 0.014, 0.016);',
+    '  c += uTint * 0.0 + uPulse * 0.0;',
+    '  c *= 1.0 - smoothstep(0.5, 1.4, r) * 0.6;',
     '  float n = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 91.0, vec2(12.9898, 78.233))) * 43758.5453);',
     '  c += (n - 0.5) * 0.012;',
     '  gl_FragColor = vec4(c, 1.0);',
@@ -534,7 +532,7 @@
 
     var scenes = {}, order = [];
     var state = { from: null, to: null, t: 0, rain: 1, pulse: 0, exposure: 1 };
-    var cam = { rotY: 0, rotX: 0, dist: 3.2, fov: 50 }, camT = { rotY: 0, rotX: 0, dist: 3.2, fov: 50 };
+    var cam = { rotY: 0, rotX: 0, dist: 3.2, fov: 50, shiftX: 0, shiftY: 0 }, camT = { rotY: 0, rotX: 0, dist: 3.2, fov: 50, shiftX: 0, shiftY: 0 };
     var seeds = new Float32Array(count * 4);
     for (var i = 0; i < seeds.length; i++) seeds[i] = Math.random();
 
@@ -614,8 +612,8 @@
     }
     function setCamera(c) {
       c = c || {};
-      ['rotY', 'rotX', 'dist', 'fov'].forEach(function (k) { if (typeof c[k] === 'number' && isFinite(c[k])) camT[k] = c[k]; });
-      if (c.immediate || reduced) { cam.rotY = camT.rotY; cam.rotX = camT.rotX; cam.dist = camT.dist; cam.fov = camT.fov; }
+      ['rotY', 'rotX', 'dist', 'fov', 'shiftX', 'shiftY'].forEach(function (k) { if (typeof c[k] === 'number' && isFinite(c[k])) camT[k] = c[k]; });
+      if (c.immediate || reduced) { for (var k in camT) cam[k] = camT[k]; }
       dirty = true; kick();
       return api;
     }
@@ -644,7 +642,7 @@
       if (frames > 20 && frames < 140) { slowAcc += dt; if (frames === 139 && slowAcc / 119 > 0.04 && dpr > 1) { dpr = 1; stats.dpr = 1; resize(); } }
       stats.fps = stats.fps ? stats.fps * 0.95 + (1 / dt) * 0.05 : 1 / dt;
       // smooth camera
-      var k = 1 - Math.exp(-dt * 5), moving = false;
+      var k = 1 - Math.exp(-dt * 3.2), moving = false;
       for (var key in cam) { var d = camT[key] - cam[key]; if (Math.abs(d) > 1e-4) moving = true; cam[key] += d * k; }
       state.pulse *= Math.exp(-dt * 3.2); if (state.pulse < 0.002) state.pulse = 0;
       if (isGL) drawGL(); else draw2D();
@@ -658,7 +656,8 @@
     function mats() {
       var W = canvas.width, H = canvas.height, aspect = W / H, fov = cam.fov * Math.PI / 180, ir = idleRot();
       var dist = cam.dist * Math.max(1, fitAspect / aspect);
-      return { aspect: aspect, fov: fov, dist: dist, proj: perspective(fov, aspect, 0.05, 60), view: viewMatrix(cam.rotX + ir[1], cam.rotY + ir[0], dist), W: W, H: H };
+      var proj = perspective(fov, aspect, 0.05, 60); proj[8] = -cam.shiftX; proj[9] = -cam.shiftY;
+      return { aspect: aspect, fov: fov, dist: dist, proj: proj, view: viewMatrix(cam.rotX + ir[1], cam.rotY + ir[0], dist), W: W, H: H };
     }
 
     function bindAttr(loc, buf, size) {
@@ -696,16 +695,16 @@
       if (!ctx2d) return;
       var M = mats(), W = M.W, H = M.H, g = ctx2d, A = scenes[state.from], B = scenes[state.to];
       var grd = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-      grd.addColorStop(0, '#0b0b16'); grd.addColorStop(1, '#000');
+      grd.addColorStop(0, '#0a0a0c'); grd.addColorStop(1, '#000');
       g.globalCompositeOperation = 'source-over'; g.fillStyle = grd; g.fillRect(0, 0, W, H);
       if (!A || !B) return;
       g.globalCompositeOperation = 'lighter';
       var v = M.view, pr = M.proj, th = Math.tan(M.fov / 2), stride = Math.floor(count / sub2d), motion = reduced ? 0 : 1;
       for (var n = 0; n < sub2d; n++) {
         var i = n * stride, s = i * 4, sw = seeds[s + 3], sx = seeds[s], sy = seeds[s + 1], sz = seeds[s + 2];
-        var lt = clamp(state.t * 1.6 - sw * 0.6, 0, 1), e = lt < 0.5 ? 4 * lt * lt * lt : 1 - Math.pow(-2 * lt + 2, 3) / 2;
+        var lt = clamp(state.t * 1.9 - sw * 0.9, 0, 1), e = lt < 0.5 ? 4 * lt * lt * lt : 1 - Math.pow(-2 * lt + 2, 3) / 2;
         var j = i * 3, x = lerp(A.p[j], B.p[j], e), y = lerp(A.p[j + 1], B.p[j + 1], e), z = lerp(A.p[j + 2], B.p[j + 2], e);
-        var sc = Math.sin(Math.PI * lt) * motion * 0.4 * (0.4 + sx);
+        var sc = Math.sin(Math.PI * lt) * motion * 0.08 * (0.4 + sx);
         var len = Math.sqrt(x * x + y * y + z * z) + 1e-3; x += x / len * sc; y += y / len * sc; z += z / len * sc;
         var vx = v[0] * x + v[4] * y + v[8] * z + v[12], vy = v[1] * x + v[5] * y + v[9] * z + v[13], vz = v[2] * x + v[6] * y + v[10] * z + v[14];
         var r = clamp(state.rain * 1.7 - sy * 0.7, 0, 1), cr = 0, cg = 0, cb = 0;
