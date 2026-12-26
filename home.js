@@ -87,7 +87,7 @@
       tiles.forEach(function (t, i) { t.classList.remove('pick'); t.style.setProperty('--i', i); });
       // the row is one big tile wide plus the rest small, so measure it with one picked
       tiles[0].classList.add('pick');
-      tray.style.minWidth = (tiles.length * 62 - 8 + 20 + 28) + 'px';
+      tray.style.minWidth = (tiles.length * (tiles[tiles.length - 1].offsetWidth + 8) - 8 + 20 + 28) + 'px';
       place(tray, link, -8);
       pick(tiles[0]);
     } else if (key) {
@@ -140,16 +140,20 @@
     t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') later(); });
     var tiles = tilesOf(t);
     tiles.forEach(function (tile, i) {
-      tile.addEventListener('pointerenter', function () { if (tray === t) pick(tile); });
-      tile.addEventListener('focus', function () { clearTimeout(closing); if (tray === t) pick(tile); });
+      tile.addEventListener('pointerenter', function (e) { if (tray === t && e.pointerType === 'mouse') pick(tile); });
+      tile.addEventListener('focus', function () { clearTimeout(closing); if (tray === t && !touch) pick(tile); });
       tile.addEventListener('blur', function (e) { if (!touch && !t.contains(e.relatedTarget)) later(); });
+      tile.addEventListener('click', function (e) {
+        if (touch && !tile.classList.contains('pick')) { e.preventDefault(); pick(tile); }
+      });
       tile.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (d) { e.preventDefault(); tiles[(i + d + tiles.length) % tiles.length].focus(); }
       });
     });
   });
-  window.addEventListener('resize', function () { shut(); });
+  var width = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; shut(); } });
 
   /* ── the box around the name: the score settles on load, and hovering makes it guess again ── */
   var box = document.querySelector('.box'), label = document.getElementById('box-label'), score = document.getElementById('box-score');

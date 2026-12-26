@@ -132,7 +132,7 @@
   }
 
   /* ── motion ── */
-  var W = 0, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true;
+  var W = 0, scale = 1, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true;
   var air = 0, vy = 0, crouch = 0, shown = -1;
   function beaverX() { return Math.max(84, Math.min(W * .3, 460)); }
   function place() { return ((dist + beaverX()) % LAP + LAP) % LAP; }
@@ -142,7 +142,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     var before = W ? place() : LA - 90;
     W = canvas.clientWidth;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); scale = canvas.clientHeight / H; W /= scale;
     dist = before - beaverX();
     draw();
   }
@@ -158,7 +158,7 @@
   }
 
   function draw() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     hills(.25, G - 4, 40, '#d6d6d6');
@@ -209,7 +209,7 @@
   });
   canvas.addEventListener('pointerdown', function () { hop(); if (!reduce) wake(); });
 
-  if (window.ResizeObserver) new ResizeObserver(function () { if (canvas.clientWidth !== W) size(); }).observe(canvas);
+  if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - W * scale) > .5) size(); }).observe(canvas);
   window.addEventListener('resize', size);
   document.addEventListener('visibilitychange', wake);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(canvas);

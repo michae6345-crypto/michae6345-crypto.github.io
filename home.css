@@ -125,14 +125,19 @@ h1 { margin: 0 0 .85rem; font-weight: 400; font-size: clamp(2rem, 6.4vw, 2.75rem
 
 .scene { display: block; flex: 0 0 auto; width: 100%; height: var(--scene); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
+/* phones: the whole page, skater included, fits one screen */
 @media (max-width: 600px) {
-  body { font-size: 1.125rem; }
-  .stage { padding: 3.5rem 1.25rem 1.5rem; }
-  .trip { gap: .4rem; font-size: 1rem; }
-  .trip-line { min-width: 4.6rem; }
+  :root { --scene: 168px; }
+  body { font-size: clamp(1rem, 4.35vw, 1.125rem); line-height: 1.58; }
+  .stage { padding: 1.75rem 1.25rem 1rem; }
+  .intro p { margin-bottom: .8rem; }
+  h1 { margin-bottom: .7rem; font-size: clamp(1.5rem, 7.3vw, 2rem); white-space: nowrap; }
+  .trip { gap: .4rem; margin-bottom: 1.1rem !important; font-size: clamp(.875rem, 4.1vw, 1rem); }
+  .trip-line { min-width: 4.2rem; }
   .trip-line span { min-width: 3.6rem; font-size: 10px; }
-  .box { margin-top: .12em; }
-  .box-tag { left: auto; right: -2px; } /* the name wraps under "Hi, I'm" here, so the tag sits on the right */
+  .lk-t::before { content: ""; position: absolute; inset: -7px -4px -9px; } /* bigger tap target */
+  .tile { width: 58px; height: 58px; }
+  .tile.pick { width: 76px; height: 76px; }
 }
 @media (max-height: 760px) and (min-width: 601px) {
   body { font-size: 1.125rem; }
