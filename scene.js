@@ -157,6 +157,7 @@
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     var before = W ? place() : LA - 90;
+    if (!canvas.clientWidth) return; // hidden when a phone is on its side
     W = canvas.clientWidth;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); sizeSky(); scale = canvas.clientHeight / H; W /= scale;
     dist = before - beaverX();
@@ -174,6 +175,7 @@
   }
 
   function draw() {
+    if (!W || !canvas.clientWidth) return;
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -280,7 +282,7 @@
       stamp(s[3] ? icons.star : icons.dot, x, y, s[2], night * tw * clear(x, y, 4), tight ? .7 : 1);
     });
     // sun goes down on the way into the desert, moon comes up, sun is back for the coast
-    var day = 1 - night, sx = SW * (tight ? .87 : .86), sy = tight ? 34 : 96;
+    var day = 1 - night, sx = SW * (tight ? .87 : .86), sy = !tight ? 96 : text.t > 84 ? 40 : text.b + 40; // on short phones it hangs under the words
     function orb(ops, amount, rays) {
       if (amount <= .01) return;
       var y = sy + (1 - amount) * 46;

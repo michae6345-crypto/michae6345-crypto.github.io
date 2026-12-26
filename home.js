@@ -1,5 +1,33 @@
 /* Home page: hover focus, preview cards, the tile menus and the detection box. */
 (function () {
+  /* ── one screen: shrink the type until everything fits ── */
+  var root = document.documentElement, intro = document.querySelector('.intro');
+  function fit() {
+    var stageEl = intro.parentNode;
+    // first with the skater, then without (a phone on its side), then give up and scroll
+    var ok = ['', 'flat'].some(function (mode) {
+      root.classList.remove('flat', 'scrolls');
+      if (mode) root.classList.add(mode);
+      for (var size = 16; size >= 11.5; size -= .5) {
+        root.style.fontSize = size + 'px';
+        var css = getComputedStyle(stageEl);
+        if (intro.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) <= stageEl.clientHeight) return true;
+      }
+    });
+    if (!ok) { root.style.fontSize = ''; root.classList.add('scrolls'); }
+  }
+
+  /* ── inky lettering goes on the words only, so links can still rise above the blur ── */
+  (function ink(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (k) {
+      if (k.nodeType === 3 && k.data.trim()) { var s = document.createElement('span'); s.className = 'tx'; el.replaceChild(s, k); s.appendChild(k); }
+      else if (k.nodeType === 1 && !/box-tag|sr|trip-line/.test(k.getAttribute('class') || '') && k.tagName !== 'svg') ink(k);
+    });
+  })(intro);
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
   var stage = document.querySelector('.stage'), card = document.querySelector('.card');
   var links = Array.prototype.slice.call(document.querySelectorAll('.lk'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,7 +187,7 @@
 
   /* ── the box around the name: click to copy the email. At rest it keeps re-detecting what it sees ── */
   var box = document.querySelector('.box'), tag = box.querySelector('.box-tag'), said = document.getElementById('copied');
-  var sees = ['michael 0.99', 'researcher 0.97', 'founder 0.96', 'student 0.98'], turn = 0, timer = 0, busy = 0;
+  var sees = ['michael 0.99', 'researcher 0.97', 'founder 0.96', 'freshman 0.98'], turn = 0, timer = 0, busy = 0;
   var NOISE = 'abcdefghijkmnopqrstuvwxyz0123456789';
   // letters settle left to right out of noise
   function write(text) {
@@ -177,7 +205,7 @@
   function idle() { return !busy && !box.matches(':hover'); }
   write(sees[0]);
   if (!reduce) setInterval(function () { if (idle() && !document.hidden && !active) write(sees[turn = (turn + 1) % sees.length]); }, 5000);
-  box.addEventListener('pointerenter', function (e) { if (!busy && e.pointerType === 'mouse') write('click to copy email'); });
+  box.addEventListener('pointerenter', function (e) { if (!busy && e.pointerType === 'mouse') write(box.getAttribute('data-email')); });
   box.addEventListener('pointerleave', function () { if (!busy) write(sees[turn = 0]); });
 
   function copy(text) {
@@ -191,10 +219,11 @@
     var ok = document.execCommand('copy'); t.remove();
     return ok ? Promise.resolve() : Promise.reject();
   }
-  box.addEventListener('click', function () {
+  box.addEventListener('click', function (e) {
+    if (e.detail) box.blur(); // a mouse click shouldn't leave the space bar stuck on the name
     var mail = box.getAttribute('data-email');
     clearTimeout(busy);
     copy(mail).then(function () { write('email copied'); said.textContent = 'Email copied'; }, function () { write(mail); });
-    busy = setTimeout(function () { busy = 0; said.textContent = ''; write(box.matches(':hover') ? 'click to copy email' : sees[turn = 0]); }, 2600);
+    busy = setTimeout(function () { busy = 0; said.textContent = ''; write(box.matches(':hover') ? box.getAttribute('data-email') : sees[turn = 0]); }, 2600);
   });
 })();
