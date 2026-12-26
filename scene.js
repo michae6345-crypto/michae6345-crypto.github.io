@@ -1,13 +1,13 @@
-/* A beaver skating from Los Angeles to MIT along the bottom of the home page, and the doodled sky above it.
-   Two canvases, no libraries: #scene is the road, #sky sits behind the text and changes along the way
-   (sun in LA, stars and a UFO over the desert, snow by Cambridge). Pauses when the tab is hidden. */
+/* A beaver skating from Los Angeles to MIT along the bottom of the home page: palm trees at one end,
+   the dome at the other, open road between. One canvas, no libraries. Pauses when the tab is hidden. */
 (function () {
   var canvas = document.getElementById('scene');
   if (!canvas || !window.Sketch || !window.Path2D) return;
   var ctx = canvas.getContext('2d'), road = ctx, S = window.Sketch, K = S.colors, D = S.draw;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var H = 250, G = 206, LAP = 4300, SPEED = 74, MILES = 2589;
-  var LA = 330, MIT = 3560; // where along the road each end of the trip is
+  var H = 250, G = 206, LAP = 2500, SPEED = 74, MILES = 2589;
+  var LA = 330, MIT = 1960; // where along the road each end of the trip is
+  var root = document.documentElement.classList;
   var milesEl = document.getElementById('miles');
 
   /* ── lay out the road ── */
@@ -16,50 +16,26 @@
     var p = S.Pen(seed || Math.round(x0 * 13 + 11)); fn(p);
     things.push({ x0: x0, x1: x1, ops: p.ops.map(function (o) { return { p: new Path2D(o.d), s: o.s, f: o.f, w: o.w }; }) });
   }
-  put(40, 320, function (p) { D.observatory(p, 170, G); });
-  put(380, 660, function (p) {
-    D.tower(p, 398, G, 26, 46); D.tower(p, 420, G, 30, 78, 'slant'); D.tower(p, 472, G, 34, 100, 'crown');
-    D.tower(p, 448, G, 28, 62); D.tower(p, 512, G, 28, 70); D.tower(p, 536, G, 32, 54, 'hall'); D.tower(p, 574, G, 26, 38);
-  });
-  [[20, 74, -7], [340, 92, 9], [366, 70, -6], [650, 84, 6], [704, 100, -8], [742, 76, 8], [1022, 88, 7], [1052, 66, -6]].forEach(function (a) {
+  [[60, 84, -7], [96, 64, 6], [380, 96, 9], [410, 72, -6], [640, 78, 7], [905, 92, -8], [936, 66, 6], [1230, 74, 7]].forEach(function (a) {
     put(a[0] - 46, a[0] + 46, function (p) { D.palm(p, a[0], G, a[1], a[2]); });
   });
-  put(770, 1040, function (p) { D.sign(p, 775, G, 'TAREKEGN'); });
-  put(1080, 1290, function (p) { D.mesa(p, 1090, G, 190, 58); });
-  put(1330, 1470, function (p) { D.mesa(p, 1340, G, 120, 38); });
-  [[1096, 34], [1310, 50], [1490, 34], [1580, 46]].forEach(function (a) { put(a[0] - 20, a[0] + 20, function (p) { D.cactus(p, a[0], G, a[1]); }); });
-  put(1650, 1900, function (p) { D.mountain(p, 1660, G, 200, 82); });
-  put(1770, 2080, function (p) { D.mountain(p, 1780, G, 250, 112); });
-  put(1960, 2170, function (p) { D.mountain(p, 1970, G, 180, 70); });
-  [[1680, 36], [1702, 28], [1880, 40], [2060, 34], [2150, 42], [2172, 30]].forEach(function (a) { put(a[0] - 16, a[0] + 16, function (p) { D.pine(p, a[0], G, a[1]); }); });
-  put(2230, 2560, function (p) { D.wheat(p, 2240, G, 300); });
-  var turbines = [[2290, 84], [2390, 100], [2500, 78]];
-  put(2640, 2900, function (p) { [[2650, 62], [2690, 70], [2730, 60], [2770, 68], [2810, 62]].forEach(function (a) { D.rowhouse(p, a[0], G, 38, a[1]); }); });
-  [[2625, 40], [2872, 46], [2910, 36]].forEach(function (a) { put(a[0] - 18, a[0] + 18, function (p) { D.pine(p, a[0], G, a[1]); }); });
   put(MIT - 260, MIT + 20, function (p) { D.dome(p, MIT - 120, G, 1.12); });
-  [[MIT - 284, 40], [MIT + 44, 44], [MIT + 66, 32]].forEach(function (a) { put(a[0] - 18, a[0] + 18, function (p) { D.pine(p, a[0], G, a[1]); }); });
-  [[2990, 6], [3110, 14], [3215, 8], [3760, 12], [3900, 6], [4060, 14]].forEach(function (a) { put(a[0] - 16, a[0] + 16, function (p) { D.boat(p, a[0], G - 3 - a[1] * .3); }); });
 
-  // road, tufts, and water where there is a river
+  // road and tufts
   var groundPen = S.Pen(91), roadPts = [];
   for (var x = 0; x < LAP; x += 60) roadPts.push([x, x ? G + (groundPen.rnd() - .5) * 1.2 : G]);
   roadPts.push([LAP, G]);
   groundPen.curve(roadPts, { j: 0, w: 1.7 });
-  var dash = '', tuft = '', wave = '';
+  var dash = '', tuft = '';
   for (x = 10; x < LAP; x += 46) dash += 'M' + x + ' ' + (G + 13 + groundPen.rnd()) + 'h' + (16 + groundPen.rnd() * 8);
   for (x = 14; x < LAP - 20; x += 34 + groundPen.rnd() * 60) {
-    var wet = (x > 2940 && x < 3260) || (x > 3680 && x < 4180);
-    if (wet) continue;
     tuft += 'M' + x + ' ' + (G + 26 + groundPen.rnd() * 9) + 'l2 -5m2 5l0 -6m3 6l3 -4';
   }
-  [[2940, 3260], [3680, 4180]].forEach(function (r) {
-    for (var a = r[0]; a < r[1]; a += 24 + groundPen.rnd() * 18) wave += 'M' + a + ' ' + (G - 4 - groundPen.rnd() * 9) + 'q3.5 -4 7 0q3.5 3 7 0';
-  });
-  groundPen.add(dash, { s: K.GREY, w: 1.3 }); groundPen.add(tuft, { s: K.GREEN, w: 1.2 }); groundPen.add(wave, { s: K.BLUE, w: 1.3 });
+  groundPen.add(dash, { s: K.GREY, w: 1.3 }); groundPen.add(tuft, { s: K.GREEN, w: 1.2 });
   var ground = { ops: groundPen.ops.map(function (o) { return { p: new Path2D(o.d), s: o.s, f: o.f, w: o.w }; }) };
 
   /* cones to jump. State is per lap, reset once a cone is well behind */
-  var cones = [596, 1160, 1530, 1910, 2250, 2600, 3010, 3330, 3780, 4120].map(function (x) { return { x: x, hit: 0, done: false }; });
+  var cones = [540, 1080, 1480, 2140].map(function (x) { return { x: x, hit: 0, done: false }; });
   function build(fn, seed) { var p = S.Pen(seed); fn(p); return p.ops.map(function (o) { return { p: new Path2D(o.d), s: o.s, f: o.f, w: o.w }; }); }
   var coneOps = build(D.cone, 5);
 
@@ -72,17 +48,6 @@
     }
   }
 
-  function turbine(x, h, t) {
-    ctx.strokeStyle = K.INK; ctx.fillStyle = '#fff'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(x - 2.4, G); ctx.lineTo(x - 1, G - h); ctx.lineTo(x + 1, G - h); ctx.lineTo(x + 2.4, G); ctx.fill(); ctx.stroke();
-    for (var i = 0; i < 3; i++) {
-      var a = t * 1.3 + x + i * Math.PI * 2 / 3, c = Math.cos(a), s = Math.sin(a), L = 30;
-      ctx.beginPath(); ctx.moveTo(x, G - h);
-      ctx.quadraticCurveTo(x + c * L * .35 - s * 4, G - h + s * L * .35 + c * 4, x + c * L, G - h + s * L);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
-    ctx.beginPath(); ctx.arc(x, G - h, 2.2, 0, 7); ctx.fill(); ctx.stroke();
-  }
 
   /* ── the skater. Faces right, origin on the road under the board ── */
   var FUR = '#7d5236', FUR2 = '#a87a57', DARK = '#3b2618';
@@ -159,7 +124,7 @@
     var before = W ? place() : LA - 90;
     if (!canvas.clientWidth) return; // hidden when a phone is on its side
     W = canvas.clientWidth;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); sizeSky(); scale = canvas.clientHeight / H; W /= scale;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); scale = canvas.clientHeight / H; W /= scale;
     dist = before - beaverX();
     draw();
   }
@@ -179,12 +144,11 @@
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    hills(.12, G - 26, 62, '#e2e2e2'); hills(.25, G - 4, 44, '#cfcfcf');
+    hills(.2, G - 6, 46, '#dcdcdc');
     var start = Math.floor(dist / LAP) * LAP;
     for (var base = start; base < dist + W; base += LAP) {
       ctx.save(); ctx.translate(base - dist, 0);
       var a = dist - base, b = a + W;
-      turbines.forEach(function (q) { if (q[0] > a - 40 && q[0] < b + 40) turbine(q[0], q[1], clock); });
       for (var i = 0; i < things.length; i++) if (things[i].x1 > a && things[i].x0 < b) paint(things[i].ops);
       if (a < LAP && b > 0) paint(ground.ops);
       cones.forEach(function (c) {
@@ -201,8 +165,7 @@
     ctx.globalAlpha = 1;
     var fly = air > 0 || vy > 0, bx = beaverX();
     skater(bx, clock, dist, air, fly ? Math.max(-.34, Math.min(.2, -vy / 800)) : Math.sin(clock * 9) * .008 + Math.sin(wobble * 22) * wobble * .35, crouch, fly ? Math.max(0, Math.min(1, ((VY - vy) / (2 * VY) - .12) / .72)) : 0);
-    if (clock < tagUntil || !played) label(bx, G - air - 88, clock < tagUntil ? tagText : (coarse ? 'tap to kickflip' : 'space to kickflip'));
-    paintSky();
+    if (clock < tagUntil || (!played && !root.contains('load'))) label(bx, G - air - 88, clock < tagUntil ? tagText : (coarse ? 'tap to kickflip' : 'space to kickflip'));
     if (milesEl) {
       var t = Math.max(0, Math.min(1, (place() - LA) / (MIT - 40 - LA)));
       var m = Math.round(t * MILES);
@@ -234,100 +197,9 @@
     });
   }
 
-  /* ── the sky ── */
-  var sky = document.getElementById('sky'), sk = sky && sky.getContext('2d'), SW = 0, SH = 0, text = null;
-  var intro = document.querySelector('.intro');
-  var PAR = .5, SKYLAP = LAP * PAR, icons = {
-    sun: build(D.sun, 3), moon: build(D.moon, 4), cloud: build(function (p) { D.cloud(p, 1); }, 8), small: build(function (p) { D.cloud(p, .62); }, 21),
-    balloon: build(D.balloon, 6), ufo: build(D.ufo, 9), rocket: build(D.rocket, 12), plane: build(D.plane, 15), birds: build(D.birds, 2), star: build(function (p) { D.star(p, 8); }, 17), dot: build(function (p) { D.star(p, 4.500); }, 19)
-  };
-  // [what, where along the trip 0..1, height 0..1 of the sky, sway]
-  var up = [
-    ['birds', .02, .30, 5], ['cloud', .06, .16, 3], ['plane', .13, .10, 4], ['small', .19, .62, 3], ['birds', .22, .2, 5], ['balloon', .28, .42, 9], ['cloud', .335, .08, 3],
-    ['rocket', .40, .5, 6], ['ufo', .47, .24, 10], ['small', .53, .72, 3], ['balloon', .575, .15, 9], ['cloud', .63, .44, 3], ['small', .69, .1, 3], ['birds', .735, .6, 5], ['cloud', .78, .2, 3], ['small', .84, .5, 3], ['cloud', .9, .1, 3], ['small', .955, .38, 3]
-  ];
-  var stars = [], flakes = [], shoot = 0;
-  (function () { var p = S.Pen(77); for (var i = 0; i < 34; i++) stars.push([p.rnd(), p.rnd(), p.rnd() * 6, i % 4 === 0]); for (i = 0; i < 70; i++) flakes.push([p.rnd(), p.rnd(), .5 + p.rnd(), p.rnd() * 6]); })();
-
-  function sizeSky() {
-    if (!sk) return;
-    SW = sky.clientWidth; SH = sky.clientHeight;
-    sky.width = Math.round(SW * dpr); sky.height = Math.round(SH * dpr);
-    var a = intro.getBoundingClientRect(), b = sky.getBoundingClientRect();
-    text = { l: a.left - b.left, r: a.right - b.left, t: a.top - b.top - 34, b: a.bottom - b.top + 14 };
-  }
-  // 1 in the open, 0 behind the words
-  function clear(x, y, pad) {
-    var dx = Math.max(text.l - x, x - text.r), dy = Math.max(text.t - y, y - text.b);
-    return Math.max(0, Math.min(1, (Math.max(dx, dy) - pad) / 40));
-  }
-  function stamp(ops, x, y, rot, a, k) {
-    if (a <= .01) return;
-    sk.save(); sk.globalAlpha = a; sk.translate(x, y); if (rot) sk.rotate(rot); if (k) sk.scale(k, k);
-    paint(ops, sk); sk.restore();
-  }
-  function ramp(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
-
-  function paintSky() {
-    if (!sk || !text) return;
-    sk.setTransform(dpr, 0, 0, dpr, 0, 0); sk.clearRect(0, 0, SW, SH); sk.lineCap = 'round'; sk.lineJoin = 'round';
-    var q = place() / LAP, tight = SW < 700, k = tight ? .62 : 1;
-    var top = 46, low = SH - 40;
-    var night = ramp(q, .24, .32) * (1 - ramp(q, .56, .64)), snow = ramp(q, .64, .72) * (1 - ramp(q, .95, 1));
-    // on phones the sky is the strip between the words and the road
-    function Y(h) { return tight ? text.b + 26 + h * Math.max(20, low - text.b - 60) : top + h * (low - top - 90); }
-
-    stars.forEach(function (s) {
-      var x = s[0] * SW, y = s[1] * low, tw = .62 + .38 * Math.sin(clock * 2 + s[2]);
-      stamp(s[3] ? icons.star : icons.dot, x, y, s[2], night * tw * clear(x, y, 4), tight ? .7 : 1);
-    });
-    // sun goes down on the way into the desert, moon comes up, sun is back for the coast
-    var day = 1 - night, sx = SW * (tight ? .87 : .86), sy = !tight ? 96 : text.t > 84 ? 40 : text.b + 40; // on short phones it hangs under the words
-    function orb(ops, amount, rays) {
-      if (amount <= .01) return;
-      var y = sy + (1 - amount) * 46;
-      if (rays) {
-        sk.save(); sk.globalAlpha = amount; sk.translate(sx, y); sk.scale(k, k); sk.rotate(clock * .16); sk.strokeStyle = K.INK; sk.lineWidth = 1.7;
-        for (var i = 0; i < 12; i++) { sk.rotate(Math.PI / 6); sk.beginPath(); sk.moveTo(32, 0); sk.quadraticCurveTo(38, i % 2 ? 2 : -2, i % 2 ? 41 : 47, 0); sk.stroke(); }
-        sk.restore();
-      }
-      stamp(ops, sx, y, rays ? 0 : Math.sin(clock * .6) * .06, amount, k);
-    }
-    orb(icons.sun, day * (1 - snow), true); orb(icons.moon, night, false);
-
-    var off = (dist + beaverX()) * PAR - SW * .5;
-    up.forEach(function (o, i) {
-      var speed = o[0] === 'plane' ? clock * 26 : o[0] === 'ufo' ? Math.sin(clock * .7) * 40 : o[0] === 'birds' ? clock * 9 : 0;
-      var x = ((o[1] * SKYLAP + speed - off + 160) % SKYLAP + SKYLAP) % SKYLAP - 160;
-      if (x > SW + 160) return;
-      var y = Y(o[2]) + Math.sin(clock * .8 + i) * o[3] * k;
-      if (o[0] === 'rocket') y += 30 - ((clock * 14 + i) % 60);
-      stamp(icons[o[0]], x, y, o[0] === 'rocket' ? .22 : o[0] === 'balloon' ? Math.sin(clock * .7 + i) * .05 : 0, clear(x, y, (o[0] === 'plane' ? 52 : 40) * k), k);
-    });
-
-    // a shooting star every few seconds at night
-    if (night > .5) {
-      var c = clock % 5.5;
-      if (c < .8) {
-        var fx = SW * (.12 + (Math.floor(clock / 5.5) % 3) * .33) + c * 260, fy = 30 + c * 110, fa = Math.sin(c / .8 * Math.PI) * clear(fx, fy, 0);
-        sk.globalAlpha = fa; sk.strokeStyle = K.INK; sk.lineWidth = 1.6; sk.beginPath(); sk.moveTo(fx, fy); sk.lineTo(fx - 62, fy - 26); sk.moveTo(fx - 8, fy - 9); sk.lineTo(fx - 44, fy - 25); sk.stroke();
-        stamp(icons.star, fx, fy, c * 5, fa);
-      }
-    }
-    if (snow > .01) {
-      sk.strokeStyle = '#8fb1d6'; sk.lineWidth = 1.3;
-      flakes.forEach(function (f, i) {
-        if (tight && i % 2) return;
-        var y = (f[1] * SH + clock * 26 * f[2]) % SH, x = (((f[0] * SW + Math.sin(clock * .8 + f[3]) * 16 - dist * .2 * f[2]) % SW) + SW) % SW, z = 2 + f[2] * 2.4;
-        sk.globalAlpha = snow * (.28 + .72 * clear(x, y, 0));
-        sk.beginPath(); for (var n = 0; n < 3; n++) { var a = n * Math.PI / 3 + clock * .3 + f[3]; sk.moveTo(x - Math.cos(a) * z, y - Math.sin(a) * z); sk.lineTo(x + Math.cos(a) * z, y + Math.sin(a) * z); } sk.stroke();
-      });
-    }
-    sk.globalAlpha = 1;
-  }
-
   function frame(now) {
     raf = 0;
+    if (root.contains('load') && !root.contains('scene-in')) { last = now; go(); return; } // still hidden behind the load-in
     var dt = Math.min((now - last) / 1000, .05); last = now; clock += dt;
     var want = SPEED;
     if (goal !== null) {
@@ -363,9 +235,8 @@
     if (e.target.closest && e.target.closest('button, .tile, input, textarea')) return; // space still presses real buttons
     e.preventDefault(); press();
   });
-  if (document.fonts) document.fonts.ready.then(size); // the words move when the font lands, and the sky keeps clear of them
 
-  if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - W * scale) > .5 || Math.abs(sky.clientHeight - SH) > .5) size(); }).observe(canvas);
+  if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - W * scale) > .5) size(); }).observe(canvas);
   window.addEventListener('resize', size);
   document.addEventListener('visibilitychange', wake);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(canvas);

@@ -7,8 +7,8 @@ from `main` at https://michaeltarekegn.com.
 |---|---|
 | `film/` | Work-in-progress cinematic version at /film/: CRT boot terminal (`boot.js`), WebGL particle stage (`engine.js`), scroll chapters (`story.js`, `film.css`) |
 | `index.html`, `home.css`, `home.js` | Home: a one-screen intro that never scrolls (`fit()` shrinks the type in small windows). Clicking the name copies the email. Links with `data-card` show a preview card on hover, links with `data-tray` open a tile menu (the matching `#tray-*` block). `data-w` is the number under each link; keep them adding up to 1 |
-| `intro.js` | The load-in on the home page: rulers and guides measure the headline, colour sweeps it in, the copy comes into focus, a box is dragged over the name. `theme-init.js` hides the page first and shows it after 8 s if this never runs |
-| `scene.js` | The skating beaver along the bottom of the home page, and the doodle sky (`#sky`) behind the words. Space or a tap does a kickflip, cones can be cleared or hit |
+| `intro.js` | The load-in on the home page: rulers and guides measure the headline, colour sweeps it in, the copy comes into focus, a box is dragged over the name. `theme-init.js` hides the page first and shows it anyway if a script fails or hangs for 4 s |
+| `scene.js` | The skating beaver along the bottom of the home page: palm trees at the LA end, the dome at the MIT end. Space or a tap does a kickflip, cones can be cleared or hit |
 | `sketch.js` | Shared pen: every drawing in the scene and the preview cards |
 | `projects.html` | Full list of research, experience, projects and honors. Canonical copy of the shared head, header and footer |
 | `paper-*.html`, `project-*.html` | Detail pages |

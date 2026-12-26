@@ -8,7 +8,7 @@
       root.classList.remove('flat', 'scrolls');
       if (mode) root.classList.add(mode);
       var tall = intro.parentNode.clientHeight, scene = mode ? 0 : document.getElementById('scene').clientHeight;
-      for (var size = 16; size >= 11; size -= .5) {
+      for (var size = 16; size >= (mode || window.innerWidth <= 600 ? 11 : 12.5); size -= .5) {
         root.style.fontSize = size + 'px';
         var mine = intro.offsetHeight, top = Math.min((tall - mine) / 2, tall - scene - mine - 14);
         if (top >= (mode ? 24 : 34)) { intro.style.marginTop = Math.round(top) + 'px'; return true; }
@@ -25,6 +25,7 @@
     });
   })(intro);
   fit();
+  root.classList.add('placed');
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
@@ -204,7 +205,7 @@
   }
   function idle() { return !busy && !box.matches(':hover'); }
   write(sees[0]);
-  if (!reduce) setInterval(function () { if (idle() && !document.hidden && !active) write(sees[turn = (turn + 1) % sees.length]); }, 5000);
+  if (!reduce) setInterval(function () { if (idle() && !root.classList.contains('load') && !document.hidden && !active) write(sees[turn = (turn + 1) % sees.length]); }, 5000);
   box.addEventListener('pointerenter', function (e) { if (!busy && e.pointerType === 'mouse') write(box.getAttribute('data-email')); });
   box.addEventListener('pointerleave', function () { if (!busy) write(sees[turn = 0]); });
 
