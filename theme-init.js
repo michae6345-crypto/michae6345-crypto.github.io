@@ -7,7 +7,7 @@
   if (/^\/(index\.html)?$/.test(location.pathname)) {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('load');
-      setTimeout(function () { document.documentElement.classList.remove('load'); }, 6000);
+      setTimeout(function () { document.documentElement.classList.remove('load'); }, 8000);
     }
   }
 })();

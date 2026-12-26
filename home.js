@@ -1,20 +1,20 @@
 /* Home page: hover focus, preview cards, the tile menus and the detection box. */
 (function () {
-  /* ── one screen: shrink the type until everything fits ── */
+  /* ── one screen: the words sit in the middle of it, clear of the scene. The type shrinks if they can't ── */
   var root = document.documentElement, intro = document.querySelector('.intro');
   function fit() {
-    var stageEl = intro.parentNode;
     // first with the skater, then without (a phone on its side), then give up and scroll
     var ok = ['', 'flat'].some(function (mode) {
       root.classList.remove('flat', 'scrolls');
       if (mode) root.classList.add(mode);
-      for (var size = 16; size >= 11.5; size -= .5) {
+      var tall = intro.parentNode.clientHeight, scene = mode ? 0 : document.getElementById('scene').clientHeight;
+      for (var size = 16; size >= 11; size -= .5) {
         root.style.fontSize = size + 'px';
-        var css = getComputedStyle(stageEl);
-        if (intro.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) <= stageEl.clientHeight) return true;
+        var mine = intro.offsetHeight, top = Math.min((tall - mine) / 2, tall - scene - mine - 14);
+        if (top >= (mode ? 24 : 34)) { intro.style.marginTop = Math.round(top) + 'px'; return true; }
       }
     });
-    if (!ok) { root.style.fontSize = ''; root.classList.add('scrolls'); }
+    if (!ok) { root.style.fontSize = ''; intro.style.marginTop = '34px'; root.classList.add('scrolls'); }
   }
 
   /* ── inky lettering goes on the words only, so links can still rise above the blur ── */

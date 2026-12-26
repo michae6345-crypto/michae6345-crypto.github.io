@@ -1,133 +1,111 @@
-/* The load-in. A training run is plotted across the page: the axes go up, the loss falls, the words
-   sharpen as it does, and the curve flattens out into the road the beaver skates on.
-   Meanwhile a detector throws out guesses around the name until they agree on one box. */
+/* The load-in. Rulers and guides measure the headline, a band of colour sweeps the letters in, the rest
+   of the copy comes into focus as the guides leave, then a box is dragged over the name and the scene
+   wipes in. Everything is a Web Animation, so the timings below are the whole story (milliseconds). */
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('load')) return;
-  var h1 = document.querySelector('h1'), box = document.querySelector('.box'), intro = document.querySelector('.intro'), scene = document.getElementById('scene');
-  var rows = Array.prototype.slice.call(intro.querySelectorAll(':scope > p'));
-  var RED = '#a31f34', GREY = '#b9b9b9', MONO = '500 10px "JetBrains Mono", monospace';
-  var cv = document.createElement('canvas'), c = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.id = 'run'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  var T = { fade: 380, sweep: 680, leave: 1360, after: 2120, end: 5300 };
+  var SLIDE = 'cubic-bezier(.7, 0, .2, 1)', BAND = 150;
+  var h1 = document.querySelector('h1'), box = document.querySelector('.box'), scene = document.getElementById('scene'), sky = document.getElementById('sky');
+  var copy = Array.prototype.slice.call(document.querySelectorAll('.intro > p'));
+  var texts = Array.prototype.slice.call(h1.querySelectorAll('.tx'));
+  var layer = null, cover = null, timers = [], running = [], over = false, started = false;
 
-  intro.querySelectorAll('svg path').forEach(function (p) { p.setAttribute('pathLength', 1); });
+  function run(el, frames, o) { o.fill = o.fill || 'both'; var a = el.animate(frames, o); running.push(a); return a; }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function add(cls, css, text) {
+    var e = document.createElement('div'); e.className = cls;
+    for (var k in css) e.style[k] = typeof css[k] === 'number' ? css[k] + 'px' : css[k];
+    if (text !== undefined) { var b = document.createElement('b'); b.textContent = text; e.appendChild(b); }
+    layer.appendChild(e); return e;
+  }
 
-  // headline letters arrive one by one, then go back to being plain text
-  var count = 0, words = [];
-  h1.querySelectorAll('.tx').forEach(function (s) {
-    words.push([s, s.textContent]);
-    var all = s.textContent; s.textContent = '';
-    all.split(/(\s+)/).forEach(function (w) {
-      var hold = document.createElement('span'); hold.style.whiteSpace = 'nowrap';
-      w.split('').forEach(function (l) { var e = document.createElement('span'); e.className = 'ch'; e.textContent = l; e.style.setProperty('--c', count++); hold.appendChild(e); });
-      s.appendChild(hold);
+  var slides, fades;
+  function guides() {
+    var W = window.innerWidth, r = h1.getBoundingClientRect(), last = texts[texts.length - 1].getBoundingClientRect();
+    var l = Math.round(r.left), t = Math.round(r.top), b = Math.round(r.bottom), e = Math.round(last.right), n = Math.round;
+    layer = document.createElement('div'); layer.id = 'rl'; layer.setAttribute('aria-hidden', 'true');
+    // [element, hidden position, delay, ms]
+    slides = [
+      [add('top', {}), 'translateY(-100%)', 0, 520], [add('left', {}), 'translateX(-100%)', 0, 520],
+      [add('v', { left: l }), 'scaleY(0)', 0, 620], [add('v', { left: e }), 'scaleY(0)', 80, 620],
+      [add('h', { top: t }), 'scaleX(0)', 140, 620], [add('h', { top: b - 1 }), 'scaleX(0)', 220, 620]
+    ];
+    fades = [
+      add('hatch', { left: 0, top: t, width: l, height: b - t }), add('hatch', { left: e + 1, top: t, width: Math.max(0, W - e - 1), height: b - t }),
+      add('dim across', { left: l, top: t - 30, width: e - l + 1, height: 9 }, n(e - l)),
+      add('dim down', { left: l + 10, top: 0, width: 9, height: t }, t)
+    ];
+    [[l, t], [e, t], [l, b - 1], [e, b - 1]].forEach(function (p) { fades.push(add('cross', { left: p[0] - 6, top: p[1] - 6 })); });
+    // margins too thin to hold a number go without one
+    if (W - e > 48) fades.push(add('dim down', { left: e + 18, top: t, width: 9, height: b - t }, b - t));
+    if (l > 48) fades.push(add('note', { left: 0, top: b + 8, width: l }, l));
+    if (W - e > 48) fades.push(add('note', { left: e, top: b + 8, width: W - e }, n(W - e)));
+    document.body.appendChild(layer);
+  }
+  function enter() {
+    slides.forEach(function (s) { run(s[0], [{ transform: s[1] }, { transform: 'none' }], { duration: s[3], delay: s[2], easing: SLIDE }); });
+    fades.forEach(function (e) { run(e, [{ opacity: 0 }, { opacity: getComputedStyle(e).opacity }], { duration: 260, delay: T.fade, easing: 'ease' }); });
+  }
+
+  // one gradient as wide as the whole headline, shared by its words, slid from "nothing yet" to "all ink"
+  function sweep() {
+    var left = h1.getBoundingClientRect().left, wide = texts[texts.length - 1].getBoundingClientRect().right - left;
+    texts.forEach(function (tx) {
+      var s = document.createElement('span'), off = tx.getBoundingClientRect().left - left;
+      s.className = 'sw'; s.textContent = tx.textContent; tx.textContent = ''; tx.appendChild(s);
+      var stops = ['#1c1c1c 0', '#1c1c1c ' + wide + 'px'];
+      [['#d497c3', 27], ['#ee7657', 54], ['#efb84f', 78], ['#b4c8e8', 102], ['#4f8fe3', 126], ['transparent', BAND]].forEach(function (c) { stops.push(c[0] + ' ' + (wide + c[1]) + 'px'); });
+      s.style.backgroundImage = 'linear-gradient(90deg, ' + stops.join(', ') + ')';
+      s.style.backgroundSize = (wide * 2 + BAND) + 'px 100%';
+      run(s, [{ backgroundPosition: -(wide + BAND + off) + 'px 0' }, { backgroundPosition: -off + 'px 0' }], { duration: 560, easing: 'cubic-bezier(.45, 0, .55, 1)' });
     });
-  });
-
-  var W, H, x0, top, road, name;
-  function measure() {
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-    var a = intro.getBoundingClientRect(), r = scene.getBoundingClientRect(), n = box.getBoundingClientRect();
-    x0 = Math.max(12, a.left - Math.min(70, a.left * .55)); top = Math.max(16, H * .07);
-    road = r.height ? r.top + 206 * r.height / 250 : H - 14; name = n;
-  }
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  function ease(v) { v = clamp(v); return 1 - Math.pow(1 - v, 3); }
-  function glide(v) { v = clamp(v); return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
-
-  // one run = smooth decay plus noise that dies down with it
-  function Run(seed, rate, floor) {
-    var s = seed, k = [];
-    for (var i = 0; i < 260; i++) { s = (s * 16807) % 2147483647; k.push(s / 2147483647 - .5); }
-    return function (u) {
-      var i = Math.floor(u * 240), f = u * 240 - i, e = Math.exp(-rate * u);
-      var v = e + floor * (1 - e) + (k[i] * (1 - f) + k[i + 1] * f) * .2 * Math.exp(-3.2 * u) * Math.min(1, u * 30);
-      return Math.min(1, u > .8 ? v + (floor - v) * glide((u - .8) / .16) : v);
-    };
-  }
-  var main = Run(4241, 5.4, 0), others = [Run(91, 3.1, .13), Run(777, 4.2, .07), Run(1313, 2.3, .22)];
-
-  function trace(run, from, to) {
-    c.beginPath();
-    for (var x = x0 + (W - x0) * from, end = x0 + (W - x0) * to, first = true; x < end; x += 3) {
-      var y = road - (road - top) * run((x - x0) / (W - x0));
-      if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y);
-    }
-    c.stroke();
   }
 
-  // the detector's guesses: [dx, dy, dw, dh] in widths and heights of the real box
-  var guesses = [[-.62, -.5, .1, .9, 'person 0.31'], [.3, .42, .2, .5, 'text 0.44'], [-.2, .9, -.35, 1.1, 'dog 0.12'], [.52, -.75, -.3, .4, 'michael 0.58']];
-
-  var T = { draw: 1750, box: 950, snap: 1650, out: 1850, end: 2500 }, t0 = 0, done = false;
-  function frame(t) {
-    if (done) return;
-    t0 = t0 || t; t -= t0;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round';
-    var grow = ease(t / 520), out = glide((t - T.out) / 520), p = glide((t - 120) / T.draw);
-
-    // axes
-    var up = road - (road - top + 8) * grow * (1 - out), right = x0 + (W - x0) * grow;
-    c.strokeStyle = '#8d8d8d'; c.lineWidth = 1; c.fillStyle = '#8d8d8d'; c.font = MONO; c.textBaseline = 'middle';
-    c.beginPath(); c.moveTo(x0, road); c.lineTo(x0, up); c.stroke();
-    c.globalAlpha = 1 - out;
-    c.beginPath(); c.moveTo(x0, road); c.lineTo(right, road);
-    for (var i = 0; i <= 5; i++) { var y = road - (road - top) * i / 5; if (y >= up) { c.moveTo(x0 - 5, y); c.lineTo(x0, y); } }
-    for (var x = x0, n = 0; x < right; x += 48, n++) { c.moveTo(x, road); c.lineTo(x, road + (n % 5 ? 4 : 8)); }
-    c.stroke();
-    // dotted gridlines
-    c.save(); c.setLineDash([1, 7]); c.strokeStyle = '#cfcfcf'; c.beginPath();
-    for (i = 1; i <= 5; i++) { y = road - (road - top) * i / 5; if (y >= up) { c.moveTo(x0, y); c.lineTo(x0 + (W - x0) * ease((t - 120 - i * 50) / 700), y); } }
-    c.stroke(); c.restore();
-    if (grow > .9) { c.textAlign = 'left'; c.fillText('loss', x0 + 8, top - 4); }
-
-    // earlier runs, then the good one
-    c.strokeStyle = '#dedede'; c.lineWidth = 1.2;
-    others.forEach(function (r, i) { trace(r, 0, clamp(p * 1.12 - .05 * i)); });
-    c.globalAlpha = 1; c.strokeStyle = RED; c.lineWidth = 2.2;
-    trace(main, out, p);
-    var hx = x0 + (W - x0) * p, l = main(p), hy = road - (road - top) * l;
-    if (p > 0 && p < .995) {
-      c.fillStyle = RED; c.beginPath(); c.arc(hx, hy, 4.5, 0, 7); c.fill();
-      var txt = (l * 2.29 + .02).toFixed(2), left = hx > W - 60;
-      c.fillRect(left ? hx - 46 : hx + 10, hy - 22, 36, 16); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(txt, left ? hx - 28 : hx + 28, hy - 13.5);
-    }
-    scene.style.clipPath = 'inset(0 ' + Math.max(0, W - (p >= 1 ? W : hx)) + 'px 0 0)';
-
-    // boxes around the name
-    if (t > T.box && t < T.snap + 260) {
-      var q = glide((t - T.snap + 330) / 330), gone = t > T.snap;
-      c.font = MONO; c.textAlign = 'left';
-      guesses.forEach(function (g, i) {
-        if (t < T.box + i * 90 || gone) return;
-        var k = 1 - q, w = name.width * (1 + g[2] * k), h = name.height * (1 + g[3] * k), bx = name.left + name.width * g[0] * k * .6, by = name.top + name.height * g[1] * k;
-        c.globalAlpha = .75; c.strokeStyle = c.fillStyle = i === 3 ? RED : GREY; c.lineWidth = 1.2; c.strokeRect(bx, by, w, h);
-        if (k > .3) c.fillText(g[4], bx + 2, by - 7);
-      });
-      c.globalAlpha = 1;
-    }
-
-    if (t > 380) h1.classList.add('lit');
-    rows.forEach(function (r, i) { if (t > 780 + i * 130) r.classList.add('lit'); });
-    if (t > 900) root.classList.add('sky-on');
-    if (t > T.snap) box.classList.add('lit');
-    if (t > T.end) finish(); else requestAnimationFrame(frame);
+  function leave() {
+    slides.forEach(function (s) {
+      s[0].style.transformOrigin = '100% 100%'; // guides run off the far end
+      run(s[0], [{ transform: 'none' }, { transform: s[1] }], { duration: s[3], delay: s[2], easing: SLIDE });
+    });
+    fades.forEach(function (e) { run(e, [{ opacity: getComputedStyle(e).opacity }, { opacity: 0 }], { duration: 260, easing: 'ease' }); });
+    copy.forEach(function (p) { run(p, [{ filter: 'blur(8px)', opacity: .2 }, { filter: 'blur(0px)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2, .7, .2, 1)' }); });
   }
+
+  function after() {
+    layer.remove();
+    run(box, [{ clipPath: 'inset(-4px 100% 100% -4px)', opacity: 1 }, { clipPath: 'inset(-4px -4px -4px -4px)', opacity: 1 }], { duration: 420, delay: 180, easing: 'cubic-bezier(.3, 0, .2, 1)', pseudoElement: '::before' });
+    box.querySelectorAll('i').forEach(function (i) { run(i, [{ transform: 'scale(0)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: 560, easing: 'cubic-bezier(.3, 1.6, .5, 1)' }); });
+    run(box.querySelector('.box-tag'), [{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 760, easing: 'ease-out' });
+    cover = document.createElement('div'); cover.className = 'cover'; document.body.appendChild(cover);
+    run(scene, [{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
+    run(cover, [{ transform: 'none' }, { transform: 'translateX(100%)' }], { duration: 2800, delay: 300, easing: 'cubic-bezier(.45, .05, .25, 1)' });
+    run(sky, [{ opacity: 0 }, { opacity: 1 }], { duration: 1600, delay: 900, easing: 'ease' });
+  }
+
   function finish() {
-    if (done) return;
-    done = true;
-    words.forEach(function (w) { w[0].textContent = w[1]; });
-    root.classList.remove('load', 'sky-on'); scene.style.clipPath = '';
-    [h1, box].concat(rows).forEach(function (e) { e.classList.remove('lit'); });
-    cv.remove();
+    if (over) return;
+    over = true;
+    timers.forEach(clearTimeout);
+    texts.forEach(function (tx) { tx.textContent = tx.textContent; }); // drop the gradient spans
+    root.classList.remove('load');
+    running.forEach(function (a) { a.cancel(); });
+    if (layer) layer.remove();
+    if (cover) cover.remove();
   }
-  // anyone in a hurry can skip it
+  // anyone in a hurry can skip it, and a resize would leave the guides in the wrong place
   ['pointerdown', 'keydown'].forEach(function (e) { document.addEventListener(e, finish, { once: true, capture: true }); });
-  window.addEventListener('resize', function () { if (go && !done) measure(); }); // phones fire this as the address bar settles
+  var width = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== width) finish(); });
 
-  // wait for the real font (briefly) so nothing is measured against a fallback
-  var go = false;
-  function start() { if (go || done) return; go = true; measure(); requestAnimationFrame(frame); }
-  if (document.fonts && document.fonts.load) document.fonts.load('17px Trocchi').then(start, start);
-  setTimeout(start, 700);
+  function start() {
+    if (started || over) return;
+    started = true;
+    requestAnimationFrame(function () {
+      guides(); enter();
+      at(T.sweep, sweep); at(T.leave, leave); at(T.after, after); at(T.end, finish);
+    });
+  }
+  // the guides measure the letters, so wait (briefly) for the real fonts
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('44px Trocchi'), document.fonts.load('11px "JetBrains Mono"')]).then(start, start);
+  setTimeout(start, 1200);
 })();
