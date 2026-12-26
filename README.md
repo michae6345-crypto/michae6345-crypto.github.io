@@ -8,7 +8,7 @@ from `main` at https://michaeltarekegn.com.
 | `film/` | Work-in-progress cinematic version at /film/: CRT boot terminal (`boot.js`), WebGL particle stage (`engine.js`), scroll chapters (`story.js`, `film.css`) |
 | `index.html`, `home.css`, `home.js` | Home: a one-screen intro that never scrolls (`fit()` shrinks the type in small windows). Clicking the name copies the email. Links with `data-card` show a preview card on hover, links with `data-tray` open a tile menu (the matching `#tray-*` block). |
 | `intro.js` | The load-in on the home page: rulers and guides measure the headline, colour sweeps it in, the copy comes into focus, a box is dragged over the name. `theme-init.js` hides the page first and shows it anyway if a script fails or hangs for 4 s |
-| `scene.js` | The lion along the bottom of the page: a solid black silhouette running a pier over waves. Space or a tap makes it leap |
+| `scene.js` | The beaver skating a pier along the bottom of every page. Space or a tap does a trick: an ollie, then a kickflip |
 | `sketch.js` | Shared pen: every drawing in the scene and the preview cards |
 | `projects.html` | Everything: papers, work, projects, awards. Canonical copy of the shared head and header |
 | `paper-*.html`, `project-*.html` | Detail pages. `data-art` names the drawing in `sketch.js` that draws itself under the title |

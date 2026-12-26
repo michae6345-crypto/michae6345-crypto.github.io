@@ -1,4 +1,4 @@
-/* A tiny pen. Every drawing on the site (the lion scene, the preview cards) is made of
+/* A tiny pen. Every drawing on the site (the pier scene, the preview cards) is made of
    wobbly strokes from here, so they all look like they came from the same hand.
    A drawing is a list of ops: { d: svg path, s: stroke, f: fill, w: line width }. */
 (function () {
@@ -61,6 +61,36 @@
 
   /* ── things to draw. x is the left or centre, g is the ground ── */
   var D = {};
+
+  D.palm = function (p, x, g, h, lean) {
+    var tx = x + lean, ty = g - h;
+    p.curve([[x - 3, g], [x - 2 + lean * .25, g - h * .5], [tx - 1.6, ty]], { w: 1.4 });
+    p.curve([[x + 3, g], [x + 2 + lean * .25, g - h * .5], [tx + 1.6, ty]], { w: 1.4 });
+    var ring = '';
+    for (var t = .1; t < .95; t += 7 / h) {
+      var cx = x + lean * t * t, cy = g - h * t;
+      ring += 'M' + (cx - 2.4) + ' ' + cy + 'l4.8 ' + (p.rnd() * 2 - 1.6);
+    }
+    p.add(ring, { w: .9 });
+    [-172, -142, -112, -72, -42, -12, 14, 166].forEach(function (a) {
+      var r = a * Math.PI / 180, L = 23 + p.rnd() * 7, droop = 12 + p.rnd() * 6;
+      var ex = tx + Math.cos(r) * L, ey = ty + Math.sin(r) * L * .72 + droop * .7;
+      var mx = tx + Math.cos(r) * L * .55, my = ty + Math.sin(r) * L * .72 - 1;
+      p.curve([[tx, ty], [mx, my], [ex, ey]], { s: GREEN, w: 1.6 });
+      var d = '';
+      for (var k = .25; k <= 1; k += .13) {
+        var qx = (1 - k) * (1 - k) * tx + 2 * (1 - k) * k * mx + k * k * ex, qy = (1 - k) * (1 - k) * ty + 2 * (1 - k) * k * my + k * k * ey;
+        d += 'M' + qx.toFixed(1) + ' ' + qy.toFixed(1) + 'l' + (p.rnd() * 2 - 1).toFixed(1) + ' ' + (5 + p.rnd() * 4).toFixed(1);
+      }
+      p.add(d, { s: GREEN, w: 1.1 });
+    });
+  };
+
+  D.cone = function (p) { // drawn around 0,0 so it can be knocked over
+    p.poly([[-6, -3], [-2, -20], [2, -20], [6, -3]], { f: '#f58b54', w: 1.3 });
+    p.poly([[-4.600, -9], [-3.400, -14], [3.400, -14], [4.600, -9]], { w: 1 });
+    p.poly([[-10, 0], [-9, -3], [9, -3], [10, 0]], { f: '#f58b54', w: 1.3 });
+  };
 
   // the Great Dome at MIT
   D.dome = function (p, cx, g, k) {

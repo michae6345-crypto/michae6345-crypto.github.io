@@ -185,7 +185,7 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 /* white sheet over the scene with a soft left edge, slid off to the right */
 .cover { position: absolute; left: -14%; bottom: 0; z-index: 1; width: 114%; height: var(--scene); pointer-events: none; background: linear-gradient(90deg, transparent, #fff 12%); }
 
-/* phones: the whole page, lion included, fits one screen */
+/* phones: the whole page, beaver included, fits one screen */
 @media (max-width: 600px), (max-height: 480px) {
   :root { --scene: 200px; }
   body { font-size: 1.0625rem; line-height: 1.53; }
