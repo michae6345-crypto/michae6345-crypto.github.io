@@ -16,7 +16,7 @@ from `main` at https://michaeltarekegn.com.
 | `fonts/` | Self-hosted woff2 (latin subset): Google Sans Flex at 400/500/600 (the one sans, used everywhere) and JetBrains Mono (variable; only link chips and code) |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |
 | `robots.txt`, `sitemap.xml` | Crawler hints. **Update `sitemap.xml` by hand** when you add or remove a top-level page |
-| `home.html`, `awards.html`, `connect.html` | Redirect stubs so old shared links still resolve |
+| `home.html`, `awards.html`, `connect.html`, `essays/` (to Substack) | Redirect stubs so old shared links still resolve |
 
 After editing CSS or JS, bump the `?v=` query on the `style.css`, `site.js` and
 `theme-init.js` references (and `<meta name="build">`) so browsers fetch the new copy.
