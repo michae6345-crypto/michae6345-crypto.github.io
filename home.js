@@ -3,7 +3,7 @@
   /* ── one screen: the words sit in the middle of it, clear of the scene. The type shrinks if they can't ── */
   var root = document.documentElement, intro = document.querySelector('.intro');
   function fit() {
-    // first with the skater, then without (a phone on its side), then give up and scroll
+    // first with the sea, then without (a phone on its side), then give up and scroll
     var ok = ['', 'flat'].some(function (mode) {
       root.classList.remove('flat', 'scrolls');
       if (mode) root.classList.add(mode);
@@ -32,32 +32,7 @@
   var stage = document.querySelector('.stage'), card = document.querySelector('.card');
   var links = Array.prototype.slice.call(document.querySelectorAll('.lk'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var active = null, tray = null, closing = 0, raf = 0, touch = false;
-
-  /* ── attention weights ── */
-  var rest = links.map(function (a) { return parseFloat(a.getAttribute('data-w')); });
-  var now = rest.slice();
-  var labels = links.map(function (a) {
-    var s = document.createElement('span');
-    s.className = 'lk-w'; s.setAttribute('aria-hidden', 'true');
-    a.querySelector('.lk-t').appendChild(s);
-    return s;
-  });
-  function show() { labels.forEach(function (s, i) { s.textContent = now[i].toFixed(2).replace(/^0/, ''); }); }
-  function attend(link) {
-    var k = links.indexOf(link);
-    var goal = rest.map(function (w, i) { return k < 0 ? w : i === k ? .92 : .08 * w / (1 - rest[k]); });
-    cancelAnimationFrame(raf);
-    if (reduce) { now = goal; show(); return; }
-    var from = now.slice(), t0 = performance.now();
-    (function step(t) {
-      var p = Math.max(0, Math.min(1, (t - t0) / 320)), e = 1 - Math.pow(1 - p, 3);
-      now = from.map(function (v, i) { return v + (goal[i] - v) * e; });
-      show();
-      if (p < 1) raf = requestAnimationFrame(step);
-    })(t0);
-  }
-  show();
+  var active = null, tray = null, closing = 0, touch = false;
 
   /* ── preview cards ── */
   var drawn = {};
@@ -106,7 +81,6 @@
     shut(true);
     active = link;
     link.classList.add('on'); stage.classList.add('busy');
-    attend(link);
     var id = link.getAttribute('data-tray'), key = link.getAttribute('data-card');
     if (id) {
       tray = document.getElementById('tray-' + id);
@@ -137,7 +111,7 @@
     if (tray) { tray.hidden = true; active.setAttribute('aria-expanded', 'false'); tray = null; }
     card.classList.remove('on');
     active = null;
-    if (!swap) { stage.classList.remove('busy'); attend(null); }
+    if (!swap) { stage.classList.remove('busy'); }
   }
   function later() { clearTimeout(closing); closing = setTimeout(shut, 160); }
 
@@ -186,9 +160,10 @@
   var width = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; shut(); } });
 
-  /* ── the box around the name: click to copy the email. At rest it keeps re-detecting what it sees ── */
+  /* ── the box around the name: click to copy the email. At rest the tag keeps retelling the name ── */
   var box = document.querySelector('.box'), tag = box.querySelector('.box-tag'), said = document.getElementById('copied');
-  var sees = ['michael 0.99', 'researcher 0.97', 'founder 0.96', 'freshman 0.98'], turn = 0, timer = 0, busy = 0;
+  // his name, as a person, a computer and a telegraph would put it
+  var sees = ['michael', '4d 69 63 68 61 65 6c', '-- .. -.-. .... .- . .-..'], turn = 0, timer = 0, busy = 0;
   var NOISE = 'abcdefghijkmnopqrstuvwxyz0123456789';
   // letters settle left to right out of noise
   function write(text) {
