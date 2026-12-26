@@ -1,4 +1,4 @@
-/* A tiny pen. Every drawing on the site (the pelican scene, the preview cards) is made of
+/* A tiny pen. Every drawing on the site (the lion scene, the preview cards) is made of
    wobbly strokes from here, so they all look like they came from the same hand.
    A drawing is a list of ops: { d: svg path, s: stroke, f: fill, w: line width }. */
 (function () {
