@@ -127,12 +127,6 @@
     p.curve([[32, 20], [52, 44], [84, 55], [130, 59], [214, 62]], { w: 1.6 });
     p.curve([[32, 20], [50, 50], [82, 74], [130, 90], [214, 99]], { s: ACCENT, w: 2.6 });
   };
-  C.aiml = function (p) { // whiteboard with a small network on it
-    p.rect(42, 14, 156, 82); p.line(66, 96, 56, 118); p.line(174, 96, 184, 118);
-    var L = [[74, [34, 55, 76]], [120, [26, 45, 65, 84]], [166, [42, 68]]];
-    for (var i = 0; i < 2; i++) L[i][1].forEach(function (y) { L[i + 1][1].forEach(function (z) { p.line(L[i][0], y, L[i + 1][0], z, { s: '#b9b9b9', w: .9 }); }); });
-    L.forEach(function (c, i) { c[1].forEach(function (y) { p.oval(c[0], y, 5, 5, { f: i === 1 ? '#f3d7dc' : '#fff', s: i === 1 ? ACCENT : INK, w: 1.5 }); }); });
-  };
   C.work = function (p) { // a stack of pages
     [[92, 22, -1], [104, 17, 0], [116, 12, 1]].forEach(function (c) { p.rect(c[0], c[1], 66, 88); });
     p.line(126, 28, 162, 28, { w: 2.4 });
@@ -147,26 +141,6 @@
       p.curve(pts, { j: .4, w: r[1] === 2 ? 2.4 : 1.4, s: r[1] === 2 ? ACCENT : INK });
     });
     p.curve([[18, 50], [120, 44], [222, 51], [226, 63], [219, 75], [118, 80], [20, 74], [14, 62], [22, 49]], { w: 1.4 });
-  };
-  C.print = function (p) { // a fingerprint
-    [10, 19, 28, 37, 46].forEach(function (r, i) {
-      var pts = []; for (var a = -Math.PI - .5 + i * .12; a <= .55 - i * .1; a += .3) pts.push([120 + Math.cos(a) * r, 62 + Math.sin(a) * r * 1.12]);
-      pts.push([120 + r * .95, 80 + i * 3], [120 + r * .8, 96 + i * 3 - i * i]);
-      p.curve(pts, { j: .6, w: 1.8, s: i === 2 ? ACCENT : INK });
-    });
-    p.curve([[120, 62], [121, 80], [117, 104]], { w: 1.8 }); p.curve([[110, 70], [111, 88], [106, 106]], { w: 1.8 });
-  };
-  C.option = function (p) { // payoff at expiry, and the price before it
-    p.line(26, 12, 26, 106); p.line(26, 106, 220, 106);
-    p.add('M32 98L118 98L204 22', { w: 1.6 });
-    p.curve([[32, 96], [70, 93], [98, 84], [124, 69], [156, 46], [200, 13]], { s: ACCENT, w: 2.6 });
-    var d = ''; for (var k = 70; k < 104; k += 8) d += 'M118 ' + k + 'v4'; p.add(d, { s: GREY, w: 1.2 });
-  };
-  C.receipt = function (p) { // a permit, stamped
-    p.poly([[72, 8], [150, 8], [150, 112], [140, 106], [130, 112], [120, 106], [111, 112], [101, 106], [91, 112], [82, 106], [72, 112]]);
-    p.line(84, 24, 126, 24, { w: 2.6 });
-    [40, 53, 66, 79].forEach(function (y) { p.line(84, y, 84 + 22 + p.rnd() * 14, y, { s: '#777', w: 1.3 }); p.line(128, y, 140, y, { s: '#777', w: 1.3 }); });
-    p.oval(162, 78, 22, 22, { s: ACCENT, w: 2.4 }); p.curve([[151, 79], [159, 88], [175, 67]], { s: ACCENT, w: 3 });
   };
   C.hive = function (p) { // cells, one lesson spreading out of the middle
     function hex(x, y, o) { var q = []; for (var i = 0; i < 6; i++) q.push([x + Math.cos(i * Math.PI / 3 + Math.PI / 6) * 21, y + Math.sin(i * Math.PI / 3 + Math.PI / 6) * 21]); p.poly(q, o); }
