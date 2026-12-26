@@ -1,7 +1,8 @@
 /* michael tarekegn · inner pages (projects, papers). The home page has its own home.css.
-   Averia Serif Libre for everything, JetBrains Mono for small labels. White, ink and one red (--accent). */
+   Trocchi for everything, JetBrains Mono for small labels. White, ink and one red (--accent). */
 
 /* fonts: self-hosted latin subsets, no third-party requests */
+@font-face { font-family: "Trocchi"; font-weight: 400; font-display: swap; src: url("fonts/trocchi-400-latin.woff2") format("woff2"); }
 @font-face {
   font-family: "Averia Serif Libre";
   font-style: normal;
@@ -46,7 +47,7 @@
   --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
   color-scheme: light;
 
-  --sans: "Averia Serif Libre", Georgia, serif; /* the one text face; the name is from before the Dec 2026 redesign */
+  --sans: "Trocchi", "Averia Serif Libre", Georgia, serif; /* the one text face; the name is from before the Dec 2026 redesign */
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --small-mono: var(--sans); /* legacy name: small labels are sans now */
   --ease: cubic-bezier(.22, 1, .36, 1);

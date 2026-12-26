@@ -6,8 +6,9 @@ from `main` at https://michaeltarekegn.com.
 | File | Purpose |
 |---|---|
 | `film/` | Work-in-progress cinematic version at /film/: CRT boot terminal (`boot.js`), WebGL particle stage (`engine.js`), scroll chapters (`story.js`, `film.css`) |
-| `index.html`, `home.css`, `home.js` | Home: a one-screen intro. Links with `data-card` show a preview card on hover, links with `data-tray` open a tile menu (the matching `#tray-*` block). `data-w` is the number under each link; keep them adding up to 1 |
-| `scene.js` | The skating beaver along the bottom of the home page (canvas) |
+| `index.html`, `home.css`, `home.js` | Home: a one-screen intro that never scrolls (`fit()` shrinks the type in small windows). Clicking the name copies the email. Links with `data-card` show a preview card on hover, links with `data-tray` open a tile menu (the matching `#tray-*` block). `data-w` is the number under each link; keep them adding up to 1 |
+| `intro.js` | The load-in on the home page: a training curve falls across the page, the words sharpen, boxes settle on the name. `theme-init.js` hides the page first and shows it after 6 s if this never runs |
+| `scene.js` | The skating beaver along the bottom of the home page, and the doodle sky (`#sky`) behind the words. Space or a tap does a kickflip, cones can be cleared or hit |
 | `sketch.js` | Shared pen: every drawing in the scene and the preview cards |
 | `projects.html` | Full list of research, experience, projects and honors. Canonical copy of the shared head, header and footer |
 | `paper-*.html`, `project-*.html` | Detail pages |
@@ -15,7 +16,7 @@ from `main` at https://michaeltarekegn.com.
 | `style.css` | Styles for the inner pages (light only) |
 | `site.js` | Inner pages: header hairline on scroll, resume picker |
 | `theme-init.js` | Tiny synchronous script in `<head>` that applies the saved/preferred theme before first paint |
-| `fonts/` | Self-hosted woff2: Averia Serif Libre (text) and JetBrains Mono (small labels). Google Sans Flex is only used by `film/` |
+| `fonts/` | Self-hosted woff2: Trocchi (text) and JetBrains Mono (small labels). Google Sans Flex is only used by `film/` |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |
 | `robots.txt`, `sitemap.xml` | Crawler hints. **Update `sitemap.xml` by hand** when you add or remove a top-level page |
 | `home.html`, `awards.html`, `connect.html`, `essays/` (to Substack) | Redirect stubs so old shared links still resolve |
