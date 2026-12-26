@@ -85,9 +85,11 @@
       link.setAttribute('aria-expanded', 'true');
       var tiles = tilesOf(tray);
       tiles.forEach(function (t, i) { t.classList.remove('pick'); t.style.setProperty('--i', i); });
-      // the row is one big tile wide plus the rest small, so measure it with one picked
+      tray.style.setProperty('--n', tiles.length);
       tiles[0].classList.add('pick');
-      tray.style.minWidth = (tiles.length * (tiles[tiles.length - 1].offsetWidth + 8) - 8 + 20 + 28) + 'px';
+      // hold the full row width (one big tile, the rest small) so it never shrinks mid-animation
+      var css = getComputedStyle(tray), size = tiles[tiles.length - 1].offsetWidth, gap = parseFloat(css.columnGap) || 0;
+      tray.style.minWidth = Math.ceil(size * (tiles.length + .36) + gap * (tiles.length - 1) + parseFloat(css.paddingLeft) * 2) + 'px';
       place(tray, link, -8);
       pick(tiles[0]);
     } else if (key) {
@@ -155,22 +157,44 @@
   var width = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; shut(); } });
 
-  /* ── the box around the name: the score settles on load, and hovering makes it guess again ── */
-  var box = document.querySelector('.box'), label = document.getElementById('box-label'), score = document.getElementById('box-score');
-  var guesses = [['researcher', .97], ['founder', .96], ['student', .98], ['michael', .99]], g = guesses.length - 1, timer = 0;
-  function settle(to) {
-    if (reduce) { score.textContent = to.toFixed(2); return; }
+  /* ── the box around the name: click to copy the email. At rest it keeps re-detecting what it sees ── */
+  var box = document.querySelector('.box'), tag = box.querySelector('.box-tag'), said = document.getElementById('copied');
+  var sees = ['michael 0.99', 'researcher 0.97', 'founder 0.96', 'student 0.98'], turn = 0, timer = 0, busy = 0;
+  var NOISE = 'abcdefghijkmnopqrstuvwxyz0123456789';
+  // letters settle left to right out of noise
+  function write(text) {
     clearInterval(timer);
-    var n = 0;
+    if (reduce) { tag.textContent = text; return; }
+    var n = 0, steps = Math.max(10, Math.round(text.length * .8));
     timer = setInterval(function () {
       n++;
-      var v = n >= 14 ? to : to - (1 - n / 14) * .5 * Math.random();
-      score.textContent = v.toFixed(2);
-      if (n >= 14) clearInterval(timer);
-    }, 45);
+      var fixed = Math.floor(n / steps * text.length), out = text.slice(0, fixed);
+      for (var i = fixed; i < text.length; i++) out += text[i] === ' ' ? ' ' : NOISE[Math.floor(Math.random() * NOISE.length)];
+      tag.textContent = out;
+      if (n >= steps) { tag.textContent = text; clearInterval(timer); }
+    }, 32);
   }
-  function guess(i) { g = i; label.textContent = guesses[i][0]; settle(guesses[i][1]); }
-  settle(.99);
-  box.addEventListener('pointerenter', function () { guess((g + 1) % guesses.length); });
-  box.addEventListener('pointerleave', function () { setTimeout(function () { if (!box.matches(':hover')) guess(guesses.length - 1); }, 900); });
+  function idle() { return !busy && !box.matches(':hover'); }
+  write(sees[0]);
+  if (!reduce) setInterval(function () { if (idle() && !document.hidden && !active) write(sees[turn = (turn + 1) % sees.length]); }, 5000);
+  box.addEventListener('pointerenter', function (e) { if (!busy && e.pointerType === 'mouse') write('click to copy email'); });
+  box.addEventListener('pointerleave', function () { if (!busy) write(sees[turn = 0]); });
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return old(text); });
+    return old(text);
+  }
+  function old(text) {
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.className = 'sr';
+    document.body.appendChild(t); t.select();
+    var ok = document.execCommand('copy'); t.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  box.addEventListener('click', function () {
+    var mail = box.getAttribute('data-email');
+    clearTimeout(busy);
+    copy(mail).then(function () { write('email copied'); said.textContent = 'Email copied'; }, function () { write(mail); });
+    busy = setTimeout(function () { busy = 0; said.textContent = ''; write(box.matches(':hover') ? 'click to copy email' : sees[turn = 0]); }, 2600);
+  });
 })();

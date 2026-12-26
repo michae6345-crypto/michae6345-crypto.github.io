@@ -2,7 +2,7 @@
    wobbly strokes from here, so they all look like they came from the same hand.
    A drawing is a list of ops: { d: svg path, s: stroke, f: fill, w: line width }. */
 (function () {
-  var INK = '#1c1c1c', GREEN = '#0b8a4b', BRICK = '#a31f34', BLUE = '#3f74b5', GREY = '#a9a9a9', SAND = '#b98a4e';
+  var INK = '#1c1c1c', GREEN = '#5d7f66', BRICK = '#a31f34', ACCENT = '#a31f34', BLUE = '#3f74b5', GREY = '#a9a9a9', SAND = '#b98a4e';
 
   function Pen(seed) {
     var s = seed || 7, ops = [];
@@ -109,7 +109,7 @@
     var y = g - 45;
     p.rect(x - 38, y - 13, 86, 14); p.rect(x - 11, y - 24, 32, 25);
     [[x + 5, y - 24, 15], [x - 31, y - 13, 7.5], [x + 41, y - 13, 7.5]].forEach(function (c) {
-      p.curve([[c[0] - c[2], c[1]], [c[0] - c[2] * .75, c[1] - c[2] * .7], [c[0], c[1] - c[2]], [c[0] + c[2] * .75, c[1] - c[2] * .7], [c[0] + c[2], c[1]]], { f: '#dfeee6', s: INK, j: .3 });
+      p.curve([[c[0] - c[2], c[1]], [c[0] - c[2] * .75, c[1] - c[2] * .7], [c[0], c[1] - c[2]], [c[0] + c[2] * .75, c[1] - c[2] * .7], [c[0] + c[2], c[1]]], { f: '#e9efea', s: INK, j: .3 });
     });
     p.hatch(x - 8, y - 18, 26, 15, 5);
   };
@@ -200,7 +200,7 @@
     p.add('M66 30l-10 -6m8 24l-12 0m14 18l-9 7M174 30l10 -6m-8 24l12 0m-14 18l9 7', { s: GREY, w: 1.6 });
   };
   C.ucla = function (p) { // a saddle, seen as contour lines
-    // x²/a² − y²/b² = ±c², so black and green share asymptotes and never cross
+    // x²/a² − y²/b² = ±c², so black and red share asymptotes and never cross
     [12, 28, 45].forEach(function (c) {
       [-1, 1].forEach(function (m) {
         var side = [], up = [];
@@ -209,10 +209,10 @@
           if (Math.abs(sh) < 57 && ch < 68) side.push([120 + m * ch * 1.5, 63 + sh * .92]);
           if (Math.abs(sh) < 64 && ch < 60) up.push([120 + sh * 1.5, 63 + m * ch * .92]);
         }
-        p.curve(side, { j: .4, w: 1.4 }); p.curve(up, { j: .4, w: 1.4, s: GREEN });
+        p.curve(side, { j: .4, w: 1.4 }); p.curve(up, { j: .4, w: 1.4, s: ACCENT });
       });
     });
-    p.oval(120, 63, 4.5, 4.5, { f: BRICK, s: BRICK });
+    p.oval(120, 63, 4.5, 4.5, { f: INK, s: INK });
   };
   C.calstatela = function (p) { // daily visits and a forecast
     p.line(26, 12, 26, 106); p.line(26, 106, 220, 106);
@@ -221,26 +221,26 @@
       var y = 66 - Math.sin(i / 3.1) * 17 - Math.sin(i / 1.3) * 8;
       a.push([32 + i * 7, y + (p.rnd() - .5) * 11]); if (i > 10) b.push([32 + i * 7, y]);
     }
-    p.curve(a, { w: 1.4, j: .2 }); p.curve(b, { s: GREEN, w: 3, j: .2 });
+    p.curve(a, { w: 1.4, j: .2 }); p.curve(b, { s: ACCENT, w: 3, j: .2 });
     var d = ''; for (var k = 14; k < 104; k += 9) d += 'M102 ' + k + 'v4'; p.add(d, { s: GREY, w: 1.2 });
   };
   C.algoverse = function (p) { // two loss curves, one plateaus and one keeps going
     p.line(26, 12, 26, 106); p.line(26, 106, 220, 106);
     p.curve([[32, 20], [52, 44], [84, 55], [130, 59], [214, 62]], { w: 1.6 });
-    p.curve([[32, 20], [50, 50], [82, 74], [130, 90], [214, 99]], { s: GREEN, w: 2.6 });
+    p.curve([[32, 20], [50, 50], [82, 74], [130, 90], [214, 99]], { s: ACCENT, w: 2.6 });
   };
   C.aiml = function (p) { // whiteboard with a small network on it
     p.rect(42, 14, 156, 82); p.line(66, 96, 56, 118); p.line(174, 96, 184, 118);
     var L = [[74, [34, 55, 76]], [120, [26, 45, 65, 84]], [166, [42, 68]]];
     for (var i = 0; i < 2; i++) L[i][1].forEach(function (y) { L[i + 1][1].forEach(function (z) { p.line(L[i][0], y, L[i + 1][0], z, { s: '#b9b9b9', w: .9 }); }); });
-    L.forEach(function (c, i) { c[1].forEach(function (y) { p.oval(c[0], y, 5, 5, { f: i === 1 ? '#cfe9da' : '#fff', s: i === 1 ? GREEN : INK, w: 1.5 }); }); });
+    L.forEach(function (c, i) { c[1].forEach(function (y) { p.oval(c[0], y, 5, 5, { f: i === 1 ? '#f3d7dc' : '#fff', s: i === 1 ? ACCENT : INK, w: 1.5 }); }); });
   };
   C.work = function (p) { // a stack of pages
     [[92, 22, -1], [104, 17, 0], [116, 12, 1]].forEach(function (c) { p.rect(c[0], c[1], 66, 88); });
     p.line(126, 28, 162, 28, { w: 2.4 });
     var d = ''; for (var y = 40; y < 62; y += 7) d += 'M126 ' + y + 'h' + (36 + p.rnd() * 10); p.add(d, { s: GREY, w: 1.3 });
-    p.curve([[126, 90], [138, 82], [148, 84], [158, 70], [172, 67]], { s: GREEN, w: 2.2 });
+    p.curve([[126, 90], [138, 82], [148, 84], [158, 70], [172, 67]], { s: ACCENT, w: 2.2 });
   };
 
-  window.Sketch = { Pen: Pen, draw: D, cards: C, colors: { INK: INK, GREEN: GREEN, BRICK: BRICK, BLUE: BLUE, GREY: GREY, SAND: SAND } };
+  window.Sketch = { Pen: Pen, draw: D, cards: C, colors: { INK: INK, GREEN: GREEN, BRICK: BRICK, ACCENT: ACCENT, BLUE: BLUE, GREY: GREY, SAND: SAND } };
 })();

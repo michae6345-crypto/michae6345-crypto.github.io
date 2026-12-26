@@ -1,5 +1,5 @@
 /* michael tarekegn · inner pages (projects, papers). The home page has its own home.css.
-   Averia Serif Libre for everything, JetBrains Mono for small labels. White, ink and one green. */
+   Averia Serif Libre for everything, JetBrains Mono for small labels. White, ink and one red (--accent). */
 
 /* fonts: self-hosted latin subsets, no third-party requests */
 @font-face {
@@ -37,7 +37,7 @@
   --surface-2: #ededed;
   --hover: rgba(0, 0, 0, .04);
   --button: var(--surface);
-  --accent: #0b8a4b;
+  --accent: #a31f34;
   --cta-bg: #1c1c1c;
   --cta-fg: #ffffff;
   --chip-bg: #f2f2f2;
