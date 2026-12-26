@@ -218,7 +218,7 @@
     ctx.save();
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     for (i = 0, n = plants.length; i < n; i++) {
-      p = plants[i];
+      p = plants[i]; if (Crew.lite && i % 2 && p.a < .12 === false) continue; // half the blades on a slow machine
       x = p.x - d; if (x < -20) x += LAP;
       for (; x < W + 20; x += LAP) {
         // a slow breeze crossing the hill, with a little flutter; the foot stays put, the tip leans

@@ -32,9 +32,11 @@
     if (n === 'ground') s.onerror = function () { Crew.ground = { ready: true, y: function () { return 200; }, draw: up, front: up }; }; // no hill: ride on the flat
     document.head.appendChild(s);
   });
+  // Safari's best smoothing is slow, and on a phone's small, dense screen nobody can see it
+  if (coarse) { Crew.lite = true; try { Object.defineProperty(ctx, 'imageSmoothingQuality', { get: function () { return 'low'; }, set: function () {} }); } catch (e) {} }
   function up(n) { return Crew[n] && Crew[n].ready ? Crew[n] : null; }
 
-  var W = 0, scale = 1, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true, shown = -1;
+  var W = 0, scale = 1, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true, shown = -1, told = 0;
   var played = false, nextShow = 4, turn = 0;
   // off: how far behind the beaver. T, h: how long and how high it jumps. hold: how long a trick on the ground lasts
   function member(o) { o.air = o.vy = o.g = o.k = o.land = o.p = 0; o.trick = o.name = ''; o.act = o.wait = -1; o.count = o.until = 0; o.s = {}; return o; }
@@ -123,7 +125,7 @@
     }
     if (milesEl) {
       var n = Math.round(Math.max(0, Math.min(1, (place() - LA) / (MIT - LA))) * MILES);
-      if (n !== shown) { shown = n; milesEl.textContent = n.toLocaleString('en-US'); }
+      if (n !== shown && (reduce || performance.now() - told > 200 || n === MILES || !n)) { shown = n; told = performance.now(); milesEl.textContent = n.toLocaleString('en-US'); }
     }
   }
   function label(x, y, text) {

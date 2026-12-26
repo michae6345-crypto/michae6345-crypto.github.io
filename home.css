@@ -208,3 +208,6 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 
 /* everything on the site reads in lowercase. The copy in the HTML keeps its capitals for search and screen readers */
 *, *::before, *::after { text-transform: lowercase; }
+
+/* the inky edges are drawn by the processor, which stalls Safari on phones */
+@media (pointer: coarse) { .tx, .lk svg, .trip svg { filter: none; } }
