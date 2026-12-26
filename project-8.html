@@ -6,12 +6,15 @@
   <!-- shared-head:start -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="build" content="20261226-12">
+  <meta name="build" content="20261226-14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5f5f5'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/averia-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261226-12">
-  <script src="theme-init.js?v=20261226-12"></script>
-  <script src="site.js?v=20261226-12" defer></script>
+  <link rel="preload" href="fonts/trocchi-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261226-14">
+  <script src="theme-init.js?v=20261226-14"></script>
+  <script src="sketch.js?v=20261226-14" defer></script>
+  <script src="scene.js?v=20261226-14" defer></script>
+  <script src="page.js?v=20261226-14" defer></script>
+  <script src="site.js?v=20261226-14" defer></script>
   <!-- shared-head:end -->
   <meta name="description" content="Shared memory for AI coding agents. One fix, every agent learns.">
   <meta name="author" content="Michael Tarekegn">
@@ -23,41 +26,34 @@
   <title>Hivemind &middot; Michael Tarekegn</title>
 </head>
 <body>
-  <header class="site-header wrap">
-    <a class="site-wordmark" href="index.html">Michael Tarekegn</a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="projects.html" aria-current="true">Projects</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+  <svg class="sr" width="0" height="0" aria-hidden="true">
+    <filter id="ink" x="-3%" y="-12%" width="106%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.35" xChannelSelector="R" yChannelSelector="G" result="e"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 0 0 0 1.52" result="s"/><feComposite in="e" in2="s" operator="in"/></filter>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+  <header class="top wrap">
+    <a class="box" href="index.html" aria-label="Michael Tarekegn, home">Michael<i></i><i></i><i></i><i></i></a>
+    <nav aria-label="Main navigation">
+      <a class="lk" href="projects.html"><span class="lk-t">everything</span></a>
+      <a class="lk" href="resume.pdf" target="_blank" rel="noopener noreferrer"><span class="lk-t">resume</span></a>
     </nav>
   </header>
 
   <main class="page wrap">
-    <a class="back-link" href="projects.html">&larr; All projects</a>
-    <p class="eyebrow">Project &middot; 2026 &middot; SEP Hacks</p>
-    <h1 class="page-title">Hivemind</h1>
-    <div class="detail">
-      <p>Shared memory for a team&rsquo;s AI coding agents. Fix one agent and the whole team&rsquo;s agents learn it.</p>
-      <ul>
-        <li>Turns an engineer&rsquo;s correction into a short lesson; a lead approves it.</li>
-        <li>Every agent (Claude Code, Cursor, Codex, Copilot, Gemini CLI) loads approved lessons on its next session.</li>
-        <li>Security can lock rules so contradicting lessons never ship.</li>
-        <li>I built the learning engine and agent integrations: Claude Haiku filters, merges and checks lessons, ranked by a confidence score.</li>
-      </ul>
-      <p class="detail-note">Eval: agents broke the team&rsquo;s unwritten rules in 22 of 36 runs without Hivemind, 0 of 36 with it. Built at SEP Hacks 2026.</p>
-      <div class="detail-links">
-        <a class="detail-link" href="https://hivemind-q17i.onrender.com" target="_blank" rel="noopener noreferrer">Live site &#8599;&#xFE0E;</a>
-        <a class="detail-link" href="https://github.com/michae6345-crypto/hivemind" target="_blank" rel="noopener noreferrer">GitHub &#8599;&#xFE0E;</a>
-      </div>
-      <div class="detail-meta"><span>Role: learning engine &amp; agent integrations</span><span>With Adrian Erlikhman</span><span>2026</span></div>
-    </div>
+    <h1>Hivemind</h1>
+    <p class="small">SEP Hacks, 2026</p>
+    <div class="art" data-art="hive" aria-hidden="true"></div>
+    <p>Shared memory for a team&rsquo;s AI coding agents. Fix one agent and the whole team&rsquo;s agents learn it.</p>
+    <ul class="points">
+      <li>An engineer&rsquo;s correction becomes a short lesson, and a lead approves it.</li>
+      <li>Claude Code, Cursor, Codex, Copilot and Gemini CLI load approved lessons on their next session.</li>
+      <li>Security can lock rules so contradicting lessons never ship.</li>
+      <li>I built the learning engine and agent integrations. Claude Haiku filters, merges and checks lessons, ranked by a confidence score.</li>
+    </ul>
+    <p>Agents broke the team&rsquo;s unwritten rules in 22 of 36 runs without Hivemind, and 0 of 36 with it.</p>
+    <p class="go"><a class="lk" href="https://hivemind-q17i.onrender.com" target="_blank" rel="noopener noreferrer"><span class="lk-t">live site</span></a> <a class="lk" href="https://github.com/michae6345-crypto/hivemind" target="_blank" rel="noopener noreferrer"><span class="lk-t">code</span></a></p>
+    <p class="small">With Adrian Erlikhman</p>
   </main>
 
-  <footer class="site-footer wrap">
-    <span>&copy; 2026 Michael Tarekegn</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </footer>
+  <canvas class="scene" id="scene" data-quiet role="img" aria-label="A black lion running along a pier over the sea"></canvas>
 </body>
 </html>

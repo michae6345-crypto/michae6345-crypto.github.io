@@ -141,5 +141,67 @@
     p.curve([[126, 90], [138, 82], [148, 84], [158, 70], [172, 67]], { s: ACCENT, w: 2.2 });
   };
 
+  C.voices = function (p) { // the same thing said in different hands, one of them picked out
+    [[14, 0], [38, 1], [62, 2], [86, 3], [110, 4]].forEach(function (r) {
+      var pts = [], w = [[17, 5], [25, 8], [13, 7], [34, 6], [20, 9]][r[1]];
+      for (var x = 30; x < 208; x += w[0] / 2) pts.push([x, r[0] + (pts.length % 2 ? 1 : -1) * w[1] * (.5 + p.rnd() * .5)]);
+      p.curve(pts, { j: .4, w: r[1] === 2 ? 2.4 : 1.4, s: r[1] === 2 ? ACCENT : INK });
+    });
+    p.curve([[18, 50], [120, 44], [222, 51], [226, 63], [219, 75], [118, 80], [20, 74], [14, 62], [22, 49]], { w: 1.4 });
+  };
+  C.print = function (p) { // a fingerprint
+    [10, 19, 28, 37, 46].forEach(function (r, i) {
+      var pts = []; for (var a = -Math.PI - .5 + i * .12; a <= .55 - i * .1; a += .3) pts.push([120 + Math.cos(a) * r, 62 + Math.sin(a) * r * 1.12]);
+      pts.push([120 + r * .95, 80 + i * 3], [120 + r * .8, 96 + i * 3 - i * i]);
+      p.curve(pts, { j: .6, w: 1.8, s: i === 2 ? ACCENT : INK });
+    });
+    p.curve([[120, 62], [121, 80], [117, 104]], { w: 1.8 }); p.curve([[110, 70], [111, 88], [106, 106]], { w: 1.8 });
+  };
+  C.option = function (p) { // payoff at expiry, and the price before it
+    p.line(26, 12, 26, 106); p.line(26, 106, 220, 106);
+    p.add('M32 98L118 98L204 22', { w: 1.6 });
+    p.curve([[32, 96], [70, 93], [98, 84], [124, 69], [156, 46], [200, 13]], { s: ACCENT, w: 2.6 });
+    var d = ''; for (var k = 70; k < 104; k += 8) d += 'M118 ' + k + 'v4'; p.add(d, { s: GREY, w: 1.2 });
+  };
+  C.receipt = function (p) { // a permit, stamped
+    p.poly([[72, 8], [150, 8], [150, 112], [140, 106], [130, 112], [120, 106], [111, 112], [101, 106], [91, 112], [82, 106], [72, 112]]);
+    p.line(84, 24, 126, 24, { w: 2.6 });
+    [40, 53, 66, 79].forEach(function (y) { p.line(84, y, 84 + 22 + p.rnd() * 14, y, { s: '#777', w: 1.3 }); p.line(128, y, 140, y, { s: '#777', w: 1.3 }); });
+    p.oval(162, 78, 22, 22, { s: ACCENT, w: 2.4 }); p.curve([[151, 79], [159, 88], [175, 67]], { s: ACCENT, w: 3 });
+  };
+  C.hive = function (p) { // cells, one lesson spreading out of the middle
+    function hex(x, y, o) { var q = []; for (var i = 0; i < 6; i++) q.push([x + Math.cos(i * Math.PI / 3 + Math.PI / 6) * 21, y + Math.sin(i * Math.PI / 3 + Math.PI / 6) * 21]); p.poly(q, o); }
+    [[81, 26], [120, 26], [159, 26], [61, 60], [179, 60], [81, 94], [120, 94], [159, 94], [140, 60]].forEach(function (c) { hex(c[0], c[1]); });
+    hex(100, 60, { f: ACCENT, s: ACCENT });
+    p.line(118, 60, 131, 60, { s: ACCENT, w: 2 }); p.line(91, 45, 85, 35, { s: ACCENT, w: 2 }); p.line(109, 45, 115, 35, { s: ACCENT, w: 2 }); p.line(91, 75, 85, 85, { s: ACCENT, w: 2 }); p.line(109, 75, 115, 85, { s: ACCENT, w: 2 }); p.line(82, 60, 70, 60, { s: ACCENT, w: 2 });
+  };
+  C.paths = function (p) { // many simulated years and the middle one
+    p.line(26, 12, 26, 106); p.line(26, 106, 220, 106);
+    for (var n = 0; n < 9; n++) {
+      var y = 72, pts = [[30, 72]], drift = (n - 4) * 1.05;
+      for (var x = 46; x <= 214; x += 14) { y += -drift * .8 - .8 + (p.rnd() - .5) * 8; pts.push([x, Math.max(10, Math.min(102, y))]); }
+      p.curve(pts, { j: .3, w: 1.2, s: '#8f8f8f' });
+    }
+    p.curve([[30, 72], [80, 68], [130, 62], [214, 54]], { s: ACCENT, w: 2.8 });
+  };
+  C.judge = function (p) { // scales
+    p.line(120, 16, 120, 106); p.line(96, 108, 144, 108, { w: 2.2 }); p.line(66, 34, 174, 22, { w: 2 });
+    [[66, 34], [174, 22]].forEach(function (c, i) {
+      p.line(c[0], c[1], c[0] - 20, c[1] + 40, { w: 1.2 }); p.line(c[0], c[1], c[0] + 20, c[1] + 40, { w: 1.2 });
+      p.curve([[c[0] - 22, c[1] + 40], [c[0] - 12, c[1] + 52], [c[0] + 12, c[1] + 52], [c[0] + 22, c[1] + 40]], { w: 1.8, s: i ? INK : ACCENT }); p.line(c[0] - 22, c[1] + 40, c[0] + 22, c[1] + 40, { w: 1.8, s: i ? INK : ACCENT });
+    });
+  };
+  C.ribbon = function (p) {
+    p.poly([[108, 66], [96, 114], [111, 104], [120, 114], [124, 70]], { f: ACCENT, s: ACCENT }); p.poly([[132, 66], [146, 112], [131, 104], [122, 114], [117, 70]], { f: ACCENT, s: ACCENT });
+    var pts = []; for (var i = 0; i < 28; i++) { var a = i / 28 * Math.PI * 2, r = i % 2 ? 36 : 30; pts.push([120 + Math.cos(a) * r, 44 + Math.sin(a) * r]); }
+    p.poly(pts); p.oval(120, 44, 21, 21); p.curve([[110, 45], [117, 53], [131, 35]], { s: ACCENT, w: 3 });
+  };
+  C.terminal = function (p) { // two sides of a board
+    p.poly([[120, 6], [178, 60], [120, 116], [62, 60]]); p.line(62, 60, 178, 60, { s: GREY });
+    for (var i = 0; i < 5; i++) p.oval(92 + i * 14, 74, 4, 4, { f: INK });
+    for (i = 0; i < 4; i++) p.oval(99 + i * 14, 88, 4, 4, { f: '#fff' });
+    p.curve([[108, 102], [104, 80], [116, 58], [122, 36], [118, 18]], { s: ACCENT, w: 2.6 }); p.line(118, 18, 112, 27, { s: ACCENT, w: 2.6 }); p.line(118, 18, 126, 25, { s: ACCENT, w: 2.6 });
+  };
+
   window.Sketch = { Pen: Pen, draw: D, cards: C, colors: { INK: INK, GREEN: GREEN, BRICK: BRICK, ACCENT: ACCENT, BLUE: BLUE, GREY: GREY, SAND: SAND } };
 })();

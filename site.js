@@ -1,19 +1,3 @@
-(function () {
-  var root = document.documentElement;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // header hairline once the page scrolls under it
-  var ticking = false;
-  function onScroll() {
-    ticking = false;
-    root.classList.toggle('is-scrolled', window.scrollY > 4);
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
-})();
-
 // resume links: a gooey blob splits in two, and the halves settle into round "Short" and "Long" buttons
 (function () {
   var links = document.querySelectorAll('a[href$="resume.pdf"]');

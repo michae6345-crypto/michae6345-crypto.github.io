@@ -256,6 +256,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.code !== 'Space' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('button, .tile, input, textarea')) return; // space still presses real buttons
+    if (!milesEl && document.documentElement.scrollHeight > window.innerHeight + 4) return; // on a long page space still scrolls
     e.preventDefault(); press();
   });
   if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - W * scale) > .5) size(); }).observe(canvas);

@@ -10,12 +10,12 @@ from `main` at https://michaeltarekegn.com.
 | `intro.js` | The load-in on the home page: rulers and guides measure the headline, colour sweeps it in, the copy comes into focus, a box is dragged over the name. `theme-init.js` hides the page first and shows it anyway if a script fails or hangs for 4 s |
 | `scene.js` | The lion along the bottom of the page: a solid black silhouette running a pier over waves. Space or a tap makes it leap |
 | `sketch.js` | Shared pen: every drawing in the scene and the preview cards |
-| `projects.html` | Full list of research, experience, projects and honors. Canonical copy of the shared head, header and footer |
-| `paper-*.html`, `project-*.html` | Detail pages |
+| `projects.html` | Everything: papers, work, projects, awards. Canonical copy of the shared head and header |
+| `paper-*.html`, `project-*.html` | Detail pages. `data-art` names the drawing in `sketch.js` that draws itself under the title |
 | `resume.pdf` | Resume, linked from the nav and the home page |
-| `style.css` | Styles for the inner pages (light only) |
-| `site.js` | Inner pages: header hairline on scroll, resume picker |
-| `theme-init.js` | Tiny synchronous script in `<head>` that applies the saved/preferred theme before first paint |
+| `style.css`, `page.js` | Every page except home: the short load-in, inky lettering, self-drawing sketches, headings ruled on scroll, box around the hovered row |
+| `site.js` | Resume picker on the inner pages |
+| `theme-init.js` | Tiny synchronous script in `<head>` that hides the page for the load-in, with a fallback that shows it |
 | `fonts/` | Self-hosted woff2: Trocchi (text) and JetBrains Mono (small labels). Google Sans Flex is only used by `film/` |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |
 | `robots.txt`, `sitemap.xml` | Crawler hints. **Update `sitemap.xml` by hand** when you add or remove a top-level page |
@@ -24,13 +24,13 @@ from `main` at https://michaeltarekegn.com.
 After editing CSS or JS, bump the `?v=` query on the stylesheet and script
 references (and `<meta name="build">`) so browsers fetch the new copy.
 
-## Shared head, header and footer
+## Shared head and header
 
 `projects.html` holds the canonical copies of:
 
 - everything between `<!-- shared-head:start -->` and `<!-- shared-head:end -->`
-- `<header class="site-header wrap">…</header>`
-- `<footer class="site-footer wrap">…</footer>`
+- `<header class="top wrap">…</header>` (detail pages also link to `projects.html`)
+- the `#ink` and `#rough` filters at the top of `<body>`
 
 Keep hrefs in those blocks relative (`projects.html`), never root-relative.
 The other top-level pages carry the same blocks; update them together.

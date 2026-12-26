@@ -6,12 +6,15 @@
   <!-- shared-head:start -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="build" content="20261226-12">
+  <meta name="build" content="20261226-14">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5f5f5'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/averia-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261226-12">
-  <script src="theme-init.js?v=20261226-12"></script>
-  <script src="site.js?v=20261226-12" defer></script>
+  <link rel="preload" href="fonts/trocchi-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261226-14">
+  <script src="theme-init.js?v=20261226-14"></script>
+  <script src="sketch.js?v=20261226-14" defer></script>
+  <script src="scene.js?v=20261226-14" defer></script>
+  <script src="page.js?v=20261226-14" defer></script>
+  <script src="site.js?v=20261226-14" defer></script>
   <!-- shared-head:end -->
   <meta name="description" content="How optimizer choice and arithmetic precision interact when training physics-informed neural networks. NeurIPS 2026 OPT Workshop.">
   <meta name="author" content="Michael Tarekegn">
@@ -23,34 +26,28 @@
   <title>Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs &middot; Michael Tarekegn</title>
 </head>
 <body>
-  <header class="site-header wrap">
-    <a class="site-wordmark" href="index.html">Michael Tarekegn</a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="projects.html" aria-current="true">Projects</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+  <svg class="sr" width="0" height="0" aria-hidden="true">
+    <filter id="ink" x="-3%" y="-12%" width="106%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.35" xChannelSelector="R" yChannelSelector="G" result="e"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 0 0 0 1.52" result="s"/><feComposite in="e" in2="s" operator="in"/></filter>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+  <header class="top wrap">
+    <a class="box" href="index.html" aria-label="Michael Tarekegn, home">Michael<i></i><i></i><i></i><i></i></a>
+    <nav aria-label="Main navigation">
+      <a class="lk" href="projects.html"><span class="lk-t">everything</span></a>
+      <a class="lk" href="resume.pdf" target="_blank" rel="noopener noreferrer"><span class="lk-t">resume</span></a>
     </nav>
   </header>
 
   <main class="page wrap">
-    <a class="back-link" href="projects.html">&larr; All projects</a>
-    <p class="eyebrow">NeurIPS OPT Workshop &middot; 2026</p>
-    <h1 class="page-title">Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs</h1>
-    <div class="detail">
-      <p>Physics-informed neural networks can reach low training loss and still miss the true solution, and earlier work blamed some of that on low arithmetic precision. Those studies only trained with L-BFGS, though. We separated the two factors, running eight optimizer and precision configurations across four PDE benchmarks.</p>
-      <p>Precision mostly matters under L-BFGS: doubling it changed Adam's error by at most 1.25&times;, and L-BFGS's by up to 17.7&times;. Every run that reached low error finished with L-BFGS, and starting in FP32 Adam before switching to FP64 L-BFGS beat full FP64 L-BFGS on three of the four benchmarks.</p>
-      <div class="detail-meta"><span>M. Tarekegn et al.</span><span>OPT 2026 poster</span></div>
-      <div class="detail-links">
-        <a class="detail-link" href="https://openreview.net/forum?id=uyYM0lHArz" target="_blank" rel="noopener noreferrer">Read the paper on OpenReview &#8599;&#xFE0E;</a>
-      </div>
-    </div>
+    <h1>Optimizer or Precision? Understanding Optimizer&ndash;Precision Interactions in PINNs</h1>
+    <p class="small">NeurIPS 2026 OPT Workshop, poster</p>
+    <div class="art" data-art="algoverse" aria-hidden="true"></div>
+    <p>Physics-informed neural networks can reach low training loss and still miss the true solution, and earlier work blamed some of that on low arithmetic precision. Those studies only trained with L-BFGS, though. We separated the two factors, running eight optimizer and precision configurations across four PDE benchmarks.</p>
+    <p>Precision mostly matters under L-BFGS: doubling it changed Adam's error by at most 1.25&times;, and L-BFGS's by up to 17.7&times;. Every run that reached low error finished with L-BFGS, and starting in FP32 Adam before switching to FP64 L-BFGS beat full FP64 L-BFGS on three of the four benchmarks.</p>
+    <p class="go"><a class="lk" href="https://openreview.net/forum?id=uyYM0lHArz" target="_blank" rel="noopener noreferrer"><span class="lk-t">OpenReview</span></a></p>
+    <p class="small">M. Tarekegn et al.</p>
   </main>
 
-  <footer class="site-footer wrap">
-    <span>&copy; 2026 Michael Tarekegn</span>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="https://github.com/michae6345-crypto" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </footer>
+  <canvas class="scene" id="scene" data-quiet role="img" aria-label="A black lion running along a pier over the sea"></canvas>
 </body>
 </html>
