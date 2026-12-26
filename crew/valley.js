@@ -2,13 +2,13 @@
   'use strict';
   var Crew = window.Crew = window.Crew || {};
   var names = ['valley-far.webp', 'valley-mid.webp', 'valley-near.webp'], img = [], left = 3;
-  var V = Crew.valley = { ready: false, draw: draw };
+  var V = Crew.valley = { ready: false, draw: draw, warm: warm };
   names.forEach(function (n, i) {
     var m = img[i] = new Image();
-    m.onload = function () {
-      function done() { if (!--left) V.ready = true; }
-      if (m.decode) m.decode().then(done, done); else done();
-    };
+    function ready() { V.ready = true; }
+    function done() { if (!--left) { if (Crew.slow) Crew.slow(ready); else ready(); } }
+    m.onload = function () { if (m.decode) m.decode().then(done, done); else done(); };
+    m.onerror = function () { img[i] = null; done(); }; // one missing row of hills: show the others
     m.src = Crew.src(n);
   });
 
@@ -34,18 +34,37 @@
   var MID = [[0, 786, 156], [160, 975, 246]], MID_Z = 0.56, MID_GAP = 430;
   var NEAR_Z = 0.5, NEAR_GAP = 500;
 
-  var strip = null;
+  /* Each row of hills moves as one flat picture: it is painted once at screen size, a little wider than the view,
+     then slid along and only repainted when the view runs off its end. */
+  var TOP = 80, FOOT = 236, SPARE = 320;       /* css: the band the hills live in (grass covers the rest), and the extra width */
+  function row(paint, n) {
+    var c = null, g, key = '', k = 1, wide = 0, from = 0, was = 0;
+    return function (ctx, W, d, only) {
+      if (!img[n]) return;
+      var z = ctx.getTransform().a, id = z + ' ' + W, back = d < was, x;
+      was = d;
+      if (id !== key || d < from || d + W > from + wide) {
+        if (!c) { c = document.createElement('canvas'); g = c.getContext('2d'); }
+        k = z; key = id; wide = Math.ceil((W + SPARE) * k) / k;
+        from = Math.floor((back ? d - SPARE + 24 : d - 8) * k) / k;
+        c.width = Math.round(wide * k); c.height = Math.ceil((FOOT - TOP) * k);     /* also wipes it */
+        g.setTransform(k, 0, 0, k, 0, -TOP * k);
+        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+        paint(g, wide, from);
+      }
+      if (only) return;
+      /* on a machine that can't keep up, whole pixels only: four times cheaper, and a hair less smooth */
+      x = (d - from) * k; ctx.imageSmoothingEnabled = !Crew.lite;
+      ctx.drawImage(c, Crew.lite ? Math.round(x) : x, 0, W * k, c.height, 0, TOP, W, c.height / k);
+    };
+  }
+
   function far(ctx, W, d) {
-    /* one continuous strip read at a sliding offset, so no join is ever drawn */
-    var tile = img[0].width, i, g, n = Math.ceil(W / FAR_Z / tile) + 1;
-    if (!strip || strip.width < n * tile) {
-      strip = document.createElement('canvas');
-      strip.width = n * tile;
-      strip.height = img[0].height;
-      g = strip.getContext('2d');
-      for (i = 0; i < n; i++) g.drawImage(img[0], i * tile, 0);
-    }
-    ctx.drawImage(strip, mod(d / FAR_Z, tile), 0, W / FAR_Z, strip.height, 0, FAR_Y, W, strip.height * FAR_Z);
+    /* one continuous strip, so no join is ever drawn */
+    var m = img[0], tile = m.width, x = d / FAR_Z, i = Math.floor(x), w = Math.ceil(W / FAR_Z) + 2, s = document.createElement('canvas'), g, a;
+    s.width = w; s.height = m.height; g = s.getContext('2d');
+    for (a = -mod(i, tile); a < w; a += tile) g.drawImage(m, a, 0);
+    ctx.drawImage(s, x - i, 0, W / FAR_Z, m.height, 0, FAR_Y, W, m.height * FAR_Z);
   }
   function mids(ctx, W, d) {
     var a = Math.floor((d - 340) / MID_GAP), b = Math.ceil((d + W + 340) / MID_GAP), i, r, s, z;
@@ -63,6 +82,8 @@
       hill(ctx, m, 0, m.width, m.height, i * NEAR_GAP + (hash(i, 6) - 0.5) * 110 - d, 126 + 9 * hash(i, 7) + pass * 4, z, hash(i, 8) > 0.5);
     }
   }
+
+  var farRow = row(far, 0), midRow = row(mids, 1), nearRow = row(nears, 2);
 
   /* a soft white puff, drawn once */
   var puff = document.createElement('canvas');
@@ -103,16 +124,19 @@
     ctx.stroke();
   }
 
+  /* paint one row ahead of time */
+  function warm(ctx, W, dist, i) { [farRow, midRow, nearRow][i](ctx, W, dist * [0.06, 0.14, 0.3][i], true); }
+
   function draw(ctx, W, H, dist, t) {
     if (!V.ready) return;
     ctx.save();
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    far(ctx, W, dist * 0.06);
+    ctx.imageSmoothingQuality = 'low';           /* everything here is already at screen size */
+    farRow(ctx, W, dist * 0.06);
     birds(ctx, W, dist * 0.05, t || 0);
-    mids(ctx, W, dist * 0.14);
+    midRow(ctx, W, dist * 0.14); ctx.imageSmoothingEnabled = true;
     mist(ctx, W, dist * 0.17 - (t || 0) * 3);
-    nears(ctx, W, dist * 0.3);
+    nearRow(ctx, W, dist * 0.3);
     ctx.restore();
   }
 })();

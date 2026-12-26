@@ -7,13 +7,30 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d'), root = document.documentElement.classList, milesEl = document.getElementById('miles');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
-  var H = 250, LAP = 2720, LA = 300, MIT = 2400, SPEED = 118, MILES = 2589, ACCENT = '#a31f34';
+  var H = 250, LAP = 2720, LA = 60, MIT = 2460, SPEED = 118, MILES = 2589, ACCENT = '#a31f34';
 
   var me = document.currentScript, tag = me && me.src.indexOf('?') > 0 ? me.src.slice(me.src.indexOf('?')) : '';
   var Crew = window.Crew = window.Crew || {};
   Crew.src = function (f) { return '/crew/' + f + tag; };
+  // heavy one-off work (baking the hill, painting the far hills) waits its turn here and runs in the gaps between frames.
+  // spare jobs are only head starts (the bear's in-betweens): they hold off until the load-in is over, then go one at a time
+  var jobs = [], spare = [], working = false, warmed = 0, primed = false, pace = 16;
+  Crew.slow = function (fn, isSpare) { (isSpare ? spare : jobs).push(fn); if (!working) { working = true; soon(); } };
+  function soon() { if (window.requestIdleCallback && jobs.length) requestIdleCallback(work, { timeout: 80 }); else setTimeout(work, jobs.length ? 16 : 40); }
+  function work(gap) {
+    var t = performance.now();
+    if (!jobs.length && !root.contains('load')) jobs.push(spare.shift());
+    while (jobs.length) {
+      try { jobs.shift()(); } catch (e) { if (window.console) console.warn(e); }
+      if (gap && gap.timeRemaining() > 0 ? gap.timeRemaining() < 6 : performance.now() - t > 3) break;
+    }
+    if (up('ground')) warm(up('valley'));
+    if (jobs.length || spare.length) soon(); else working = false;
+  }
   ['valley', 'ground', 'elephant', 'bear', 'fox', 'beaver'].forEach(function (n) {
-    var s = document.createElement('script'); s.src = Crew.src(n + '.js'); s.async = true; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = Crew.src(n + '.js'); s.async = true;
+    if (n === 'ground') s.onerror = function () { Crew.ground = { ready: true, y: function () { return 200; }, draw: up, front: up }; }; // no hill: ride on the flat
+    document.head.appendChild(s);
   });
   function up(n) { return Crew[n] && Crew[n].ready ? Crew[n] : null; }
 
@@ -24,18 +41,18 @@
   var crew = [
     member({ who: 'elephant', off: 352, T: 1, h: 20, hold: 1.7, tricks: ['wheelie'] }),
     member({ who: 'bear', off: 212, T: .8, h: 34, tricks: ['360'] }),
-    member({ who: 'fox', off: 112, T: .8, h: 48, tricks: ['front flip'] }),
-    member({ who: 'beaver', off: 0, T: .8, h: 52, tricks: ['ollie', 'kickflip'] })
+    member({ who: 'fox', lift: 14, off: 112, T: .8, h: 48, tricks: ['front flip'] }),
+    member({ who: 'beaver', off: 0, T: .95, h: 54, tricks: ['ollie', 'kickflip'] })
   ], lead = crew[3];
-  function size1() { return Math.min(.92, W / 535); } // the whole team fits on a phone
-  function leadX() { var c = size1(); return Math.max(460 * c, Math.min(W * .44, 760, W - 58 * c)); }
+  function size1() { return Math.min(.92, W / 548); } // the whole team fits on a phone
+  function leadX() { var c = size1(); return Math.max(460 * c, Math.min(W * .44, 1080, W - 58 * c)); }
   function at(m) { return leadX() - m.off * size1(); }
   function place() { return ((dist + leadX()) % LAP + LAP) % LAP; }
 
   function hop(m, name) { m.g = 8 * m.h / (m.T * m.T); m.vy = m.v0 = 4 * m.h / m.T; m.air = .01; m.trick = name; m.act = -1; }
   function perform(m) {
     if (m.air > 0 || m.act >= 0) return;
-    var name = m.tricks[m.count++ % m.tricks.length]; m.name = name; m.until = clock + 1.2;
+    var name = m.tricks[m.count++ % m.tricks.length]; m.name = name; m.until = clock + (m.hold || 1.2);
     if (m.hold) { m.act = 0; m.trick = name; } else hop(m, name);
   }
   function press(e) {
@@ -60,7 +77,10 @@
 
   function size() {
     if (!canvas.clientWidth) return; // hidden when a phone is on its side
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    // a phone's address bar sliding away fires resize over and over; only a real change is worth a new canvas
+    if (W && d === dpr && canvas.width === Math.round(canvas.clientWidth * d) && canvas.height === Math.round(canvas.clientHeight * d)) return;
+    dpr = d;
     var before = W ? place() : LA + 40;
     W = canvas.clientWidth;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); scale = canvas.clientHeight / H; W /= scale;
@@ -68,12 +88,22 @@
     draw();
   }
 
+  // the three rows of hills are painted ahead of time, one per gap, instead of all inside the first frame
+  function warm(valley) {
+    if (!warmed && valley && W) {
+      warmed = 1;
+      if (reduce || !valley.warm) warmed = 2;
+      else [0, 1, 2, 3].forEach(function (i) { Crew.slow(function () { if (i < 3) valley.warm(ctx, W, dist, i); else { warmed = 2; if (!root.contains('load')) draw(); } }); });
+    }
+    return warmed === 2;
+  }
+
   function draw() {
     if (!W || !canvas.clientWidth) return;
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-    ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high';
-    var valley = up('valley'), ground = up('ground'), c = size1(), labels = [];
-    if (valley) valley.draw(ctx, W, H, dist, clock);
+    ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1;
+    var valley = up('valley'), ground = up('ground'), c = size1(), labels = [], broke = false;
+    if (valley && ground && warm(valley)) valley.draw(ctx, W, H, dist, clock); // the hills arrive with the grass that hides their feet
     if (ground) {
       ground.draw(ctx, W, H, dist, clock);
       crew.forEach(function (m) {
@@ -81,10 +111,13 @@
         var x = at(m), b = Math.abs(who.back) * c, f = Math.abs(who.front) * c, yb = ground.y(dist + x - b), yf = ground.y(dist + x + f);
         var tilt = Math.atan2(yf - yb, b + f), y = yb + (yf - yb) * b / (b + f), s = m.s;
         s.t = clock; s.dist = (dist + x) / c; s.v = vel; s.air = m.air; s.k = m.k; s.vy = m.vy; s.slope = tilt; s.trick = m.trick; s.p = m.p; s.land = m.land;
-        ctx.save(); ctx.translate(x, y - m.air * c); ctx.rotate(tilt * (m.air > 0 ? .5 : 1)); ctx.scale(c, c); who.draw(ctx, s); ctx.restore();
-        if (clock < m.until) labels.push([x, y - (m.air + who.top + 6) * c, m.name]);
+        ctx.save(); ctx.translate(x, y - m.air * c); ctx.rotate(tilt * (m.air > 0 ? .5 : 1)); ctx.scale(c, c);
+        try { who.draw(ctx, s); } catch (e) { who.ready = false; broke = true; }
+        ctx.restore();
+        if (clock < m.until) labels.push([x, y - (m.air + who.top + 6 + (m.lift || 0)) * c, m.name]);
         else if (m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, coarse ? 'tap us' : 'space, or tap us']);
       });
+      if (broke) { canvas.width = canvas.width; draw(); return; } // one broken animal sits out, the rest ride on
       ground.front(ctx, W, H, dist, clock);
       labels.forEach(function (l) { label(l[0], l[1], l[2]); });
     }
@@ -102,7 +135,16 @@
 
   function frame(now) {
     raf = 0;
-    if (root.contains('load') && !root.contains('scene-in')) { last = now; go(); return; } // still hidden behind the load-in
+    if (root.contains('load') && !root.contains('scene-in')) { // still hidden behind the load-in
+      last = now; go();
+      if (!primed && warm(up('valley')) && up('ground') && crew.every(function (m) { return up(m.who); })) { // one unseen frame, so
+        primed = true;
+        Crew.slow(draw);
+      } // the wipe starts with every picture already on the graphics card
+      return;
+    }
+    if (now > last) pace += (Math.min(now - last, 60) - pace) * .02;
+    if (pace > 21) Crew.lite = true; // under 48 frames a second for a while: valley.js takes a cheaper path
     var dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now; clock += dt;
     var want = SPEED;
     if (goal !== null) {
@@ -120,6 +162,7 @@
 
   function travel(to) {
     var target = Math.floor((dist + leadX()) / LAP) * LAP + to;
+    if (target < dist + leadX()) target += LAP; // always onward, never in reverse
     if (reduce) { dist = target - leadX(); draw(); return; }
     goal = target; wake();
   }
@@ -137,6 +180,6 @@
   window.addEventListener('resize', size);
   document.addEventListener('visibilitychange', wake);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; wake(); }).observe(canvas);
-  if (reduce) { var tries = 0, still = setInterval(function () { draw(); if (++tries > 60 || crew.every(function (m) { return up(m.who); }) && up('ground') && up('valley')) clearInterval(still); }, 250); }
+  if (reduce) { played = true; var tries = 0, still = setInterval(function () { draw(); if (++tries > 60 || crew.every(function (m) { return up(m.who); }) && up('ground') && up('valley')) clearInterval(still); }, 250); }
   size(); wake();
 })();

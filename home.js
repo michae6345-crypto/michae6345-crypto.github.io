@@ -3,7 +3,7 @@
   /* ── one screen: the words sit in the middle of it, clear of the scene. The type shrinks if they can't ── */
   var root = document.documentElement, intro = document.querySelector('.intro');
   function fit() {
-    // first with the sea, then without (a phone on its side), then give up and scroll
+    // first with the valley, then without (a phone on its side), then give up and scroll
     var ok = ['', 'flat'].some(function (mode) {
       root.classList.remove('flat', 'scrolls');
       if (mode) root.classList.add(mode);

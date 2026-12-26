@@ -179,3 +179,5 @@ section h2::after {
   .lk-t::before { content: ""; position: absolute; inset: -9px -6px -11px; } /* bigger tap target */
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media (max-width: 380px) { .rows .name { flex-wrap: wrap; } }
+@media (max-width: 380px) { html { overflow-x: clip; } }
