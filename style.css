@@ -41,7 +41,6 @@
   --bg: #ffffff;
   --fg: #1a1a1a;          /* body text */
   --strong: #000000;      /* headings, emphasis */
-  --secondary: var(--fg); /* kept for blog/essays CSS */
   --muted: #6b6b6b;       /* small meta only: dates, captions */
   --faint: rgba(0, 0, 0, .28);
   --line: rgba(0, 0, 0, .08);
@@ -303,7 +302,6 @@ summary span { display: none; } /* old "click to expand" hint, kept in markup fo
 .card-side { display: flex; align-items: center; gap: var(--s-3); }
 .card-arrow { display: inline-block; color: var(--muted); transition: color .18s ease, transform .25s var(--ease); }
 .card-link:hover .card-arrow, .card-link:focus-visible .card-arrow { color: var(--strong); transform: translate(2px, -2px); }
-#writing .card-link:hover .card-arrow, #writing .card-link:focus-visible .card-arrow { transform: translateX(3px); }
 
 .view-all { display: inline-flex; align-items: center; margin-top: var(--s-4); padding: .4rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: 500 var(--t-sm)/1.4 var(--sans); text-decoration: none; }
 .view-all::after { content: "\2192"; margin-left: .4em; transition: transform .25s var(--ease); }
