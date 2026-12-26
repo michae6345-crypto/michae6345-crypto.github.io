@@ -1,12 +1,13 @@
-/* A beaver skating a pier from Los Angeles to Cambridge along the bottom of the page: beach things at one end,
-   the dome at the other. Space or a tap does a trick, an ollie and then a kickflip. One canvas, no libraries. Pauses when the tab is hidden. */
+/* A crew of four in MIT gear crossing a pier from Los Angeles to Cambridge along the bottom of the page: a beaver
+   on a skateboard, a fox on foot, a bear on a Segway and an elephant on a chopper. Tap one for its trick, or press
+   space (or tap anywhere else) for all four. One canvas, no libraries. Pauses when the tab is hidden. */
 (function () {
   var canvas = document.getElementById('scene');
   if (!canvas || !window.Sketch || !window.Path2D) return;
   var ctx = canvas.getContext('2d'), S = window.Sketch, K = S.colors, D = S.draw, root = document.documentElement.classList;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = window.matchMedia('(pointer: coarse)').matches;
   var milesEl = document.getElementById('miles');
-  // the drawing is H tall, the sea is at SEA and the beaver skates on DECK. The trip from LA to MIT is one lap, then it repeats
+  // the drawing is H tall, the sea is at SEA and the crew rides on DECK. The trip from LA to MIT is one lap, then it repeats
   var H = 250, SEA = 204, DECK = SEA - 46, LAP = 2720, LA = 300, MIT = 2400, SPEED = 118, MILES = 2589;
   var INK = K.INK;
 
@@ -197,6 +198,7 @@
     { p: new Path2D('M5 -45C12 -43 14 -36 12 -28C11 -21 7 -17 2 -17C5 -24 6 -36 5 -45Z'), s: null, f: FUR2, w: 1 },
     shape('M6 -19C9 -15 10 -14 9 -11L18 -11C19 -14 15 -15 14 -18Z', FUR)
   ];
+  var tee = [shape('M-14.500 -25C-16 -37 -8 -50 4 -50C12 -50 16.500 -41 15.300 -30C14.500 -26 13 -23 11 -21C2 -18 -8 -19 -14.500 -25Z', '#d9d9d9', 1.4)];
   var head = [
     shape('M-3 -66C-5 -71 0 -74 3 -70Z', FUR, 1.3),
     shape('M-5 -57C-6 -68 4 -73 13 -70C19 -68 21 -64 24 -61C28 -59 28 -53 23 -51C17 -48 10 -46 5 -47C-1 -48 -4 -51 -5 -57Z', FUR),
@@ -239,35 +241,167 @@
     ctx.save(); ctx.translate(0, -11); ctx.scale(1 + crouch * .08, 1 - crouch * .16); ctx.translate(0, 11);
     ctx.save(); ctx.translate(-12, -24); ctx.rotate(Math.sin(t * 3.1) * .07 - Math.min(air, 30) * .008); ctx.translate(12, 24);
     paint(tail); ctx.strokeStyle = '#8d6a52'; ctx.lineWidth = .9; ctx.stroke(tailMarks); ctx.restore();
-    paint(back); paint(body);
+    paint(back); paint(body); paint(tee); mit(-9.5, -22.5, 9, K.ACCENT, -.05);
     ctx.save(); ctx.translate(0, Math.sin(t * 4.200) * .7); paint(head); ctx.restore();
     scarf(t, Math.min(air, 30) * .2); arm(t, Math.min(air / 30, 1));
     ctx.restore(); ctx.restore();
   }
 
+  /* ── the rest of the crew. Each faces right with its origin on the deck ── */
+  // three block letters, drawn rather than set
+  function mit(x, y, h, color, turn) {
+    var u = h / 8; ctx.save(); ctx.translate(x, y); ctx.rotate(turn || 0); ctx.scale(u, u); ctx.strokeStyle = color; ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -8); ctx.lineTo(3, -3.500); ctx.lineTo(6, -8); ctx.lineTo(6, 0); ctx.moveTo(9.300, 0); ctx.lineTo(9.300, -8); ctx.moveTo(12, -8); ctx.lineTo(18, -8); ctx.moveTo(15, -8); ctx.lineTo(15, 0); ctx.stroke(); ctx.restore();
+  }
+  function tube(pts, r, color) { // a limb: ink underneath, colour on top
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    if (pts.length === 3) ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); else for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.strokeStyle = LINE; ctx.lineWidth = r * 2 + 2.8; ctx.stroke(); ctx.strokeStyle = color; ctx.lineWidth = r * 2; ctx.stroke();
+  }
+  function blob(d, fill, w) { var p = new Path2D(d); ctx.fillStyle = fill; ctx.fill(p); if (w !== 0) { ctx.strokeStyle = LINE; ctx.lineWidth = w || 1.5; ctx.stroke(p); } }
+  function ball(x, y, rx, ry, fill, turn, w) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, turn || 0, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (w !== 0) { ctx.strokeStyle = LINE; ctx.lineWidth = w || 1.5; ctx.stroke(); } }
+  function dot(x, y, r) { ctx.fillStyle = LINE; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  function tyre(x, y, r, roll, hub) {
+    ball(x, y, r, r, '#fff', 0, 3.4); ctx.strokeStyle = '#777'; ctx.lineWidth = 1; ctx.beginPath();
+    for (var i = 0; i < 6; i++) { var a = roll / r + i * Math.PI / 3; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * (r - 2), y + Math.sin(a) * (r - 2)); } ctx.stroke(); ball(x, y, 2.600, 2.600, hub || '#ffd65c', 0, 1.2);
+  }
+  var LINE = '#2a1a1a';
+
+  // the fox runs like a ninja: chest down, arms straight back, headband tails flying
+  function fox(m, t) {
+    var F = '#f08a32', F2 = '#c9641a', ph = m.roll / 11, fly = m.air > 0, i;
+    ctx.save(); ctx.translate(0, -30); ctx.rotate(m.spin); ctx.translate(0, 30 + (fly ? 0 : -Math.abs(Math.sin(ph)) * 3));
+    function leg(o, c) {
+      var a = ph + o, fx = fly ? (o ? -30 : 16) : -9 + Math.cos(a) * 21, fy = fly ? (o ? -17 : -13) : Math.min(-3, -3 - Math.sin(a) * 15), kx = (-9 + fx) / 2 + 7, ky = (-23 + fy) / 2 - 3;
+      tube([[-9, -23], [kx, ky], [fx, fy]], 3.6, c); tube([[fx - 1, fy], [fx + 6, fy + .5]], 2.4, '#2f2f2f');
+    }
+    leg(Math.PI, F2);
+    tube([[10, -39], [-26, -49 + Math.sin(t * 13) * 1.2]], 2.700, F2); // far arm
+    var w = Math.sin(t * 9) * 4; // tail
+    blob('M-13 -26C-26 ' + (-34 + w * .3) + ' -36 ' + (-26 + w) + ' -56 ' + (-33 + w) + 'C-48 ' + (-22 + w) + ' -30 -14 -13 -20Z', F); blob('M-45 ' + (-30.500 + w) + 'L-56 ' + (-33 + w) + 'C-52 ' + (-26 + w) + ' -48 ' + (-23.500 + w) + ' -42 ' + (-22 + w) + 'L-45 ' + (-26 + w) + 'Z', '#fff', 1.2);
+    leg(0, F);
+    blob('M-16 -27C-14 -36 4 -47 15 -46C20 -42 19 -34 14 -31C4 -25 -6 -18 -13 -19C-16 -21 -17 -24 -16 -27Z', K.ACCENT); mit(-6.500, -25.500, 8, '#fff', -.52); // shirt
+    // head
+    ctx.save(); ctx.translate(23, -48); ctx.rotate(.1);
+    ctx.strokeStyle = K.ACCENT; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(-10, -6); ctx.quadraticCurveTo(-20, -9 + w * .7, -31, -5 + w); ctx.moveTo(-10, -5); ctx.quadraticCurveTo(-19, -2 + w * .5, -27, 2 + w * .8); ctx.stroke();
+    blob('M-9 -9L-11 -25L1 -13Z', F); blob('M0 -12L4 -26L10 -10Z', F); blob('M3 -14L4.500 -21L7.500 -12Z', '#5b2c12', 0);
+    blob('M-12 -2C-13 -11 -3 -15 6 -12C13 -10 15 -5 25 1C24 5 15 9 5 9C-4 10 -11 6 -12 -2Z', F); blob('M25 1C24 5 15 9 5 9C1 9 -2 8 -4 7C3 6 8 1 14 0C18 0 22 0 25 1Z', '#fff', 1.1);
+    ctx.strokeStyle = K.ACCENT; ctx.lineWidth = 4.600; ctx.beginPath(); ctx.moveTo(-11.500, -5.500); ctx.quadraticCurveTo(0, -11, 13, -6.500); ctx.stroke(); blob('M-1 -12.500L8 -11L7.500 -5.800L-1.500 -7Z', '#dfe3e6', 1.1);
+    dot(24.500, 1, 2.200); dot(8.500, -1.500, 1.700); ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(4.500, -5); ctx.lineTo(11, -3.500); ctx.moveTo(13, 5.500); ctx.quadraticCurveTo(17, 6, 20, 4); ctx.stroke(); ctx.restore();
+    tube([[12, -38], [-24, -43 + Math.sin(t * 13 + 1) * 1.2]], 2.900, F); ball(-26, -43 + Math.sin(t * 13 + 1) * 1.2, 3.600, 3.200, F, 0, 1.3); // near arm
+    ctx.restore();
+  }
+
+  // the bear stands very straight on a Segway
+  function bear(m, t) {
+    var B = '#4d8fd6', B2 = '#3a72b2', lean = .07 + Math.sin(t * 1.7) * .025;
+    ctx.save(); ctx.scale(m.turn, 1);
+    ctx.save(); ctx.translate(0, -10); ctx.rotate(lean + m.tilt); ctx.translate(0, 10);
+    tube([[14, -10], [19, -47]], 1.5, '#8b8f94'); tube([[14, -49], [23, -47]], 1.8, '#2f2f2f'); // post and bar
+    tube([[-9, -26], [-9, -15]], 4.600, B2); tube([[0, -26], [0, -15]], 4.600, B); ball(-6, -13.500, 6, 3, B2, 0, 1.3); ball(3, -13.500, 6, 3, B, 0, 1.3);
+    tube([[0, -45], [9, -40], [18, -46]], 3.200, B2);
+    ball(-17, -29, 4, 4, B); // tail
+    blob('M-17 -28C-19 -42 -12 -53 -3 -53C7 -53 12 -42 10 -29C9 -22 -15 -21 -17 -28Z', K.ACCENT); mit(-13, -27, 8.5, '#fff', 0);
+    // head
+    ctx.save(); ctx.translate(0, -62 + Math.sin(t * 3.400) * .6);
+    ball(-10, -11, 5, 5, B); ball(6, -12, 5, 5, B); ball(6, -12, 2.300, 2.300, '#f3c6cf', 0, 0);
+    ball(-1, 0, 14.500, 13, B); ball(8.500, 4, 7.500, 5.600, '#dbe9f7', 0, 1.2); ball(12.500, 1, 2.800, 2.100, LINE, 0, 0); dot(4, -3, 1.700); ctx.strokeStyle = LINE; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(5, 6); ctx.quadraticCurveTo(9, 9, 13, 5.500); ctx.stroke(); ball(-2, 4.500, 2.600, 1.600, '#f3a9b8', 0, 0);
+    // cap
+    blob('M-14.500 -5C-14 -16 -6 -19 1 -18C9 -17 12.500 -12 12.500 -7Z', '#d9d9d9'); blob('M9 -8.500C15 -10 21 -8 24 -5C19 -5 14 -5 8 -6Z', K.ACCENT, 1.3); mit(-6, -8, 6, K.ACCENT, .05); ctx.restore();
+    tube([[-5, -45], [6, -36], [20, -46]], 3.600, B); ball(20, -47, 3.800, 3.500, B, 0, 1.3);
+    ctx.restore();
+    blob('M-14 -12L14 -12L12 -8L-12 -8Z', '#2f2f2f', 1.2); tyre(0, -10, 10, m.roll, K.ACCENT); ctx.restore();
+  }
+
+  // the elephant leans back on a chopper with very tall bars
+  function elephant(m, t) {
+    var P = '#f59ac0', P2 = '#d97aa3', shake = Math.sin(t * 31) * .35;
+    ctx.save(); ctx.translate(-31, -12); ctx.rotate(-m.wheelie + m.tilt); ctx.translate(31, 12);
+    tyre(-31, -13, 13, m.roll, '#ffd65c'); tyre(46, -11, 11, m.roll, '#ffd65c');
+    ctx.translate(0, shake);
+    ctx.lineCap = 'round'; tube([[46, -11], [19, -50]], 1.400, '#c9ced3'); // long fork
+    tube([[-30, -13], [-8, -10], [14, -14]], 1.700, '#c9ced3'); tube([[-42, -7], [6, -7]], 1.800, '#c9ced3');
+    blob('M-10 -8L-6 -25L10 -25L12 -8Z', '#8b8f94'); ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.beginPath(); [-20, -16, -12].forEach(function (y) { ctx.moveTo(-7, y); ctx.lineTo(10, y); }); ctx.stroke();
+    blob('M-6 -26C-2 -36 12 -38 22 -40C22 -33 14 -26 6 -24Z', K.ACCENT); blob('M-46 -20C-42 -31 -28 -31 -20 -27L-8 -24L-12 -19L-24 -21C-32 -24 -40 -22 -46 -20Z', K.ACCENT);
+    ball(25, -43, 4.500, 4.500, '#ffe08a', 0, 1.3); // lamp
+    tube([[19, -50], [15, -72], [8, -75]], 1.300, '#c9ced3'); // bars
+    // flag on the back
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(-40, -24); ctx.lineTo(-48, -70); ctx.stroke();
+    var f = Math.sin(t * 11) * 2; blob('M-48 -70C-56 ' + (-72 + f) + ' -64 ' + (-66 - f) + ' -73 ' + (-67 + f) + 'L-71 ' + (-55 + f) + 'C-62 ' + (-55 - f) + ' -54 ' + (-60 + f) + ' -46 -58Z', K.ACCENT, 1.3); mit(-68, -58 + f * .5, 6.500, '#fff', -.06);
+    // rider
+    tube([[-18, -31], [-34, -27 + f]], 1.100, P2); tube([[-14, -29], [4, -30], [13, -13]], 5, P); ball(16, -10, 6.500, 4, P, .1); // leg on the peg
+    tube([[-6, -51], [2, -60], [8, -74]], 3.300, P2);
+    blob('M-28 -31C-31 -46 -22 -59 -11 -59C1 -59 6 -46 3 -33C1 -24 -26 -23 -28 -31Z', '#e6e6e6'); mit(-21, -36, 9.500, K.ACCENT, .03);
+    ctx.save(); ctx.translate(-6, -70); ctx.rotate(-m.wheelie * .4 + Math.sin(t * 2.600) * .03);
+    var up = m.wheelie * 26, s = Math.sin(t * 4) * 2; // trunk
+    ctx.beginPath(); ctx.moveTo(9, -5); ctx.bezierCurveTo(22, -4, 25, 6 - up * .4, 24, 14 - up * 1.1 + s); ctx.bezierCurveTo(24, 19 - up * 1.4 + s, 30, 20 - up * 1.8 + s, 33, 15 - up * 2 + s); ctx.lineTo(38, 18 - up * 2 + s); ctx.bezierCurveTo(33, 28 - up * 1.8 + s, 17, 27 - up * 1.2 + s, 16.500, 15 - up * .7 + s); ctx.quadraticCurveTo(15, 8, 6, 9); ctx.closePath();
+    ctx.fillStyle = P; ctx.fill(); ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; ctx.stroke();
+    ball(0, -1, 16, 14.500, P); ctx.fillStyle = P; ctx.beginPath(); ctx.ellipse(11, 1, 5, 6, 0, 0, 7); ctx.fill();
+    blob('M10 8C13 10 17 10 20 8C18 13 12 14 8 11Z', '#fff', 1.1); dot(9, -3, 1.800); ball(6, 4, 2.800, 1.800, '#ee6f9f', 0, 0);
+    blob('M-15 -6C-15 -18 -6 -21 1 -20C10 -19 15 -13 14.500 -8C6 -11 -6 -10 -15 -6Z', K.ACCENT); mit(-5.500, -11.500, 6, '#fff', -.1); // helmet
+    ctx.save(); ctx.translate(-4, -2); ctx.rotate(Math.sin(t * 5) * .09 + m.wheelie * .3); blob('M2 -7C-6 -14 -20 -12 -22 0C-23 11 -14 18 -6 14C0 11 4 2 2 -7Z', P); blob('M-3 -4C-9 -8 -17 -6 -18 1C-18 8 -12 12 -7 9C-3 6 -1 1 -3 -4Z', '#fbd0e0', 0); ctx.restore();
+    ctx.restore();
+    tube([[-12, -50], [-1, -52], [9, -75]], 3.800, P); ball(9, -76, 4.200, 3.800, P, 0, 1.3);
+    ctx.restore();
+    if (m.wheelie > .2) { ctx.strokeStyle = K.ACCENT; ctx.lineWidth = 1.8; ctx.beginPath(); [[32, -106, 5, -5], [38, -98, 7, -1], [26, -110, 1, -7]].forEach(function (q) { ctx.moveTo(q[0] - 4, q[1]); ctx.lineTo(q[0] - 4 + q[2], q[1] + q[3]); }); ctx.stroke(); }
+  }
+
   /* ── motion ── */
   var W = 0, scale = 1, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true, shown = -1;
-  var air = 0, vy = 0, crouch = 0, puffs = [], played = false, tricks = 0, trick = '', tagText = '', tagUntil = 0, VY = 290, GRAV = 730;
-  function beaverX() { return Math.max(92, Math.min(W * .3, 470)); }
-  function place() { return ((dist + beaverX()) % LAP + LAP) % LAP; }
-  function up() { return air > 0 || vy > 0; }
-  function hop(name) { trick = name; vy = VY; air = .01; crouch = 0; puff(2); }
-  // taps go ollie, kickflip, ollie, kickflip
-  function press() {
-    if (!up()) { hop(tricks++ % 2 ? 'kickflip' : 'ollie'); tagText = trick; tagUntil = clock + 1.1; }
-    played = true; if (!reduce) wake();
+  var puffs = [], played = false;
+  // off: how far behind the beaver. back, front: where its wheels or feet are, so they clear the gaps. T, h: a jump's length (s) and height
+  function member(o) { o.air = o.vy = o.g = o.k = o.roll = o.spin = o.tilt = o.wheelie = o.crouch = o.flip = 0; o.turn = 1; o.trick = ''; o.act = -1; o.wait = -1; o.count = 0; o.until = 0; return o; }
+  var crew = [
+    member({ off: 306, back: 34, front: 48, T: 1.12, h: 40, top: 112, tricks: ['wheelie'] }),
+    member({ off: 198, back: 14, front: 14, T: .76, h: 38, top: 94, tricks: ['360'] }),
+    member({ off: 110, back: 14, front: 14, T: .76, h: 44, top: 84, tricks: ['front flip'] }),
+    member({ off: 0, back: 19, front: 19, T: .8, h: 57, top: 88, tricks: ['ollie', 'kickflip'] })
+  ], lead = crew[3];
+  function leadX() { return W < 780 ? Math.max(352, W * .74) : Math.max(400, Math.min(W * .36, 600)); }
+  function place(m) { return ((dist + leadX() - (m ? m.off : 0)) % LAP + LAP) % LAP; }
+  function hop(m, name) { m.g = 8 * m.h / (m.T * m.T); m.vy = m.v0 = 4 * m.h / m.T; m.air = .01; m.crouch = 0; m.trick = name || ''; m.wheelie *= .5; m.act = -1; puff(m, 2); }
+  function perform(m) {
+    if (m.air > 0 || m.act >= 0) return;
+    var name = m.tricks[m.count++ % m.tricks.length]; m.name = name; m.until = clock + 1.2;
+    if (name === 'wheelie') m.act = 0; else hop(m, name);
   }
-  function puff(n) { for (var i = 0; i < n; i++) puffs.push({ x: dist + beaverX() - 22 + i * 18, r: 2 + Math.random() * 2, t: 0 }); }
-  function overGap(x) { return GAPS.some(function (g) { return x > g[0] - 19 && x < g[1] + 17; }); }
-  function atCone(x) { return CONES.some(function (c) { return x > c - 42 && x < c + 26; }); }
+  function press(e) {
+    played = true;
+    var x = e && e.clientX !== undefined ? (e.clientX - canvas.getBoundingClientRect().left) / scale : -1, near = x < 0 ? [] : crew.filter(function (m) { return Math.abs(leadX() - m.off - x) < 46; });
+    if (near.length) perform(near[near.length - 1]);
+    else crew.forEach(function (m) { m.wait = m.off / 306 * .55; }); // everyone, one after another
+    if (!reduce) wake();
+  }
+  function puff(m, n) { for (var i = 0; i < n; i++) puffs.push({ x: dist + leadX() - m.off - m.back + i * (m.back + m.front) / 2, r: 2 + Math.random() * 2, t: 0 }); }
+  function overGap(m, x) { return GAPS.some(function (g) { return x > g[0] - m.front && x < g[1] + m.back; }); }
+  function atCone(m, x) { return CONES.some(function (c) { return x > c - m.front - 24 && x < c + m.back + 8; }); }
+  function move(m, dt) {
+    var here = place(m), next = here + vel * dt * 2;
+    m.roll += vel * dt;
+    if (m.wait >= 0 && (m.wait -= dt) < 0) { m.wait = -1; perform(m); }
+    if (!(m.air > 0) && vel > 0 && (overGap(m, next) || (goal === null && atCone(m, next)))) hop(m); // nobody rides off the edge
+    if (m.air > 0) {
+      m.air += m.vy * dt; m.vy -= m.g * dt; m.k = Math.max(0, Math.min(1, (1 - m.vy / m.v0) / 2));
+      if (m.air < 5 && m.vy < 0 && overGap(m, here)) { m.vy = m.v0 * .4; m.air = Math.max(m.air, .5); }
+      if (m.air <= 0) { m.air = m.vy = m.k = 0; m.crouch = 1; m.trick = ''; puff(m, 3); }
+    }
+    m.crouch *= Math.pow(.002, dt);
+    var s = Math.max(0, Math.min(1, (m.k - .1) / .75)), e = s * s * (3 - 2 * s);
+    m.spin = m.trick === 'front flip' ? e * Math.PI * 2 : 0;
+    m.turn = m.trick === '360' ? Math.cos(e * Math.PI * 2) || .01 : 1; if (Math.abs(m.turn) < .12) m.turn = m.turn < 0 ? -.12 : .12;
+    m.flip = m.trick === 'kickflip' ? Math.max(0, Math.min(1, (m.k - .16) / .62)) : 0;
+    m.tilt = m.air > 0 ? (m.k - .5) * .34 : 0;
+    if (m.act >= 0) { m.act += dt; var w = m.act / 1.5; m.wheelie = w < 1 ? Math.sin(Math.min(1, w * 3) * Math.PI / 2) * .5 * (w > .7 ? Math.cos((w - .7) / .3 * Math.PI / 2) : 1) : 0; if (w >= 1) { m.act = -1; puff(m, 2); } }
+    else m.wheelie *= Math.pow(.001, dt);
+  }
 
   function size() {
     if (!canvas.clientWidth) return; // hidden when a phone is on its side
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var before = W ? place() : LA;
+    var before = W ? place() : LA + 40;
     W = canvas.clientWidth;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); scale = canvas.clientHeight / H; W /= scale;
-    dist = before - beaverX();
+    dist = before - leadX();
     draw();
   }
 
@@ -289,13 +423,13 @@
     ctx.strokeStyle = '#8f8f8f'; ctx.lineWidth = 1.3;
     puffs.forEach(function (q) { ctx.globalAlpha = 1 - q.t / .5; ctx.beginPath(); ctx.arc(q.x - dist, DECK - 3 - q.t * 12, q.r + q.t * 9, 0, 7); ctx.stroke(); });
     ctx.globalAlpha = 1;
-    var bx = beaverX(), k = up() ? (1 - vy / VY) / 2 : 0; // k runs 0 to 1 over a jump
-    // the tail pops, the nose comes up, then it levels out over the top
-    var tilt = up() ? (k < .5 ? -.5 * Math.sin(k * 2 * Math.PI) : .16 * Math.sin((k - .5) * 2 * Math.PI)) : Math.sin(clock * 9) * .008;
-    var flip = up() && trick === 'kickflip' ? Math.max(0, Math.min(1, (k - .16) / .62)) : 0;
-    beaver(bx, clock, dist, air, tilt, up() ? .5 * Math.sin(k * Math.PI) : crouch, flip);
-    if (clock < tagUntil) label(bx, DECK - air - 88 - Math.sin(flip * Math.PI) * 9, tagText);
-    else if (!played && !up() && !canvas.hasAttribute('data-quiet') && !root.contains('load')) label(bx, DECK - 84, coarse ? 'tap for a trick' : 'space for a trick');
+    var bx = leadX();
+    [elephant, bear, fox].forEach(function (who, i) { var m = crew[i]; ctx.save(); ctx.translate(bx - m.off, DECK - m.air); ctx.lineCap = ctx.lineJoin = 'round'; who(m, clock); ctx.restore(); });
+    // the beaver's tail pops the board, the nose comes up, then it levels out over the top
+    var k = lead.k, tilt = lead.air > 0 ? (k < .5 ? -.5 * Math.sin(k * 2 * Math.PI) : .16 * Math.sin((k - .5) * 2 * Math.PI)) : Math.sin(clock * 9) * .008;
+    beaver(bx, clock, dist, lead.air, tilt, lead.air > 0 ? .5 * Math.sin(k * Math.PI) : lead.crouch, lead.flip);
+    crew.forEach(function (m) { if (clock < m.until) label(bx - m.off, DECK - m.air - m.top - Math.sin(m.flip * Math.PI) * 9, m.name); });
+    if (!played && !(lead.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) label(bx, DECK - 88, coarse ? 'tap us' : 'space, or tap us');
     if (milesEl) {
       var m = Math.round(Math.max(0, Math.min(1, (place() - LA) / (MIT - LA))) * MILES);
       if (m !== shown) { shown = m; milesEl.textContent = m.toLocaleString('en-US'); }
@@ -314,19 +448,12 @@
     var dt = Math.min((now - last) / 1000, .05); last = now; clock += dt;
     var want = SPEED;
     if (goal !== null) {
-      var left = goal - (dist + beaverX());
+      var left = goal - (dist + leadX());
       if (Math.abs(left) < 6) { goal = null; vel = SPEED; } else want = Math.max(-1300, Math.min(1300, left * 2.2));
     }
     vel += (want - vel) * Math.min(1, dt * (goal !== null ? 6 : 3));
     dist += vel * dt;
-    var here = place(), next = here + vel * dt * 2;
-    if (!up() && (overGap(next) || (goal === null && atCone(next)))) { vel = Math.max(vel, SPEED); hop('ollie'); } // never rides off the edge
-    if (up()) {
-      air += vy * dt; vy -= GRAV * dt;
-      if (air < 6 && vy < 0 && overGap(here)) vy = 130;
-      if (air <= 0) { air = 0; vy = 0; crouch = 1; puff(3); }
-    }
-    crouch *= Math.pow(.002, dt);
+    crew.forEach(function (m) { move(m, dt); });
     puffs = puffs.filter(function (q) { q.t += dt; return q.t < .5; });
     draw(); go();
   }
@@ -334,8 +461,8 @@
   function wake() { last = performance.now(); go(); }
 
   function travel(to) {
-    var target = Math.floor((dist + beaverX()) / LAP) * LAP + to;
-    if (reduce) { dist = target - beaverX(); draw(); return; }
+    var target = Math.floor((dist + leadX()) / LAP) * LAP + to;
+    if (reduce) { dist = target - leadX(); draw(); return; }
     goal = target; wake();
   }
   document.querySelectorAll('[data-travel]').forEach(function (b) {
