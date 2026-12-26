@@ -6,29 +6,26 @@ from `main` at https://michaeltarekegn.com.
 | File | Purpose |
 |---|---|
 | `film/` | Work-in-progress cinematic version at /film/: CRT boot terminal (`boot.js`), WebGL particle stage (`engine.js`), scroll chapters (`story.js`, `film.css`) |
-| `index.html` | Home: hero, Now (updates), about, collapsible timeline and awards, selected research, projects. Also the canonical copy of the shared head, header and footer (see below) |
-| `projects.html` | Full list of research, experience and projects |
+| `index.html`, `home.css`, `home.js` | Home: a one-screen intro. Links with `data-card` show a preview card on hover, links with `data-tray` open a tile menu (the matching `#tray-*` block). `data-w` is the number under each link; keep them adding up to 1 |
+| `scene.js` | The skating beaver along the bottom of the home page (canvas) |
+| `sketch.js` | Shared pen: every drawing in the scene and the preview cards |
+| `projects.html` | Full list of research, experience, projects and honors. Canonical copy of the shared head, header and footer |
 | `paper-*.html`, `project-*.html` | Detail pages |
 | `resume.pdf` | Resume, linked from the nav and the home page |
-| `style.css` | All styles, light and dark themes, `@font-face` for the self-hosted fonts |
-| `site.js` | Theme toggle, animated folds, "Now" list folding, header hairline on scroll |
+| `style.css` | Styles for the inner pages (light only) |
+| `site.js` | Inner pages: header hairline on scroll, resume picker |
 | `theme-init.js` | Tiny synchronous script in `<head>` that applies the saved/preferred theme before first paint |
-| `fonts/` | Self-hosted woff2 (latin subset): Google Sans Flex at 400/500/600 (the one sans, used everywhere) and JetBrains Mono (variable; only link chips and code) |
+| `fonts/` | Self-hosted woff2: Averia Serif Libre (text) and JetBrains Mono (small labels). Google Sans Flex is only used by `film/` |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |
 | `robots.txt`, `sitemap.xml` | Crawler hints. **Update `sitemap.xml` by hand** when you add or remove a top-level page |
 | `home.html`, `awards.html`, `connect.html`, `essays/` (to Substack) | Redirect stubs so old shared links still resolve |
 
-After editing CSS or JS, bump the `?v=` query on the `style.css`, `site.js` and
-`theme-init.js` references (and `<meta name="build">`) so browsers fetch the new copy.
-
-## Adding an update to "Now"
-
-In `index.html`, copy an `<li>` in the `ol.updates` list and paste it at the top.
-Only the newest five show; `site.js` folds the rest behind a "Show older" button.
+After editing CSS or JS, bump the `?v=` query on the stylesheet and script
+references (and `<meta name="build">`) so browsers fetch the new copy.
 
 ## Shared head, header and footer
 
-`index.html` holds the canonical copies of:
+`projects.html` holds the canonical copies of:
 
 - everything between `<!-- shared-head:start -->` and `<!-- shared-head:end -->`
 - `<header class="site-header wrap">…</header>`

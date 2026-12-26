@@ -1,0 +1,172 @@
+/* Home page: hover focus, preview cards, the tile menus and the detection box. */
+(function () {
+  var stage = document.querySelector('.stage'), card = document.querySelector('.card');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.lk'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var active = null, tray = null, closing = 0, raf = 0, touch = false;
+
+  /* ── attention weights ── */
+  var rest = links.map(function (a) { return parseFloat(a.getAttribute('data-w')); });
+  var now = rest.slice();
+  var labels = links.map(function (a) {
+    var s = document.createElement('span');
+    s.className = 'lk-w'; s.setAttribute('aria-hidden', 'true');
+    a.querySelector('.lk-t').appendChild(s);
+    return s;
+  });
+  function show() { labels.forEach(function (s, i) { s.textContent = now[i].toFixed(2).replace(/^0/, ''); }); }
+  function attend(link) {
+    var k = links.indexOf(link);
+    var goal = rest.map(function (w, i) { return k < 0 ? w : i === k ? .92 : .08 * w / (1 - rest[k]); });
+    cancelAnimationFrame(raf);
+    if (reduce) { now = goal; show(); return; }
+    var from = now.slice(), t0 = performance.now();
+    (function step(t) {
+      var p = Math.max(0, Math.min(1, (t - t0) / 320)), e = 1 - Math.pow(1 - p, 3);
+      now = from.map(function (v, i) { return v + (goal[i] - v) * e; });
+      show();
+      if (p < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  show();
+
+  /* ── preview cards ── */
+  var drawn = {};
+  function picture(key) {
+    if (drawn[key]) return drawn[key];
+    var el;
+    if (key === 'miyagi') {
+      el = new Image(); el.src = 'icons/miyagi-card.webp'; el.alt = '';
+    } else {
+      var NS = 'http://www.w3.org/2000/svg', pen = window.Sketch.Pen(key.length * 31 + 5);
+      window.Sketch.cards[key](pen);
+      el = document.createElementNS(NS, 'svg'); el.setAttribute('viewBox', '0 0 240 126');
+      pen.ops.forEach(function (o) {
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', o.d); p.setAttribute('fill', o.f || 'none'); p.setAttribute('stroke', o.s || 'none');
+        p.setAttribute('stroke-width', o.w); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+        el.appendChild(p);
+      });
+    }
+    return (drawn[key] = el);
+  }
+
+  // centre a popup on the link, keep it on screen, and flip it under the link when there's no room above
+  function place(el, link, gap) {
+    var s = stage.getBoundingClientRect(), r = link.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 8));
+    var below = r.top - h - gap < 4;
+    el.classList.toggle('below', below);
+    el.style.left = (x - s.left) + 'px';
+    el.style.top = ((below ? r.bottom + gap + 8 : r.top - h - gap) - s.top) + 'px';
+  }
+
+  /* ── tile menus ── */
+  function tilesOf(t) { return Array.prototype.slice.call(t.querySelectorAll('.tile')); }
+  function pick(tile) {
+    tilesOf(tray).forEach(function (t) { t.classList.toggle('pick', t === tile); });
+    // keep long names inside the window
+    var name = tile.querySelector('.tile-name'), r = tile.getBoundingClientRect();
+    var mid = r.left + r.width / 2, half = name.offsetWidth / 2 + 10, vw = document.documentElement.clientWidth;
+    tile.style.setProperty('--nudge', Math.max(half - mid, Math.min(0, vw - half - mid)) + 'px');
+  }
+
+  function open(link) {
+    clearTimeout(closing);
+    if (active === link) return;
+    shut(true);
+    active = link;
+    link.classList.add('on'); stage.classList.add('busy');
+    attend(link);
+    var id = link.getAttribute('data-tray'), key = link.getAttribute('data-card');
+    if (id) {
+      tray = document.getElementById('tray-' + id);
+      tray.hidden = false;
+      link.setAttribute('aria-expanded', 'true');
+      var tiles = tilesOf(tray);
+      tiles.forEach(function (t, i) { t.classList.remove('pick'); t.style.setProperty('--i', i); });
+      // the row is one big tile wide plus the rest small, so measure it with one picked
+      tiles[0].classList.add('pick');
+      tray.style.minWidth = (tiles.length * 62 - 8 + 20 + 28) + 'px';
+      place(tray, link, -8);
+      pick(tiles[0]);
+    } else if (key) {
+      card.textContent = '';
+      card.appendChild(picture(key));
+      var p = document.createElement('p'); p.textContent = link.getAttribute('data-caption'); card.appendChild(p);
+      card.style.setProperty('--tilt', (links.indexOf(link) % 2 ? 1.2 : -1.2) + 'deg');
+      place(card, link, 10);
+      card.classList.add('on');
+    }
+  }
+  function shut(swap) {
+    clearTimeout(closing);
+    if (!active) return;
+    active.classList.remove('on');
+    if (tray) { tray.hidden = true; active.setAttribute('aria-expanded', 'false'); tray = null; }
+    card.classList.remove('on');
+    active = null;
+    if (!swap) { stage.classList.remove('busy'); attend(null); }
+  }
+  function later() { clearTimeout(closing); closing = setTimeout(shut, 160); }
+
+  document.addEventListener('pointerdown', function (e) {
+    touch = e.pointerType !== 'mouse';
+    if (active && !e.target.closest('.lk, .tray')) shut();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    touch = false;
+    if (e.key === 'Escape' && active) { var l = active; l.focus(); shut(); }
+  });
+
+  links.forEach(function (link) {
+    var menu = link.hasAttribute('data-tray');
+    if (menu) { link.setAttribute('aria-haspopup', 'true'); link.setAttribute('aria-expanded', 'false'); }
+    link.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(link); });
+    link.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') later(); });
+    link.addEventListener('focus', function () { if (link.matches(':focus-visible') && !touch) open(link); });
+    link.addEventListener('blur', function (e) { if (!tray || !tray.contains(e.relatedTarget)) { if (!touch) later(); } });
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (menu) {
+        e.preventDefault(); open(link);
+        if (e.detail === 0) tilesOf(tray)[0].focus(); // opened from the keyboard
+      } else if (touch && active !== link) { e.preventDefault(); open(link); } // first tap previews, second goes
+    });
+  });
+
+  document.querySelectorAll('.tray').forEach(function (t) {
+    t.addEventListener('pointerenter', function () { clearTimeout(closing); });
+    t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') later(); });
+    var tiles = tilesOf(t);
+    tiles.forEach(function (tile, i) {
+      tile.addEventListener('pointerenter', function () { if (tray === t) pick(tile); });
+      tile.addEventListener('focus', function () { clearTimeout(closing); if (tray === t) pick(tile); });
+      tile.addEventListener('blur', function (e) { if (!touch && !t.contains(e.relatedTarget)) later(); });
+      tile.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); tiles[(i + d + tiles.length) % tiles.length].focus(); }
+      });
+    });
+  });
+  window.addEventListener('resize', function () { shut(); });
+
+  /* ── the box around the name: the score settles on load, and hovering makes it guess again ── */
+  var box = document.querySelector('.box'), label = document.getElementById('box-label'), score = document.getElementById('box-score');
+  var guesses = [['researcher', .97], ['founder', .96], ['student', .98], ['michael', .99]], g = guesses.length - 1, timer = 0;
+  function settle(to) {
+    if (reduce) { score.textContent = to.toFixed(2); return; }
+    clearInterval(timer);
+    var n = 0;
+    timer = setInterval(function () {
+      n++;
+      var v = n >= 14 ? to : to - (1 - n / 14) * .5 * Math.random();
+      score.textContent = v.toFixed(2);
+      if (n >= 14) clearInterval(timer);
+    }, 45);
+  }
+  function guess(i) { g = i; label.textContent = guesses[i][0]; settle(guesses[i][1]); }
+  settle(.99);
+  box.addEventListener('pointerenter', function () { guess((g + 1) % guesses.length); });
+  box.addEventListener('pointerleave', function () { setTimeout(function () { if (!box.matches(':hover')) guess(guesses.length - 1); }, 900); });
+})();
