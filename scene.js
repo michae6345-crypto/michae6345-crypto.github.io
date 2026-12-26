@@ -170,7 +170,7 @@
 
   /* ── motion ── */
   var W = 0, scale = 1, dpr = 1, dist = 0, vel = SPEED, goal = null, last = 0, clock = 0, raf = 0, visible = true, shown = -1;
-  var stride = 0, air = 0, vy = 0, puffs = [], played = false, roar = 0, roaring = 0, pending = false, VY = 350, GRAV = 760;
+  var stride = 0, air = 0, vy = 0, puffs = [], played = false, roar = 0, roaring = 0, pending = false, VY = 240, GRAV = 520;
   function lionX() { return Math.max(100, Math.min(W * .3, 470)); }
   function place() { return ((dist + lionX()) % LAP + LAP) % LAP; }
   function up() { return air > 0 || vy > 0; }
@@ -203,8 +203,8 @@
     ctx.strokeStyle = '#8f8f8f'; ctx.lineWidth = 1.3;
     puffs.forEach(function (q) { ctx.globalAlpha = 1 - q.t / .5; ctx.beginPath(); ctx.arc(q.x - dist, DECK - 3 - q.t * 12, q.r + q.t * 9, 0, 7); ctx.stroke(); });
     ctx.globalAlpha = 1;
-    var bx = lionX(), fly = up() ? Math.min(1, air / 12) * (vy > -200 ? 1 : Math.max(.25, 1 - (-vy - 200) / 190)) : 0;
-    lion(bx, DECK - air, up() ? -vy / 1300 : Math.cos(stride) * .045 * (1 - roar), stride, fly, clock, roar < .01 ? 0 : roar);
+    var bx = lionX(), fly = up() ? Math.min(1, air / 12) * (vy > -140 ? 1 : Math.max(.25, 1 - (-vy - 140) / 130)) : 0;
+    lion(bx, DECK - air, up() ? -vy / 900 : Math.cos(stride) * .045 * (1 - roar), stride, fly, clock, roar < .01 ? 0 : roar);
     if (!played && !up() && !canvas.hasAttribute('data-quiet') && !root.contains('load')) label(bx + 8, DECK - 96, coarse ? 'tap to leap' : 'space to leap');
     if (milesEl) {
       var m = Math.round(Math.max(0, Math.min(1, (place() - LA) / (MIT - LA))) * MILES);
@@ -235,7 +235,7 @@
     if (!up() && overGap(here + vel * dt * 2 + 8)) leap(); // never puts a paw wrong
     if (up()) {
       air += vy * dt; vy -= GRAV * dt;
-      if (air < 6 && vy < 0 && overGap(here)) vy = 190;
+      if (air < 6 && vy < 0 && overGap(here)) vy = 130;
       if (air <= 0) { air = 0; vy = 0; puff(3); if (pending && goal === null) roaring = 1.25; pending = false; }
     }
     puffs = puffs.filter(function (q) { q.t += dt; return q.t < .5; });
