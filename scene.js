@@ -7,7 +7,7 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d'), root = document.documentElement.classList, milesEl = document.getElementById('miles');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
-  var H = 250, LAP = 2720, LA = 60, MIT = 2460, SPEED = 118, MILES = 2589, ACCENT = '#a31f34';
+  var H = 250, LAP = 2720, LA = 60, MIT = 2460, SPEED = 225, MILES = 2589, ACCENT = '#a31f34';
 
   var me = document.currentScript, tag = me && me.src.indexOf('?') > 0 ? me.src.slice(me.src.indexOf('?')) : '';
   var Crew = window.Crew = window.Crew || {};
