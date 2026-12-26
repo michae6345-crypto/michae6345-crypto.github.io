@@ -1,6 +1,6 @@
 % Michael Tarekegn - resume, in the style of Jake's Resume (Jake Gutierrez, MIT license)
 % Build:  ./resume/build.sh   (tectonic + metadata scrub -> ../resume.pdf)
-\ifdefined\longversion\documentclass[letterpaper,11pt]{article}\else\documentclass[letterpaper,10pt]{article}\fi
+\documentclass[letterpaper,11pt]{article}
 
 \usepackage{latexsym}
 \ifdefined\XeTeXversion\usepackage{fontspec}\fi % Latin Modern OTF: same look, much smaller PDF
@@ -56,8 +56,8 @@
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt,parsep=0pt,topsep=2pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=2.5pt,parsep=0pt,topsep=3pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
 \newif\iflong \ifdefined\longversion\longtrue\fi
 \newcommand{\me}{\textbf{M.~Tarekegn}}
 
@@ -74,7 +74,7 @@
 \iflong
 \section{Summary}
   \begin{itemize}[leftmargin=0.15in, label={}, topsep=2pt]
-    \small{\item Y Combinator Fellow building miyagi, an environment-native AI tutor. Four 2026 papers across ML theory, scientific ML and LLM attribution, including a NeurIPS workshop poster and an IEEE BigData Best Paper Finalist. Three hackathon wins in 2026.}
+    \small{\item Y Combinator Fellow. Four 2026 papers across ML theory, scientific ML and LLM attribution, including a NeurIPS workshop poster and an IEEE BigData Best Paper Finalist. Three hackathon wins in 2026.}
   \end{itemize}
 \fi
 \section{Education}
@@ -86,7 +86,7 @@
       {Los Angeles Center for Enriched Studies}{Los Angeles, CA}
       {GPA 5.44 W $|$ SAT 1530}{Expected June 2027}
       \resumeItemListStart
-        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, Physics for Engineers and Scientists I, AP Statistics\iflong, Symbolic Logic\fi}
+        \resumeItem{Coursework: AP CS A, Artificial Intelligence, AP Calculus BC, AP Statistics\iflong, Physics for Engineers and Scientists I, Symbolic Logic\fi}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -95,14 +95,14 @@
     \resumeProjectHeading
       {\textbf{\normalsize Y Combinator Fellow}}{2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Building miyagi (\href{https://miyagi.study}{miyagi.study}), an environment-native AI tutor; won SanD Hacks 2026}
+        \resumeItem{Received \$50K investment to build the future of AI education}
       \resumeItemListEnd
     \resumeSubheading
       {Cal State LA}{2026}
-      {ML Researcher, NASA-funded air quality project (Dr.\ Mohammad Pourhomayoun)}{Los Angeles, CA}
+      {ML Researcher, NASA-funded air quality project}{Los Angeles, CA}
       \resumeItemListStart
-        \resumeItem{Built a Python pipeline joining air-quality and asthma ER records across 52 California counties (2016--2023)}
-        \resumeItem{Benchmarked random forest against LSTM forecasters for daily ER visits; paper accepted to CSCI 2026 (Springer Nature)}
+        \resumeItem{Joined air-quality and asthma ER records across 52 California counties}
+        \resumeItem{Benchmarked random forest against LSTM forecasters for daily ER visits}
 \iflong
         \resumeItem{Trained spatiotemporal models that forecast both air quality and asthma ER visits from environmental data and recent visit history}
 \fi
@@ -111,16 +111,15 @@
       {UCLA Department of Mathematics}{Sep 2025 -- Aug 2026}
       {Math and ML Researcher}{Los Angeles, CA}
       \resumeItemListStart
-        \resumeItem{Classified the critical points and saddles of linear self-attention under cross-entropy loss via Hessian eigenvalue analysis}
-        \resumeItem{Derived analytic Q/K/V gradients; verified a closed-form critical point in NumPy over 1,000 random trials per setting}
-        \resumeItem{Presented the results to UCLA mathematics faculty}
+        \resumeItem{Classified the critical points of linear self-attention under cross-entropy loss}
+        \resumeItem{Verified a closed-form critical point in NumPy over 1,000 random trials per setting}
       \resumeItemListEnd
     \resumeSubheading
       {Algoverse AI Research}{Aug 2025 -- Sep 2026}
       {ML Researcher}{Remote}
       \resumeItemListStart
-        \resumeItem{Built a PyTorch harness crossing FP32/FP64 with Adam/L-BFGS, incl.\ mid-training switches, on four PDEs: 40 H100 runs}
-        \resumeItem{FP64 cut L-BFGS error by up to 17.7$\times$ while moving Adam's by at most 1.25$\times$; poster at the NeurIPS 2026 OPT workshop}
+        \resumeItem{Tested FP32/FP64 precision with Adam and L-BFGS on four PDEs across 40 H100 runs}
+        \resumeItem{FP64 cut L-BFGS error by up to 17.7$\times$ but moved Adam's by at most 1.25$\times$}
 \iflong
         \resumeItem{Separated optimizer from precision across 8 configurations on Allen-Cahn, wave, reaction and Burgers equations}
         \resumeItem{Every low-error run finished in L-BFGS; FP32 Adam then FP64 L-BFGS beat full FP64 L-BFGS on 3 of 4 benchmarks}
@@ -129,7 +128,7 @@
   \resumeSubHeadingListEnd
 
 \section{Publications}
-  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=2pt]
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, parsep=0pt, topsep=3pt]
     \small{
     \item \me\ et al. ``Optimizer or Precision? Understanding Optimizer--Precision Interactions in PINNs.'' \textit{NeurIPS 2026 OPT Workshop}, poster.
     \item K.~Williams, A.~Tunyan, \me, M.~Pourhomayoun. ``Predicting Daily Asthma Emergency Department Visits Using Environmental Data and Recent Visit History: A Comparison of Random Forest and LSTM Models.'' \textit{CSCI 2026, Springer Nature}.
@@ -138,22 +137,15 @@
     }
   \end{itemize}
 
+\iflong\newpage\fi
 \section{Projects}
   \resumeSubHeadingListStart
-\iflong
-    \resumeProjectHeading
-      {\textbf{miyagi} $|$ \emph{Python, FastAPI, WebSockets, Claude, Gemini}}{Winner, SanD Hacks 2026}
-      \resumeItemListStart
-        \resumeItem{Built the engine for a desktop tutor that splits YouTube tutorials into steps and waits until it sees each step work, reading the screen via Apple Vision OCR at 0.3 s per frame}
-        \resumeItem{Generated lessons live in 24 to 65 s; all 43 step titles across five test tutorials matched their transcripts}
-      \resumeItemListEnd
-\fi
     \resumeProjectHeading
       {\textbf{Hivemind} $|$ \emph{TypeScript, Next.js, Postgres, GitHub Actions}}{Winner, Lemma Track, SEP Hacks @ USC}
       \resumeItemListStart
-        \resumeItem{Shared memory for a team's AI coding agents: correct one and they all learn it. Built the learning engine and integrations}
-        \resumeItem{Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory}
+        \resumeItem{Built shared memory for a team's AI coding agents: correct one and they all learn it}
 \iflong
+        \resumeItem{Wrote a code-graded eval that counts how often agents break team conventions with and without shared memory}
         \resumeItem{Result: agents broke the team's unwritten rules in 22 of 36 runs without Hivemind and 0 of 36 with it}
         \resumeItem{Claude Haiku filters, merges and checks lessons by confidence; approved lessons load into Claude Code, Cursor, Codex, Copilot and Gemini CLI}
 \fi
@@ -161,7 +153,7 @@
     \resumeProjectHeading
       {\textbf{Monte} $|$ \emph{TypeScript, Next.js, Plaid, Supabase}}{1st Place, Finance Track, ACM@USC TrojanHacks}
       \resumeItemListStart
-        \resumeItem{Built the backend and a seeded Monte Carlo engine that picks the best card per transaction, net of fees and interest}
+        \resumeItem{Built a Monte Carlo engine that picks the best card per purchase, net of fees and interest}
 \iflong
         \resumeItem{Resampled a user's own months into 1,000 simulated years; a linear program checks greedy routing against the true optimum under spending caps}
         \resumeItem{Built the Plaid integration and test suite; every dollar traces to a published card rule, and the AI never does the math}
@@ -170,16 +162,11 @@
   \resumeSubHeadingListEnd
 
 \section{Awards}
-  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=2pt]
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=3pt]
     \small{
-    \item \textbf{Y Combinator Fellow} (2026)
-    \item \textbf{Winner, SanD Hacks 2026} (miyagi) \,$\cdot$\, \textbf{Top 8}, Citadel Securities Terminal High School Competition
-\iflong
-    \item \textbf{Best Paper Finalist}, IEEE BigData 2026 High School Symposium, top 12 of 130 papers
-    \item \textbf{3rd Place}, Young Coders' Sphere Code for Transportation Challenge
-    \item \textbf{Runner-up}, Warren Christopher Scholarship, O'Melveny \& Myers (regional, 10th grade)
-    \item College Board National First-Generation Recognition Award (2025)
-\fi
+    \item \textbf{Winner}, SanD Hacks 2026
+    \item \textbf{Winner, Lemma Track}, SEP Hacks @ USC
+    \item \textbf{1st Place, Finance Track}, ACM@USC TrojanHacks
     }
   \end{itemize}
 
