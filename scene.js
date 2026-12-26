@@ -97,10 +97,54 @@
   function warm(valley) {
     if (!warmed && valley && W) {
       warmed = 1;
-      if (reduce || !valley.warm) warmed = 2;
+      if (reduce || sheet || !valley.warm) warmed = 2;
       else [0, 1, 2, 3].forEach(function (i) { Crew.slow(function () { if (i < 3) valley.warm(ctx, W, dist, i); else { warmed = 2; if (!root.contains('load')) draw(); } }); });
     }
     return warmed === 2;
+  }
+
+  /* ── phones ── The hills, the grass and the blades in front are still pictures, each row its own layer that the graphics chip
+     slides along. Only the rider is drawn again for every frame. */
+  var sheet = null, rows = null, building = false;
+  if (coarse && !reduce) {
+    sheet = document.createElement('div'); sheet.className = 'scene layers';
+    canvas.parentNode.insertBefore(sheet, canvas); sheet.appendChild(canvas); canvas.className = 'rider';
+  }
+  function row(strip, before, speed) {
+    var el = document.createElement('div'), r = { el: el, speed: speed, bits: [], loop: strip.w * strip.tiles.length, x: null };
+    el.className = 'row'; sheet.insertBefore(el, before);
+    strip.tiles.forEach(function (c, i) { hang(r, c, i * strip.w, strip.top, strip.wide, strip.h); });
+    return r;
+  }
+  function hang(r, c, x, y, w, h) {
+    c.style.width = w * scale + 'px'; c.style.height = h * scale + 'px'; c.style.top = y * scale + 'px';
+    r.el.appendChild(c); r.bits.push({ c: c, x: x, w: w, lap: -1 });
+  }
+  function build(valley, ground) {
+    var g, at = W, d = window.devicePixelRatio || 1, fit = function (n) { return Math.round(n * scale) / scale; }, made = [];
+    building = true;
+    [0, 1, 2].forEach(function (n) { Crew.slow(function () { made[n] = valley.strip && valley.strip(n, at, dpr * scale, fit); }); });
+    Crew.slow(function () { g = ground.strips ? ground.strips() : null; });
+    Crew.slow(function () {
+      building = false;
+      if (at !== W || !g) { if (!g) rows = []; return; }
+      if (rows) rows.forEach(function (r) { r.el.remove(); });
+      rows = made.map(function (s, n) { return s && row(s, canvas, [.06, .14, .3][n]); }).filter(Boolean);
+      var hill = row(g.hill, canvas, 1), t = g.tree;
+      if (t) { hang(hill, t.c, t.x, t.y, t.w, t.h); hill.el.insertBefore(t.c, hill.el.firstChild); }
+      rows.push(hill);
+      if (g.blades.tiles.length) rows.push(row(g.blades, null, 1));
+      rows.wide = at; rows.px = Math.min(d, 3);
+      draw();
+    });
+  }
+  function slide(r) {
+    var d = ((dist * r.speed) % r.loop + r.loop) % r.loop, x = -Math.round(d * scale * rows.px) / rows.px;
+    r.bits.forEach(function (b) { // whatever has gone off the left end waits at the right
+      var lap = b.x + b.w <= d ? 1 : 0;
+      if (lap !== b.lap) { b.lap = lap; b.c.style.left = (b.x + lap * r.loop) * scale + 'px'; }
+    });
+    if (x !== r.x) { r.x = x; r.el.style.transform = 'translate3d(' + x + 'px,0,0)'; }
   }
 
   function draw() {
@@ -108,9 +152,15 @@
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
     ctx.clearRect(0, 0, W, H); ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1;
     var valley = up('valley'), ground = up('ground'), c = size1(), labels = [], broke = false;
-    if (valley && ground && warm(valley)) valley.draw(ctx, W, H, dist, clock); // the hills arrive with the grass that hides their feet
+    if (sheet) {
+      if (valley && ground && !building && (!rows || rows.wide && rows.wide !== W)) build(valley, ground);
+      if (!rows) return;
+      rows.forEach(slide);
+      if (valley && valley.birds) valley.birds(ctx, W, dist * .05, clock);
+      if (ground.flies) ground.flies(ctx, W, dist, clock);
+    } else if (valley && ground && warm(valley)) valley.draw(ctx, W, H, dist, clock); // the hills arrive with the grass that hides their feet
     if (ground) {
-      ground.draw(ctx, W, H, dist, clock);
+      if (!sheet) ground.draw(ctx, W, H, dist, clock);
       crew.forEach(function (m) {
         var who = up(m.who); if (!who) return;
         var x = at(m), b = Math.abs(who.back) * c, f = Math.abs(who.front) * c, yb = ground.y(dist + x - b), yf = ground.y(dist + x + f);
@@ -123,7 +173,7 @@
         else if (m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, (coarse ? 'tap ' : 'space, or tap ') + (solo ? 'me' : 'us')]);
       });
       if (broke) { canvas.width = canvas.width; draw(); return; } // one broken animal sits out, the rest ride on
-      ground.front(ctx, W, H, dist, clock);
+      if (!sheet) ground.front(ctx, W, H, dist, clock);
       labels.forEach(function (l) { label(l[0], l[1], l[2]); });
     }
     if (milesEl) {
@@ -142,7 +192,7 @@
     raf = 0;
     if (root.contains('load') && !root.contains('scene-in')) { // still hidden behind the load-in
       last = now; go();
-      if (!primed && warm(up('valley')) && up('ground') && crew.every(function (m) { return up(m.who); })) { // one unseen frame, so
+      if (sheet && !rows) { if (!building) draw(); } else if (!primed && warm(up('valley')) && up('ground') && crew.every(function (m) { return up(m.who); })) { // one unseen frame, so
         primed = true;
         Crew.slow(draw);
       } // the wipe starts with every picture already on the graphics card

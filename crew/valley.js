@@ -2,7 +2,7 @@
   'use strict';
   var Crew = window.Crew = window.Crew || {};
   var names = ['valley-far.webp', 'valley-mid.webp', 'valley-near.webp'], img = [], left = 3;
-  var V = Crew.valley = { ready: false, draw: draw, warm: warm };
+  var V = Crew.valley = { ready: false, draw: draw, warm: warm, strip: strip, birds: birds };
   names.forEach(function (n, i) {
     var m = img[i] = new Image();
     function ready() { V.ready = true; }
@@ -66,20 +66,23 @@
     for (a = -mod(i, tile); a < w; a += tile) g.drawImage(m, a, 0);
     ctx.drawImage(s, x - i, 0, W / FAR_Z, m.height, 0, FAR_Y, W, m.height * FAR_Z);
   }
-  function mids(ctx, W, d) {
-    var a = Math.floor((d - 340) / MID_GAP), b = Math.ceil((d + W + 340) / MID_GAP), i, r, s, z;
-    for (i = a; i <= b; i++) {
-      s = MID[mod(i, 2)]; r = hash(i, 1);
+  function mids(ctx, W, d, loop, gap) {   /* loop: repeat after this many hills */
+    gap = gap || MID_GAP;
+    var a = Math.floor((d - 340) / gap), b = Math.ceil((d + W + 340) / gap), i, r, s, z, n;
+    for (n = a; n <= b; n++) {
+      i = loop ? mod(n, loop) : n; s = MID[mod(i, 2)]; r = hash(i, 1);
       z = MID_Z * (0.9 + 0.22 * hash(i, 2));
-      hill(ctx, img[1], s[0], s[1], s[2], i * MID_GAP + (r - 0.5) * 90 - d, 112 + 8 * hash(i, 3), z, hash(i, 4) > 0.5);
+      hill(ctx, img[1], s[0], s[1], s[2], n * gap + (r - 0.5) * 90 - d, 112 + 8 * hash(i, 3), z, hash(i, 4) > 0.5);
     }
   }
-  function nears(ctx, W, d) {
-    var m = img[2], a = Math.floor((d - 460) / NEAR_GAP), b = Math.ceil((d + W + 460) / NEAR_GAP), pass, i, z;
-    for (pass = 0; pass < 2; pass++) for (i = a; i <= b; i++) {
+  function nears(ctx, W, d, loop, gap) {
+    gap = gap || NEAR_GAP;
+    var m = img[2], a = Math.floor((d - 460) / gap), b = Math.ceil((d + W + 460) / gap), pass, i, z, n;
+    for (pass = 0; pass < 2; pass++) for (n = a; n <= b; n++) {
+      i = loop ? mod(n, loop) : n;
       if (mod(i, 2) !== pass) continue;
       z = NEAR_Z * (0.9 + 0.24 * hash(i, 5));
-      hill(ctx, m, 0, m.width, m.height, i * NEAR_GAP + (hash(i, 6) - 0.5) * 110 - d, 126 + 9 * hash(i, 7) + pass * 4, z, hash(i, 8) > 0.5);
+      hill(ctx, m, 0, m.width, m.height, n * gap + (hash(i, 6) - 0.5) * 110 - d, 126 + 9 * hash(i, 7) + pass * 4, z, hash(i, 8) > 0.5);
     }
   }
 
@@ -97,11 +100,12 @@
     p.fillStyle = g;
     p.fillRect(0, 0, 128, 128);
   })();
-  function mist(ctx, W, d) {
-    var gap = 330, a = Math.floor((d - 260) / gap), b = Math.ceil((d + W + 260) / gap), i, w;
-    for (i = a; i <= b; i++) {
-      w = 260 + 200 * hash(i, 11);
-      ctx.drawImage(puff, i * gap + (hash(i, 12) - 0.5) * 160 - d - w / 2, 131 + 12 * hash(i, 13), w, 34);
+  function mist(ctx, W, d, loop, gap) {
+    gap = gap || 330;
+    var n, a = Math.floor((d - 260) / gap), b = Math.ceil((d + W + 260) / gap), i, w;
+    for (n = a; n <= b; n++) {
+      i = loop ? mod(n, loop) : n; w = 260 + 200 * hash(i, 11);
+      ctx.drawImage(puff, n * gap + (hash(i, 12) - 0.5) * 160 - d - w / 2, 131 + 12 * hash(i, 13), w, 34);
     }
   }
   /* three far birds that cross now and then */
@@ -122,6 +126,23 @@
       ctx.quadraticCurveTo(bx + s * 0.45, by - s * (0.45 + 0.2 * f), bx + s, by - s * (0.35 + 0.5 * f));
     }
     ctx.stroke();
+  }
+
+  /* For phones: row n (0 far, 1 mid with its mist, 2 near) as a loop of still pictures for scene.js to slide.
+     k: canvas pixels per unit. fit: turns a length into one that is a whole number of screen pixels. */
+  function strip(n, W, k, fit) {
+    if (!img[n]) return null;
+    var gap = n ? fit(n === 1 ? MID_GAP : NEAR_GAP) : 0, w = n ? gap : fit(img[0].width * FAR_Z / 2), count = n ? Math.max(4, 2 * Math.ceil((W / gap + 1) / 2)) : 2, i, c, g, tiles = [], z;
+    while (!n && w * count < W + w) count += 2;
+    for (i = 0; i < count; i++) {
+      c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.ceil((FOOT - TOP) * k); g = c.getContext('2d');
+      g.setTransform(c.width / w, 0, 0, k, 0, -TOP * k); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      if (!n) { z = img[0].width / (2 * w); g.drawImage(img[0], (i % 2) * w * z, 0, w * z, img[0].height, 0, FAR_Y, w, img[0].height * FAR_Z); }
+      else if (n === 1) { mids(g, w, i * w, count, gap); z = 2 * Math.round(count * gap / 660); mist(g, w, i * w, z, count * gap / z); }
+      else nears(g, w, i * w, count, gap);
+      tiles.push(c);
+    }
+    return { tiles: tiles, w: w, wide: w, top: TOP, h: c.height / k };
   }
 
   /* paint one row ahead of time */

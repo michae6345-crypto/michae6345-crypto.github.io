@@ -231,6 +231,28 @@
     ctx.restore();
   }
 
+  // For phones: the hill, the oak and the front row of blades as still pictures for scene.js to slide
+  function strips() {
+    var fronts = [], i, j, p, c, g, r = A.oak, tree = null;
+    for (i = 0; i < PARTS && bits; i++) {
+      c = document.createElement('canvas'); c.width = laps[i].width; c.height = laps[i].height; g = c.getContext('2d');
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      for (j = 0; j < plants.length * 2; j++) {
+        p = plants[j % plants.length]; var x = p.x + (j < plants.length ? 0 : LAP) - i * PART, lean = p.a * (Math.sin(p.x * .013) * .8 + Math.sin(p.p) * .35);
+        if (x < -20 || x > PART + PAD + 20) continue;
+        g.setTransform(p.f * S, 0, -lean * S, S, x * S, (p.y - TOP) * S);
+        g.drawImage(bits, p.r[0], p.r[1], p.r[2], p.r[3], -p.w / 2, -p.h, p.w, p.h);
+      }
+      fronts.push(c);
+    }
+    if (bits) {
+      tree = document.createElement('canvas'); tree.width = r[2]; tree.height = r[3];
+      tree.getContext('2d').drawImage(bits, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+      tree = { c: tree, x: OAK - r[2] / 4, y: y(OAK) + 6 - r[3] / 2, w: r[2] / 2, h: r[3] / 2 };
+    }
+    return { hill: { tiles: laps, w: PART, wide: PART + PAD, top: TOP, h: BASE - TOP }, blades: { tiles: fronts, w: PART, wide: PART + PAD, top: TOP, h: BASE - TOP }, tree: tree };
+  }
+
   // two pairs of butterflies, each keeping to its own patch: home x, height over the grass, phase, colour
   var FLIES = [[730, 34, 0, '#fbfaf2'], [752, 44, 2.1, '#f3dc83'], [1470, 32, 4, '#f3dc83'], [2560, 38, 1.2, '#fbfaf2'], [2584, 30, 5.2, '#fbfaf2']];
   function butterflies(ctx, W, d, t) {
@@ -252,7 +274,7 @@
     }
   }
 
-  var G = Crew.ground = { ready: false, LAP: LAP, y: y, slope: slope, draw: draw, front: front };
+  var G = Crew.ground = { ready: false, LAP: LAP, y: y, slope: slope, draw: draw, front: front, strips: strips, flies: function (ctx, W, dist, t) { ctx.save(); butterflies(ctx, W, mod(dist), t); ctx.restore(); } };
   [turf, bits].forEach(function (m) {
     m.onload = function () { if (m.decode) m.decode().then(loaded, loaded); else loaded(); };
   });
