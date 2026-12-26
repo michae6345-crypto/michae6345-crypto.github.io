@@ -27,7 +27,9 @@
     if (up('ground')) warm(up('valley'));
     if (jobs.length || spare.length) soon(); else working = false;
   }
-  ['valley', 'ground', 'elephant', 'bear', 'fox', 'beaver'].forEach(function (n) {
+  // who is on the road. All four: ['elephant', 'bear', 'fox', 'beaver'], back to front
+  var CAST = ['elephant'];
+  ['valley', 'ground'].concat(CAST).forEach(function (n) {
     var s = document.createElement('script'); s.src = Crew.src(n + '.js'); s.async = true;
     if (n === 'ground') s.onerror = function () { Crew.ground = { ready: true, y: function () { return 200; }, draw: up, front: up }; }; // no hill: ride on the flat
     document.head.appendChild(s);
@@ -45,9 +47,10 @@
     member({ who: 'bear', off: 212, T: .8, h: 34, tricks: ['360'] }),
     member({ who: 'fox', lift: 14, off: 112, T: .8, h: 48, tricks: ['front flip'] }),
     member({ who: 'beaver', off: 0, T: .95, h: 54, tricks: ['ollie', 'kickflip'] })
-  ], lead = crew[3];
-  function size1() { return Math.min(.92, W / 548); } // the whole team fits on a phone
-  function leadX() { var c = size1(); return Math.max(460 * c, Math.min(W * .44, 1080, W - 58 * c)); }
+  ].filter(function (m) { return CAST.indexOf(m.who) >= 0; }), lead = crew[crew.length - 1], solo = crew.length < 2;
+  if (solo) lead.off = 0;
+  function size1() { return solo ? .92 : Math.min(.92, W / 548); } // the whole team fits on a phone
+  function leadX() { var c = size1(); return solo ? Math.min(W * .5, 640) : Math.max(460 * c, Math.min(W * .44, 1080, W - 58 * c)); }
   function at(m) { return leadX() - m.off * size1(); }
   function place() { return ((dist + leadX()) % LAP + LAP) % LAP; }
 
@@ -117,7 +120,7 @@
         try { who.draw(ctx, s); } catch (e) { who.ready = false; broke = true; }
         ctx.restore();
         if (clock < m.until) labels.push([x, y - (m.air + who.top + 6 + (m.lift || 0)) * c, m.name]);
-        else if (m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, coarse ? 'tap us' : 'space, or tap us']);
+        else if (m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, (coarse ? 'tap ' : 'space, or tap ') + (solo ? 'me' : 'us')]);
       });
       if (broke) { canvas.width = canvas.width; draw(); return; } // one broken animal sits out, the rest ride on
       ground.front(ctx, W, H, dist, clock);
@@ -155,7 +158,7 @@
     }
     vel += (want - vel) * Math.min(1, dt * (goal !== null ? 6 : 3));
     dist += vel * dt;
-    if (clock > nextShow && goal === null) { nextShow = clock + 6; perform(crew[[3, 2, 0, 1][turn++ % 4]]); } // someone shows off now and then
+    if (clock > nextShow && goal === null) { nextShow = clock + 6; perform(crew.length < 4 ? crew[turn++ % crew.length] : crew[[3, 2, 0, 1][turn++ % 4]]); } // someone shows off now and then
     crew.forEach(function (m) { move(m, dt); });
     draw(); go();
   }
