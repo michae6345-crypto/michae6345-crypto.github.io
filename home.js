@@ -163,7 +163,7 @@
   /* ── the box around the name: click to copy the email. At rest the tag keeps retelling the name ── */
   var box = document.querySelector('.box'), tag = box.querySelector('.box-tag'), said = document.getElementById('copied');
   // his name, as a person, a computer and a telegraph would put it
-  var sees = ['michael', '4d 69 63 68 61 65 6c', '-- .. -.-. .... .- . .-..'], turn = 0, timer = 0, busy = 0;
+  var sees = ['michael', '6d 69 63 68 61 65 6c', '-- .. -.-. .... .- . .-..'], turn = 0, timer = 0, busy = 0;
   var NOISE = 'abcdefghijkmnopqrstuvwxyz0123456789';
   // letters settle left to right out of noise
   function write(text) {

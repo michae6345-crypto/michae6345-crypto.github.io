@@ -181,3 +181,6 @@ section h2::after {
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 @media (max-width: 380px) { .rows .name { flex-wrap: wrap; } }
 @media (max-width: 380px) { html { overflow-x: clip; } }
+
+/* everything on the site reads in lowercase. The copy in the HTML keeps its capitals for search and screen readers */
+*, *::before, *::after { text-transform: lowercase; }
