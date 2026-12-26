@@ -187,6 +187,71 @@
     p.rect(X(-52), Y(10), 104 * k, 3.4 * k, { w: 1 }); p.rect(X(-56), Y(6.6), 112 * k, 3.3 * k, { w: 1 }); p.rect(X(-60), Y(3.3), 120 * k, 3.3 * k, { w: 1 });
   };
 
+  // letters made of straight strokes, on a 10 × 14 grid, for the hillside sign
+  var ABC = {
+    T: [[0, 0, 10, 0], [5, 0, 5, 14]], A: [[0, 14, 5, 0], [5, 0, 10, 14], [2, 9, 8, 9]], R: [[0, 0, 0, 14], [0, 0, 9, 1], [9, 1, 9, 7], [9, 7, 0, 7], [3, 7, 10, 14]],
+    E: [[0, 0, 0, 14], [0, 0, 9, 0], [0, 7, 7, 7], [0, 14, 9, 14]], K: [[0, 0, 0, 14], [9, 0, 0, 8], [3, 6, 10, 14]], G: [[9, 1, 0, 1], [0, 1, 0, 14], [0, 14, 9, 14], [9, 14, 9, 8], [9, 8, 5, 8]],
+    N: [[0, 14, 0, 0], [0, 0, 9, 14], [9, 14, 9, 0]]
+  };
+  D.sign = function (p, x, g, word) {
+    var w = word.length * 21 + 90;
+    p.curve([[x, g], [x + w * .16, g - 42], [x + w * .36, g - 66], [x + w * .6, g - 70], [x + w * .82, g - 46], [x + w, g]], { f: '#fff', w: 1.5 });
+    var d = '';
+    for (var i = 0; i < 26; i++) { var q = .12 + p.rnd() * .76; d += 'M' + (x + w * q) + ' ' + (g - 4 - p.rnd() * 26 * Math.sin(q * Math.PI)) + 'q2.500 -6 5 0'; }
+    p.add(d, { s: GREEN, w: 1.2 });
+    word.split('').forEach(function (c, i) {
+      var t = (i + .5) / word.length, lx = x + 46 + i * 21, ly = g - 62 - Math.sin(t * Math.PI) * 20 + (p.rnd() - .5) * 3, k = 1.45;
+      p.line(lx + 2, ly + 20, lx + 2, ly + 29, { w: 1, s: GREY }); p.line(lx + 12, ly + 20, lx + 12, ly + 29, { w: 1, s: GREY });
+      ABC[c].forEach(function (l) { p.line(lx + l[0] * k, ly + l[1] * k, lx + l[2] * k, ly + l[3] * k, { w: 5.4 }); });
+      ABC[c].forEach(function (l) { p.line(lx + l[0] * k, ly + l[1] * k, lx + l[2] * k, ly + l[3] * k, { w: 2.6, s: '#fff' }); });
+    });
+  };
+  D.cone = function (p) { // drawn around 0,0 so it can be knocked over
+    p.poly([[-6, -3], [-2, -20], [2, -20], [6, -3]], { f: '#f58b54', w: 1.3 });
+    p.poly([[-4.600, -9], [-3.400, -14], [3.400, -14], [4.600, -9]], { w: 1 });
+    p.poly([[-10, 0], [-9, -3], [9, -3], [10, 0]], { f: '#f58b54', w: 1.3 });
+  };
+
+  /* ── things in the sky, drawn around their own centre ── */
+  D.sun = function (p) {
+    p.oval(0, 0, 25, 25, { f: '#ffd65c' }); p.oval(1, 0, 25, 24, { w: 1 });
+    var d = ''; for (var i = -14; i < 16; i += 6) d += 'M' + i + ' ' + (13 - p.rnd() * 5) + 'l7 -9'; p.add(d, { s: '#e0a92c', w: 1.2 });
+  };
+  D.moon = function (p) {
+    p.add('M9 -25C-13 -24 -25 -6 -20 10C-15 26 5 31 19 19C4 19 -5 8 -4 -5C-3 -14 2 -21 9 -25Z', { f: '#f4eecb', w: 1.6 });
+    p.add('M-14 -7l5 6M-16 2l7 8M-12 12l9 7', { s: GREY, w: 1.1 });
+  };
+  D.cloud = function (p, k) {
+    p.curve([[-46 * k, 10 * k], [-52 * k, 0], [-40 * k, -9 * k], [-28 * k, -8 * k], [-20 * k, -22 * k], [-2 * k, -26 * k], [12 * k, -14 * k], [26 * k, -19 * k], [40 * k, -8 * k], [50 * k, 2 * k], [42 * k, 11 * k], [0, 12 * k], [-46 * k, 10 * k]], { f: '#fff', s: '#8f8f8f', w: 1.5 });
+    p.curve([[-14 * k, -14 * k], [-6 * k, -18 * k], [2 * k, -15 * k]], { s: GREY, w: 1.1 }); p.curve([[18 * k, -3 * k], [26 * k, -7 * k], [32 * k, -3 * k]], { s: GREY, w: 1.1 });
+  };
+  D.balloon = function (p) {
+    p.curve([[0, 28], [-14, 14], [-26, -4], [-22, -26], [0, -36], [22, -26], [26, -4], [14, 14], [0, 28]], { f: '#fff', j: .3 });
+    p.add('M-6 26C-17 6 -15 -26 -3 -36L3 -36C15 -26 17 6 6 26Z', { f: ACCENT, w: 1.2 });
+    p.line(-7, 23, -5, 36, { w: 1 }); p.line(7, 23, 5, 36, { w: 1 }); p.rect(-6, 36, 12, 9, { f: '#e3c79c', w: 1.3 });
+  };
+  D.ufo = function (p) {
+    p.add('M-15 8L-34 58L34 58L15 8Z', { s: null, f: 'rgba(255, 214, 92, .3)' }); p.add('M-19 20l-13 34M19 20l13 34', { s: '#e0a92c', w: 1.1 });
+    p.curve([[-15, -3], [-11, -16], [0, -20], [11, -16], [15, -3]], { f: '#e8f1f8' }); p.oval(0, -8, 3, 4.500, { f: GREEN, w: 1 });
+    p.oval(0, 2, 33, 8.500, { f: '#fff' }); [-18, -6, 6, 18].forEach(function (x) { p.oval(x, 3, 2.200, 1.800, { f: ACCENT, w: .8 }); });
+  };
+  D.rocket = function (p) {
+    p.curve([[-9, 16], [-10, -6], [0, -34], [10, -6], [9, 16], [-9, 16]], { f: '#fff', j: .2 });
+    p.poly([[-9, 4], [-18, 20], [-8, 15]], { f: ACCENT, w: 1.3 }); p.poly([[9, 4], [18, 20], [8, 15]], { f: ACCENT, w: 1.3 }); p.oval(0, -8, 4, 4, { f: '#e8f1f8', w: 1.3 });
+    p.curve([[-6, 17], [-9, 27], [-3, 25], [0, 38], [3, 25], [9, 28], [6, 17]], { f: '#f58b54', w: 1.2 });
+    p.add('M-4 46q-7 5 0 10q8 5 1 11q-8 5 0 11M5 50q6 5 0 9', { s: GREY, w: 1.4 });
+  };
+  D.plane = function (p) {
+    p.curve([[-34, -4], [-10, -8], [22, -7], [36, 0], [24, 6], [-14, 6], [-34, -4]], { f: '#fff', j: .2 });
+    p.poly([[-32, -5], [-42, -20], [-33, -20], [-22, -7]], { f: ACCENT, w: 1.3 }); p.poly([[2, 1], [-16, 18], [-7, 18], [14, 1]], { w: 1.3 });
+    p.add('M-14 -2h2.500M-6 -2.500h2.500M2 -3h2.500M10 -3h2.500M24 -4q3 2 6 3', { w: 1.6 });
+  };
+  D.birds = function (p) { p.add('M-22 4q5 -7 9 0q4 -7 9 -1M2 -8q4 -6 8 0q4 -6 8 -1M8 10q3 -5 6 0q4 -5 7 0', { w: 1.5 }); };
+  D.star = function (p, r) {
+    var pts = []; for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5 - Math.PI / 2, q = i % 2 ? r * .42 : r; pts.push([Math.cos(a) * q, Math.sin(a) * q]); }
+    p.poly(pts, { f: '#ffe9a6', w: 1.2 });
+  };
+
   /* ── preview cards, 240 × 126 ── */
   var C = {};
   C.mit = function (p) {
