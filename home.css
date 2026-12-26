@@ -114,6 +114,7 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 .lk.on .lk-t:has(.logo)::after { opacity: 1; }
 .lk.on { z-index: 3; }
 .lk.on .lk-t::after { transform: scaleY(1.6); animation: swell .7s linear infinite; }
+@media (hover: hover) { .lk:hover .lk-t::after { transform: scaleY(1.6); animation: swell .7s linear infinite; } }
 @keyframes swell { to { -webkit-mask-position: 16px 50%; mask-position: 16px 50%; } }
 
 /* everything that isn't being looked at goes soft */

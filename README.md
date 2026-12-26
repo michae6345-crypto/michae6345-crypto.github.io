@@ -14,7 +14,6 @@ from `main` at https://michaeltarekegn.com.
 | `paper-*.html`, `project-*.html` | Detail pages. `data-art` names the drawing in `sketch.js` that draws itself under the title |
 | `resume.pdf` | Resume, linked from the nav and the home page |
 | `style.css`, `page.js` | Every page except home: the short load-in, inky lettering, self-drawing sketches, headings ruled on scroll, box around the hovered row |
-| `site.js` | Resume picker on the inner pages |
 | `theme-init.js` | Tiny synchronous script in `<head>` that hides the page for the load-in, with a fallback that shows it |
 | `fonts/` | Self-hosted woff2: Trocchi (text) and JetBrains Mono (small labels). Google Sans Flex is only used by `film/` |
 | `icons/` | Local copies of the org logos shown inline (UCLA, Cal State LA, Algoverse, Y Combinator) |

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Build resume.tex -> ../resume.pdf (short, 1 page) and resume-long.tex -> ../resume-long.pdf,
-# with all document metadata removed.
+# Build resume.tex -> ../resume.pdf (1 page), with all document metadata removed.
 # Needs: tectonic, and a Python with pypdf (set PYTHON=... if not the default python3).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -9,7 +8,7 @@ PYTHON="${PYTHON:-python3}"
 export SOURCE_DATE_EPOCH=0
 
 mkdir -p "$out"
-for name in resume resume-long; do
+for name in resume; do
 tectonic -X compile --outdir "$out" "$here/$name.tex"
 
 "$PYTHON" -I - "$out/$name.pdf" "$here/../$name.pdf" <<'EOF'

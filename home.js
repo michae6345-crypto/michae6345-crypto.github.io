@@ -78,6 +78,7 @@
   function open(link) {
     clearTimeout(closing);
     if (active === link) return;
+    if (!link.hasAttribute('data-tray') && !link.hasAttribute('data-card')) { shut(); return; } // a plain link, like the resume, just goes
     shut(true);
     active = link;
     link.classList.add('on'); stage.classList.add('busy');
@@ -136,7 +137,7 @@
       if (menu) {
         e.preventDefault(); open(link);
         if (e.detail === 0) tilesOf(tray)[0].focus(); // opened from the keyboard
-      } else if (touch && active !== link) { e.preventDefault(); open(link); } // first tap previews, second goes
+      } else if (touch && active !== link && link.hasAttribute('data-card')) { e.preventDefault(); open(link); } // first tap previews, second goes
     });
   });
 
