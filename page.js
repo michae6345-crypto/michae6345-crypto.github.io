@@ -19,7 +19,6 @@
   /* ── drawings ── */
   var NS = 'http://www.w3.org/2000/svg';
   function picture(key) {
-    if (key === 'miyagi') { var im = new Image(); im.src = 'icons/miyagi-card.webp'; im.alt = ''; return im; }
     var pen = window.Sketch.Pen(key.length * 31 + 5), svg = document.createElementNS(NS, 'svg');
     window.Sketch.cards[key](pen); svg.setAttribute('viewBox', '0 0 240 126');
     pen.ops.forEach(function (o) {

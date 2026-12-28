@@ -39,19 +39,15 @@
   function picture(key) {
     if (drawn[key]) return drawn[key];
     var el;
-    if (key === 'miyagi') {
-      el = new Image(); el.src = 'icons/miyagi-card.webp'; el.alt = '';
-    } else {
-      var NS = 'http://www.w3.org/2000/svg', pen = window.Sketch.Pen(key.length * 31 + 5);
-      window.Sketch.cards[key](pen);
-      el = document.createElementNS(NS, 'svg'); el.setAttribute('viewBox', '0 0 240 126');
-      pen.ops.forEach(function (o) {
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', o.d); p.setAttribute('fill', o.f || 'none'); p.setAttribute('stroke', o.s || 'none');
-        p.setAttribute('stroke-width', o.w); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
-        el.appendChild(p);
-      });
-    }
+    var NS = 'http://www.w3.org/2000/svg', pen = window.Sketch.Pen(key.length * 31 + 5);
+    window.Sketch.cards[key](pen);
+    el = document.createElementNS(NS, 'svg'); el.setAttribute('viewBox', '0 0 240 126');
+    pen.ops.forEach(function (o) {
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', o.d); p.setAttribute('fill', o.f || 'none'); p.setAttribute('stroke', o.s || 'none');
+      p.setAttribute('stroke-width', o.w); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+      el.appendChild(p);
+    });
     return (drawn[key] = el);
   }
 
