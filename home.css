@@ -1,5 +1,5 @@
 /* Home page only. The other pages use style.css. */
-@font-face { font-family: "Trocchi"; font-weight: 400; font-display: swap; src: url("fonts/trocchi-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Besley Ink"; font-weight: 400; font-display: swap; src: url("fonts/besley-ink.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 
 :root {
@@ -21,7 +21,7 @@ html { height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-s
 body {
   position: fixed; inset: 0; display: flex; flex-direction: column; margin: 0; overflow: hidden;
   background: var(--bg); color: var(--ink);
-  font: 400 1.32rem/1.55 "Trocchi", Georgia, serif;
+  font: 400 1.23rem/1.62 "Besley Ink", Georgia, serif; letter-spacing: .015em;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 ::selection { background: var(--accent); color: #fff; }
@@ -101,7 +101,6 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 .logo.ucla { width: 2.5em; height: 1.2em; }
 
 /* lettering */
-.tx { filter: url(#ink); }
 .lk-t { position: relative; display: inline-block; line-height: 1.2; }
 /* a pen-drawn wave under each link. It swells and runs while the link is being looked at */
 .lk-t::after {
@@ -196,7 +195,7 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 /* phones: the whole page, beaver included, fits one screen */
 @media (max-width: 600px), (max-height: 480px) {
   :root { --scene: 200px; }
-  body { font-size: 1.0625rem; line-height: 1.53; }
+  body { font-size: 1rem; line-height: 1.6; }
   .intro p { margin-bottom: 1.05rem; }
   h1 { margin-bottom: .6rem; }
   .trip { gap: .4rem; margin-bottom: 1.5rem !important; }
@@ -217,4 +216,5 @@ h1 { margin: 0 0 .9rem; font-weight: 400; font-size: 2.1em; line-height: 1.32; w
 *, *::before, *::after { text-transform: lowercase; }
 
 /* the inky edges are drawn by the processor, which stalls Safari on phones */
-@media (pointer: coarse) { .tx, .lk svg, .trip svg { filter: none; } }
+@media (max-width: 350px) { .trip { letter-spacing: 0; font-size: .94em; } }
+@media (pointer: coarse) { .lk svg, .trip svg { filter: none; } }

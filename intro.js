@@ -118,6 +118,6 @@
     });
   }
   // the guides measure the letters, so wait for the real fonts, up to a point
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('44px Trocchi'), document.fonts.load('11px "JetBrains Mono"')]).then(start, start);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('44px "Besley Ink"'), document.fonts.load('11px "JetBrains Mono"')]).then(start, start);
   setTimeout(start, 2500);
 })();

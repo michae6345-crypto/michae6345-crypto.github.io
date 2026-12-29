@@ -71,16 +71,6 @@
     ctx.restore();
   }
 
-  // 0 -> 1 -> 0 lift of the wheelie; the squat before and after is suspension
-  function lift(p) {
-    var u;
-    if (p < 0.05) return 0;
-    if (p < 0.34) { u = (p - 0.05) / 0.29; return 1.04 * smooth(Math.pow(u, 0.9)); }
-    if (p < 0.66) { u = (p - 0.34) / 0.32; return 1.04 - 0.04 * smooth(u * 3) - 0.035 * Math.sin(u * TAU) * (1 - u); }
-    if (p < 0.92) { u = (p - 0.66) / 0.26; return 1 - u * u * (2.2 - 1.2 * u); }
-    return 0;
-  }
-
   // three little inked clouds, drawn once
   function cloud(n) {
     var c = document.createElement('canvas'), x, i, p, B = [
@@ -98,13 +88,12 @@
   }
 
   // Exhaust: each puff pops out of a pipe, swells, tumbles and is left behind on the road.
-  function puffs(ctx, s, ca, sa) {
-    var i, n, f, age, q, dx, dy, x, y, r, a0 = ctx.globalAlpha, life = 1.05, v = Math.min(Math.abs(s.v), 460);
+  function puffs(ctx, s) {
+    var i, n, f, age, q, x, y, r, a0 = ctx.globalAlpha, life = 1.05, v = Math.min(Math.abs(s.v), 460);
     if (!clouds) clouds = [cloud(0), cloud(1), cloud(2)];
     for (i = 0; i < 4; i++) {
       f = s.t / life + i / 4; n = Math.floor(f); f -= n; age = f * life;
-      q = PIPES[i & 1]; dx = q[0] - REAR; dy = q[1] - HUB;
-      x = REAR + dx * ca + dy * sa; y = HUB - dx * sa + dy * ca;
+      q = PIPES[i & 1]; x = q[0]; y = q[1];
       x -= 3 + (15 + v * .16) * (1 - Math.pow(1 - f, 1.7));
       y -= 11 * f * f + Math.sin(i * 2.1 + age * 4) * .8 * f;
       r = (1.9 + 5.2 * Math.sqrt(f)) * (1 + .18 * Math.sin(n * 2.4 + i));
@@ -114,41 +103,76 @@
     }
   }
 
+  // The turbo: ink-edged fire out of both pipes. s.fire says which colour came up, s.boost how hard it burns (0..1)
+  var FIRE = [
+    { ink: '#5a1a12', c: ['#cf3a1e', '#f58a1f', '#ffe48c'], len: 42, w: 12.5 },
+    { ink: '#15295c', c: ['#2459cf', '#4cabf2', '#e2f7ff'], len: 52, w: 14 },
+    { ink: '#331254', c: ['#6b28bd', '#b75cf0', '#fdeaff'], len: 66, w: 16 }];
+  function tongue(ctx, len, w, t, n) {
+    var a = Math.sin(t * 31 + n * 2.1) * w * .22, b = Math.sin(t * 23 + n * 3.7) * w * .34;
+    ctx.beginPath(); ctx.moveTo(1, -w * .28);
+    ctx.bezierCurveTo(-len * .2, -w * .78, -len * .42, -w * .5 + a, -len * .58, -w * .3 + a);
+    ctx.quadraticCurveTo(-len * .72, -w * .52 + a, -len * .84, -w * .42 + b);   // an upper lick peels off
+    ctx.quadraticCurveTo(-len * .74, -w * .16 + a, -len, b * .8);
+    ctx.quadraticCurveTo(-len * .7, w * .22 + a, -len * .76, w * .5 + a);         // and a lower one
+    ctx.quadraticCurveTo(-len * .52, w * .24 + a, -len * .36, w * .5);
+    ctx.bezierCurveTo(-len * .24, w * .68, -len * .1, w * .5, 1, w * .28); ctx.closePath();
+  }
+  function fire(ctx, s) {
+    var f = FIRE[s.fire], t = s.t, k = s.boost, i, j, q, len, w, u, r, z;
+    ctx.save(); ctx.lineJoin = ctx.lineCap = 'round';
+    for (i = 0; i < 2; i++) {
+      q = PIPES[i]; len = f.len * k * (i ? .82 : 1) * (1 + .1 * Math.sin(t * 41 + i * 2) + .07 * Math.sin(t * 67 + i)); w = f.w * (.45 + .55 * k) * (i ? .85 : 1);
+      ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(.05 + .03 * Math.sin(t * 17 + i));
+      tongue(ctx, len, w, t, i); ctx.strokeStyle = f.ink; ctx.lineWidth = 1.5; ctx.stroke();
+      for (j = 0; j < 3; j++) { tongue(ctx, len * [1, .7, .4][j], w * [1, .66, .36][j], t + j * .05, i); ctx.fillStyle = f.c[j]; ctx.fill(); }
+      ctx.restore();
+    }
+    // sparks thrown behind; the rare one throws little stars
+    ctx.strokeStyle = f.ink; ctx.lineWidth = .6;
+    for (i = 0; i < 5 + s.fire * 3; i++) {
+      u = t * (2.1 + i % 3 * .4) + i * .37; j = Math.floor(u); u -= j; z = Math.sin(j * 12.9 + i * 78.2) * 43758.5; z -= Math.floor(z);
+      r = (1 - u) * (1.1 + z * 1.2) * k; if (r < .25) continue;
+      ctx.save(); ctx.translate(PIPES[0][0] - f.len * .5 - u * (34 + z * 40), PIPES[0][1] + 3 + (z - .5) * 20 - u * 9 * z);
+      ctx.fillStyle = f.c[1 + (i & 1)]; ctx.beginPath();
+      if (s.fire === 2) { ctx.rotate(u * 4 + i); for (j = 0; j < 8; j++) ctx.lineTo(Math.cos(j * TAU / 8) * r * (j & 1 ? .8 : 2.4), Math.sin(j * TAU / 8) * r * (j & 1 ? .8 : 2.4)); ctx.closePath(); }
+      else ctx.arc(0, 0, r, 0, TAU);
+      ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function draw(ctx, s) {
     if (!E.ready) return;
-    var t = s.t, v = Math.abs(s.v), wh = s.trick === 'wheelie', p = wh ? s.p : 0;
-    var up = wh ? lift(p) : 0, ang = 0.45 * up, ca = Math.cos(ang), sa = Math.sin(ang);
+    var t = s.t, v = Math.abs(s.v), burn = s.boost || 0;
     var d, fast = smooth((v - 200) / 380), blur = smooth((v - 380) / 420), roar, m, k, n, a, e;
 
-    E.top = 122 + 40 * Math.min(1, up);   // keeps the engine's label clear of the raised trunk
-    // wheels roll by distance; off the ground the front one coasts down
+    // wheels roll by distance
     if (lastDist === null) { lastDist = s.dist; spinR = spinF = s.dist / R; }
     d = (s.dist - lastDist) / R; lastDist = s.dist;
     spinR = (spinR + d) % TAU;
-    spinF = (spinF + d * (1 - 0.62 * clamp(up * 4))) % TAU;
+    spinF = (spinF + d) % TAU;
 
     // suspension: chassis pivots on the front axle, so the rear sags or lifts
     var road = Math.sin(s.dist * 0.041) * 0.45 + Math.sin(s.dist * 0.097 + 1.3) * 0.25;
-    var sag = road * Math.min(1, v / 90) + 3 * s.land - 1.1 * bump(s.k)
-      + (wh ? 1.6 * bump(p / 0.16) + 2.6 * bump((p - 0.9) / 0.1) : 0);
-    var shx = Math.sin(t * 57) * 0.13, shy = Math.sin(t * 71 + 1) * 0.2;
+    var sag = road * Math.min(1, v / 90) * (1 - .5 * fast) + 3 * s.land - 1.1 * bump(s.k) + 2.4 * burn;   // it squats under power
+    var shx = Math.sin(t * 57) * (0.13 + .3 * burn), shy = Math.sin(t * 71 + 1) * 0.2;
 
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    puffs(ctx, s, ca, sa);
+    if (burn < .15) puffs(ctx, s);
     wheel(ctx, REAR, HUB, spinR + 2.2, blur);
 
-    // wheelie: everything else turns about the rear axle, the tyre stays planted on its contact
-    if (ang) turn(ctx, REAR, HUB, -ang);
-    wheel(ctx, FRONT, HUB, spinF + ang, blur);
+    wheel(ctx, FRONT, HUB, spinF, blur);
     turn(ctx, FRONT, HUB, -sag / (FRONT - REAR));
     ctx.translate(shx, shy);
 
-    // trumpet pose sits inside the wheelie; head tips back into it and out of it
-    roar = wh ? Math.min(smooth((p - 0.18) / 0.075), smooth((0.785 - p) / 0.075)) : 0;   // 0 shut, 1 full trumpet
+    if (burn > .02) fire(ctx, s);
+
+    // the rarest fire is worth a trumpet: 0 shut, 1 full blast
+    roar = s.fire === 2 ? smooth((burn - .35) / .5) : 0;
     m = Math.round(roar * 5);
-    var tip = wh ? -5 * smooth((p - 0.07) / 0.11) * smooth((0.9 - p) / 0.11) * (1 - roar) : 0;
     var nod = Math.sin(t * 2.3) * 0.75 + Math.sin(t * 1.07 + 2) * 0.55 + 1.6 * s.land - 1.2 * bump(s.k);
     nod = nod * (1 - roar) + roar * Math.sin(t * 19) * 0.45;
     var hy = Math.sin(t * 2.3 + 0.8) * 0.28 + 0.5 * s.land;
@@ -159,17 +183,17 @@
     if (k < 1) ear += 19 * Math.pow(Math.sin(k * TAU), 2) * (1 - 0.35 * k);
     ear += 15 * bump(s.k) - 5 * s.land;
     ear = ear * (1 - fast) + fast * (36 + 2.6 * Math.sin(t * 23) + 1.4 * Math.sin(t * 14.3));
-    if (wh) ear += (18 - ear) * smooth(p < 0.5 ? p / 0.15 : (1 - p) / 0.15);
+    ear += (18 - ear) * roar;
 
     if (ear > 27 && !m) {
       ctx.save();
-      turn(ctx, NECKX, NECKY, (nod + tip) * DEG); ctx.translate(0, hy);
+      turn(ctx, NECKX, NECKY, nod * DEG); ctx.translate(0, hy);
       turn(ctx, FARX, FARY, ((ear - 36) * (ear < 34 ? 7 : 1) - (ear < 34 ? -12 : 0)) * DEG);
       put(ctx, 'far');
       ctx.restore();
     }
     put(ctx, 'bike');
-    turn(ctx, NECKX, NECKY, (nod + tip) * DEG); ctx.translate(0, hy);
+    turn(ctx, NECKX, NECKY, nod * DEG); ctx.translate(0, hy);
     if (m) {
       put(ctx, SHOUT[m]);
       a = m / 5;
@@ -179,7 +203,6 @@
       put(ctx, 'head');
       // blink: lid half way for a frame or two on the way down and up
       a = t % 3.7; e = a < 0.15 ? Math.min(a, 0.15 - a) : t % 7.4 > 3.7 && a > 0.28 && a < 0.42 ? Math.min(a - 0.28, 0.42 - a) : -1;
-      if (wh && p > 0.13 && p < 0.84) e = Math.max(e, Math.min(p - 0.13, 0.84 - p) * 1.7);
       if (e >= 0) {
         if (e < 0.03) {
           k = A.lid; a = k[5] + k[3] * Q * 0.4;
@@ -188,10 +211,9 @@
           ctx.beginPath(); ctx.moveTo(k[4] + 3.2, a + 0.6); ctx.quadraticCurveTo(k[4] + 6.4, a - 1, k[4] + 9.6, a + 0.2); ctx.stroke();
         } else put(ctx, 'lid');
       }
-      k = wh ? Math.min(p - 0.095, 0.87 - p) : -1;
-      if (k > 0) n = k < 0.02 ? 'tA' : k < 0.04 ? 't9' : k < 0.06 ? 'tB' : 't10';
+      if (s.fire === 2 && burn > .12) n = burn < .2 ? 'tA' : burn < .28 ? 't9' : burn < .34 ? 'tB' : 't10';
       else {
-        a = 0.085 * Math.sin(t * 1.9) + 0.05 * Math.sin(t * 3.3 + 1) + (wh ? -0.12 * smooth(p < .5 ? p * 10 : (1 - p) * 8) : 0) - 0.07 * s.land + 0.05 * fast;
+        a = 0.085 * Math.sin(t * 1.9) + 0.05 * Math.sin(t * 3.3 + 1) - 0.07 * s.land + 0.05 * fast;
         n = TRUNK[Math.max(0, Math.min(8, Math.round(a / 0.035 + 4)))];
       }
       put(ctx, n);
@@ -204,7 +226,7 @@
 
   var E = Crew.elephant = {
     ready: false, back: -74.3, front: 74.3, top: 122, halfW: 100,
-    tricks: ['wheelie'], draw: draw
+    draw: draw
   };
   img.onload = function () {
     if (img.decode) img.decode().then(ok, ok); else ok();

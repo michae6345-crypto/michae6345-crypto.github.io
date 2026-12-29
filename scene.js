@@ -7,7 +7,7 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d'), root = document.documentElement.classList, milesEl = document.getElementById('miles');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
-  var H = 250, LAP = 2720, LA = 60, MIT = 2460, SPEED = 225, MILES = 2589, ACCENT = '#a31f34';
+  var H = 250, LAP = 2720, LA = 60, MIT = 2460, SPEED = 450, MILES = 2589, ACCENT = '#a31f34';
 
   var me = document.currentScript, tag = me && me.src.indexOf('?') > 0 ? me.src.slice(me.src.indexOf('?')) : '';
   var Crew = window.Crew = window.Crew || {};
@@ -43,7 +43,7 @@
   // off: how far behind the beaver. T, h: how long and how high it jumps. hold: how long a trick on the ground lasts
   function member(o) { o.air = o.vy = o.g = o.k = o.land = o.p = 0; o.trick = o.name = ''; o.act = o.wait = -1; o.count = o.until = 0; o.s = {}; return o; }
   var crew = [
-    member({ who: 'elephant', off: 352, T: 1, h: 20, hold: 1.7, tricks: ['wheelie'] }),
+    member({ who: 'elephant', off: 352, tricks: ['turbo'] }),
     member({ who: 'bear', off: 212, T: .8, h: 34, tricks: ['360'] }),
     member({ who: 'fox', lift: 14, off: 112, T: .8, h: 48, tricks: ['front flip'] }),
     member({ who: 'beaver', off: 0, T: .95, h: 54, tricks: ['ollie', 'kickflip'] })
@@ -51,13 +51,22 @@
   if (solo) lead.off = 0;
   function size1() { return solo ? .92 : Math.min(.92, W / 548); } // the whole team fits on a phone
   function leadX() { var c = size1(); return solo ? Math.min(W * .5, 640) : Math.max(460 * c, Math.min(W * .44, 1080, W - 58 * c)); }
-  function at(m) { return leadX() - m.off * size1(); }
+  function at(m) { return leadX() - m.off * size1() + (m.who === 'elephant' ? surge : 0); }
   function place() { return ((dist + leadX()) % LAP + LAP) % LAP; }
 
+  // The turbo. Every tap spins the wheel: [how often, speed, seconds]. Red fire is common, blue is lucky, purple is rare
+  var TURBO = [[.7, 675, 1.5], [.22, 790, 1.8], [.08, 900, 2.3]], fire = 0, burn = 0, flame = 0, surge = 0;
+  function turbo() {
+    if (burn > TURBO[fire][2] - .3) return; // it has only just lit
+    var r = Math.random(); fire = r < TURBO[2][0] ? 2 : r < TURBO[2][0] + TURBO[1][0] ? 1 : 0;
+    burn = TURBO[fire][2];
+  }
   function hop(m, name) { m.g = 8 * m.h / (m.T * m.T); m.vy = m.v0 = 4 * m.h / m.T; m.air = .01; m.trick = name; m.act = -1; }
   function perform(m) {
     if (m.air > 0 || m.act >= 0) return;
-    var name = m.tricks[m.count++ % m.tricks.length]; m.name = name; m.until = clock + (m.hold || 1.2);
+    var name = m.tricks[m.count++ % m.tricks.length];
+    if (name === 'turbo') { turbo(); return; }
+    m.name = name; m.until = clock + (m.hold || 1.2);
     if (m.hold) { m.act = 0; m.trick = name; } else hop(m, name);
   }
   function press(e) {
@@ -165,12 +174,12 @@
         var who = up(m.who); if (!who) return;
         var x = at(m), b = Math.abs(who.back) * c, f = Math.abs(who.front) * c, yb = ground.y(dist + x - b), yf = ground.y(dist + x + f);
         var tilt = Math.atan2(yf - yb, b + f), y = yb + (yf - yb) * b / (b + f), s = m.s;
-        s.t = clock; s.dist = (dist + x) / c; s.v = vel; s.air = m.air; s.k = m.k; s.vy = m.vy; s.slope = tilt; s.trick = m.trick; s.p = m.p; s.land = m.land;
+        s.t = clock; s.dist = (dist + x) / c; s.v = vel; s.air = m.air; s.k = m.k; s.vy = m.vy; s.slope = tilt; s.trick = m.trick; s.p = m.p; s.land = m.land; s.fire = fire; s.boost = m.who === 'elephant' ? flame : 0;
         ctx.save(); ctx.translate(x, y - m.air * c); ctx.rotate(tilt * (m.air > 0 ? .5 : 1)); ctx.scale(c, c);
         try { who.draw(ctx, s); } catch (e) { who.ready = false; broke = true; }
         ctx.restore();
         if (clock < m.until) labels.push([x, y - (m.air + who.top + 6 + (m.lift || 0)) * c, m.name]);
-        else if (m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, (coarse ? 'tap ' : 'space, or tap ') + (solo ? 'me' : 'us')]);
+        else if (!solo && m === lead && !played && !(m.air > 0) && !canvas.hasAttribute('data-quiet') && !root.contains('load')) labels.push([x, y - (who.top + 6) * c, (coarse ? 'tap' : 'space, or tap') + ' us']);
       });
       if (broke) { canvas.width = canvas.width; draw(); return; } // one broken animal sits out, the rest ride on
       if (!sheet) ground.front(ctx, W, H, dist, clock);
@@ -201,14 +210,17 @@
     if (now > last) pace += (Math.min(now - last, 60) - pace) * .02;
     if (pace > 21) Crew.lite = true; // under 48 frames a second for a while: valley.js takes a cheaper path
     var dt = Math.max(0, Math.min((now - last) / 1000, .05)); last = now; clock += dt;
-    var want = SPEED;
+    burn = Math.max(0, burn - dt);
+    flame += ((burn > 0 ? 1 : 0) - flame) * Math.min(1, dt * (burn > 0 ? 11 : 6)); if (flame < .01) flame = 0;
+    surge += (flame * Math.min(70, W * .07) - surge) * Math.min(1, dt * 4); // it pulls ahead, then eases back
+    var want = burn > 0 ? TURBO[fire][1] : SPEED;
     if (goal !== null) {
       var left = goal - (dist + leadX());
       if (Math.abs(left) < 6) { goal = null; vel = SPEED; } else want = Math.max(-1300, Math.min(1300, left * 2.2));
     }
-    vel += (want - vel) * Math.min(1, dt * (goal !== null ? 6 : 3));
+    vel += (want - vel) * Math.min(1, dt * (goal !== null || burn > 0 ? 6 : 3));
     dist += vel * dt;
-    if (clock > nextShow && goal === null) { nextShow = clock + 6; perform(crew.length < 4 ? crew[turn++ % crew.length] : crew[[3, 2, 0, 1][turn++ % 4]]); } // someone shows off now and then
+    if (!solo && clock > nextShow && goal === null) { nextShow = clock + 6; perform(crew.length < 4 ? crew[turn++ % crew.length] : crew[[3, 2, 0, 1][turn++ % 4]]); } // someone shows off now and then
     crew.forEach(function (m) { move(m, dt); });
     draw(); go();
   }

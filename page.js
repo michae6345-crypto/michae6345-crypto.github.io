@@ -157,6 +157,6 @@
       }, function () {});
     });
   }
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('40px Trocchi'), document.fonts.load('11px "JetBrains Mono"')]).then(start, start);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('40px "Besley Ink"'), document.fonts.load('11px "JetBrains Mono"')]).then(start, start);
   setTimeout(start, 1800);
 })();
